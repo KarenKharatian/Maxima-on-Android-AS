@@ -1,42 +1,101 @@
+<div align="center">
+
+# 📐 Maxima on Android
+
+**A full-featured computer algebra system in your pocket.**
+
+Maxima · ECL · Gnuplot · QEPCAD B · MathJax — all running natively on Android.
+
+![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
+![Target SDK](https://img.shields.io/badge/target%20SDK-37-blue)
+![Maxima](https://img.shields.io/badge/Maxima-5.50.0-orange)
+![ECL](https://img.shields.io/badge/ECL-26.5.5-lightgrey)
+![Gnuplot](https://img.shields.io/badge/Gnuplot-6.0.5-red)
+![MathJax](https://img.shields.io/badge/MathJax-2.7.9-green)
+![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+
+</div>
+
+---
+
+## ✨ Overview
+
+**Maxima on Android** (MoA) brings the [Maxima](https://maxima.sourceforge.io/) computer algebra system to Android devices. The app runs Maxima, Gnuplot and QEPCAD B as native programs for `arm64-v8a` and `x86_64`, and displays the Maxima manual and MathJax-rendered output in web views.
+
+The project was originally created by **Yasuaki Honda** and is now continued by a community of contributors.
+
+---
+
+## 👥 Contributors
+
+### 🛠️ RoyalXXX
+
+Modernization of the project's build system and code base:
+
+- Migrated the build scripts from **Groovy DSL to Kotlin DSL**, which makes further development more efficient — adding new modules, modern build logic and dependencies is now much easier.
+- Fixes in the project's **Java/HTML files** (work is ongoing).
+- **Dependency updates**, including the move to **target SDK 37**.
+
+### 🔬 rszabolcs
+
+Updated the components of Maxima on Android:
+
+| Component | Old version | New version |
+|-----------|:-----------:|:-----------:|
+| Maxima    | 5.41.0      | **5.50.0**  |
+| Lisp ECL  | 16.1.3      | **26.5.5**  |
+| Gnuplot   | 5.2.4       | **6.0.5**   |
+| MathJax   | 2.7.5       | **2.7.9**   |
+
+#### Building
+
+- Android Studio / Gradle (the wrapper is included): `./gradlew assembleDebug`
+- The app runs Maxima 5.50.0 (ECL 26.5.5), gnuplot and QEPCAD B as native
+  programs for arm64-v8a and x86_64, and shows the Maxima 5.50.0 manual and
+  MathJax-rendered output in web views. None of these are committed: they are
+  built from pinned upstream sources by the scripts in `native/` (see
+  `native/README.md`) and published as a GitHub Release; the Gradle build
+  downloads the release named in `native/prebuilt.properties`. To use a local
+  build instead, run `native/docker-build.sh all` and build with
+  `-Pmoa.nativeDir=native/out`.
+
+#### Testing
+
+```text
+./gradlew testDebugUnitTest          JVM unit tests (app/src/test)
+./gradlew lintDebug                  Android Lint; any error fails the build
+./gradlew check                      both of the above
+./gradlew pixel7Api36DebugAndroidTest
+                                     instrumented tests (app/src/androidTest) on an
+                                     emulator that Gradle downloads and manages
+./gradlew connectedDebugAndroidTest  the same tests on a connected device/emulator
+```
+
+### 🏛️ Yasuaki Honda — original author
+
+Yasuaki Honda is the original author of Maxima on Android and developed it up to version **3.2.1**. He released the code under the **GNU GPL, version 2**.
+
+---
+
+#### 📜 Original Author's Notice
+
 Source code distribution of Maxima on Android
 written by Yasuaki Honda (yasuaki.honda@gmail.com)
 
 Copyright 2012,2013,2014,2015,2016,2017,2018,2019 Yasuaki Honda, Chiba, Japan
 
-Building
-- Android Studio / Gradle (the wrapper is included): ./gradlew assembleDebug
-- The app runs Maxima 5.50.0 (ECL 26.5.5), gnuplot and QEPCAD B as native
-  programs for arm64-v8a and x86_64, and shows the Maxima 5.50.0 manual and
-  MathJax-rendered output in web views. None of these are committed: they are
-  built from pinned upstream sources by the scripts in native/ (see
-  native/README.md) and published as a GitHub Release; the Gradle build
-  downloads the release named in native/prebuilt.properties. To use a local
-  build instead, run native/docker-build.sh all and build with
-  -Pmoa.nativeDir=native/out.
+#### License
 
-Testing
-- ./gradlew testDebugUnitTest   JVM unit tests (app/src/test)
-- ./gradlew lintDebug           Android Lint; any error fails the build
-- ./gradlew check               both of the above
-- ./gradlew pixel7Api36DebugAndroidTest
-                                instrumented tests (app/src/androidTest) on an
-                                emulator that Gradle downloads and manages
-- ./gradlew connectedDebugAndroidTest
-                                the same tests on a connected device/emulator
-
-This repository is provided in the hope that anyone can easily start the development of 
-Maxima on Android using Google's Android Studio.
-
-License
 You can find all the license terms in the assets-About_MoA-index.html file. Here is a
 copy of the same language:
 
 Maxima on Android
 Copyright 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019 Yasuaki Honda (yasuaki.honda@gmail.com)
-    MaximaOnAndroid is a combination of many open source software. 
+
+    MaximaOnAndroid is a combination of many open source software.
     All such open source software are governed by their own license terms.
-    They appear in other sections of this document. 
-    The following license is applicable to the Java and HTML source codes 
+    They appear in other sections of this document.
+    The following license is applicable to the Java and HTML source codes
     solely written by the author of MaximaOnAndroid.
     This file is part of MaximaOnAndroid.
 
