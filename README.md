@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📐 Maxima on Android
+# 📐 Maxima on Android 5.50.0
 
 **A full-featured computer algebra system in your pocket.**
 
