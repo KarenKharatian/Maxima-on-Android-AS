@@ -46,7 +46,7 @@ Modernization of the project's build system and code base:
 - Fixes in the project's **Java/HTML files** (WIP).
 - **Dependency updates**, including the move to **target SDK 37**.
 - Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
-- Updating `MaximaCompletionList.xml` (WIP)
+- Updated `MaximaCompletionList.xml`.
 
 ### 🔬 [rszabolcs](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
