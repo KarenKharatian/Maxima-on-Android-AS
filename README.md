@@ -24,6 +24,16 @@ Maxima · ECL · Gnuplot · QEPCAD B · MathJax — all running natively on Andr
 
 The project was originally created by **Yasuaki Honda** and is now continued by a community of contributors.
 
+## 📋 System Requirements
+
+### Android Device (Runtime)
+* **Operating System:** Android 6.0 (API level 23) or higher *(targets API level 37)*
+* **CPU Architecture (ABI):** 64-bit devices only — `arm64-v8a` or `x86_64` *(32-bit `armeabi-v7a` and `x86` architectures are not supported)*
+* **Memory Page Size:** Compatible with both **4 KB** and **16 KB** memory page sizes
+* **Storage:** At least **85 MB** of free internal storage required on first launch to unpack Maxima runtime data and additions (in addition to space for the APK installation and user files)
+* **System WebView:** Up-to-date **Android System WebView** with JavaScript enabled (required for MathJax 2.7.9 SVG math rendering, Gnuplot HTML5 canvas plotting, and the built-in Maxima manual)
+* **Network:** No internet connection is required for core CAS calculations, plotting, or documentation (all native binaries, libraries, MathJax, and manuals are bundled locally; the `INTERNET` permission is declared in the manifest for WebView/external links)
+
 ---
 
 ## 👥 Contributors
