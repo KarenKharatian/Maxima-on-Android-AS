@@ -11,20 +11,27 @@
         <item>rnum_list</item>
         <item>union</item>
         <item>unitexpand</item>
+        <item>AntiDifference</item>
+        <item>CNOT</item>
         <item>GGFCFMAX</item>
         <item>GGFINFINITY</item>
         <item>Gosper</item>
         <item>GosperSum</item>
         <item>Gosper_in_Zeilberger</item>
         <item>JF</item>
+        <item>Lindstedt</item>
         <item>MAX_ORD</item>
         <item>ModeMatrix</item>
+        <item>Rx</item>
+        <item>Ry</item>
+        <item>Rz</item>
         <item>Zeilberger</item>
         <item>abasep</item>
         <item>abs</item>
         <item>absboxchar</item>
         <item>absint</item>
         <item>absolute_real_time</item>
+        <item>accumulate</item>
         <item>acos</item>
         <item>acosh</item>
         <item>acot</item>
@@ -58,7 +65,10 @@
         <item>algebraic</item>
         <item>algepsilon</item>
         <item>algexact</item>
+        <item>algfac</item>
+        <item>algnorm</item>
         <item>algsys</item>
+        <item>algtrace</item>
         <item>alias</item>
         <item>aliases</item>
         <item>all_dotsimp_denoms</item>
@@ -69,6 +79,7 @@
         <item>alphabetic</item>
         <item>alphacharp</item>
         <item>alphanumericp</item>
+        <item>alt_display_output_type</item>
         <item>amortization</item>
         <item>and</item>
         <item>animation</item>
@@ -82,6 +93,7 @@
         <item>apply</item>
         <item>apply1</item>
         <item>apply2</item>
+        <item>apply_cycles</item>
         <item>applyb1</item>
         <item>apropos</item>
         <item>args</item>
@@ -99,6 +111,8 @@
         <item>asech</item>
         <item>asin</item>
         <item>asinh</item>
+        <item>ask_hide_prompt</item>
+        <item>askequal</item>
         <item>askexp</item>
         <item>askinteger</item>
         <item>asksign</item>
@@ -113,8 +127,10 @@
         <item>asymbol</item>
         <item>asympa</item>
         <item>at</item>
+        <item>at_difference</item>
         <item>atan</item>
         <item>atan2</item>
+        <item>atan_contract</item>
         <item>atanh</item>
         <item>atensimp</item>
         <item>atom</item>
@@ -144,8 +160,10 @@
         <item>base64_decode</item>
         <item>bashindices</item>
         <item>batch</item>
+        <item>batch_answers_from_file</item>
         <item>batchload</item>
         <item>bc2</item>
+        <item>bdiscr</item>
         <item>bdvac</item>
         <item>belln</item>
         <item>benefit_cost</item>
@@ -178,6 +196,7 @@
         <item>bfallroots</item>
         <item>bffac</item>
         <item>bfhzeta</item>
+        <item>bflevin_u_sum</item>
         <item>bfloat</item>
         <item>bfloatp</item>
         <item>bfpsi</item>
@@ -186,8 +205,12 @@
         <item>bftrunc</item>
         <item>bfzeta</item>
         <item>biconnected_components</item>
+        <item>bigfloat_bits</item>
+        <item>bigfloat_eps</item>
         <item>bimetric</item>
         <item>bindtest</item>
+        <item>binlist</item>
+        <item>binlist2dec</item>
         <item>binomial</item>
         <item>bipartition</item>
         <item>bit_and</item>
@@ -211,25 +234,38 @@
         <item>boxplot_description</item>
         <item>break</item>
         <item>breakup</item>
+        <item>browser</item>
         <item>bug_report</item>
         <item>build_info</item>
         <item>build_sample</item>
         <item>buildq</item>
         <item>burn</item>
+        <item>c</item>
+        <item>c2cos</item>
+        <item>c2hyp</item>
+        <item>c2sin</item>
+        <item>c2trig</item>
         <item>cabs</item>
         <item>canform</item>
         <item>canten</item>
         <item>capping</item>
         <item>cardinality</item>
         <item>carg</item>
+        <item>carlson_rc</item>
+        <item>carlson_rd</item>
+        <item>carlson_rf</item>
+        <item>carlson_rj</item>
         <item>cartan</item>
         <item>cartesian_product</item>
+        <item>cartesian_product_list</item>
+        <item>catalan</item>
         <item>catch</item>
         <item>cauchy_matrix</item>
         <item>cauchysum</item>
         <item>cbffac</item>
         <item>cbrange</item>
         <item>cbtics</item>
+        <item>ccurind</item>
         <item>cdf_bernoulli</item>
         <item>cdf_beta</item>
         <item>cdf_binomial</item>
@@ -237,6 +273,7 @@
         <item>cdf_chi2</item>
         <item>cdf_continuous_uniform</item>
         <item>cdf_discrete_uniform</item>
+        <item>cdf_empirical</item>
         <item>cdf_exp</item>
         <item>cdf_f</item>
         <item>cdf_gamma</item>
@@ -300,16 +337,20 @@
         <item>clebsch_graph</item>
         <item>clessp</item>
         <item>clesspignore</item>
+        <item>clinelen</item>
         <item>close</item>
         <item>closefile</item>
         <item>cmetric</item>
         <item>cnonmet_flag</item>
         <item>coeff</item>
         <item>coefmatrix</item>
+        <item>coerce_bag</item>
         <item>cograd</item>
         <item>col</item>
         <item>collapse</item>
         <item>collectterms</item>
+        <item>colnew_appsln</item>
+        <item>colnew_expert</item>
         <item>color</item>
         <item>color_bar</item>
         <item>color_bar_tics</item>
@@ -359,6 +400,7 @@
         <item>contract_edge</item>
         <item>contragrad</item>
         <item>contrib_ode</item>
+        <item>controlled</item>
         <item>convert</item>
         <item>coord</item>
         <item>copy</item>
@@ -383,6 +425,7 @@
         <item>csc</item>
         <item>csch</item>
         <item>csetup</item>
+        <item>csign</item>
         <item>cspline</item>
         <item>ct_coords</item>
         <item>ct_coordsys</item>
@@ -402,10 +445,12 @@
         <item>cv</item>
         <item>cycle_digraph</item>
         <item>cycle_graph</item>
+        <item>cyclep</item>
         <item>cylinder</item>
         <item>cylindrical</item>
         <item>data_file_name</item>
         <item>days360</item>
+        <item>dblfloat</item>
         <item>dblint</item>
         <item>deactivate</item>
         <item>debugmode</item>
@@ -414,17 +459,21 @@
         <item>declare_dimensions</item>
         <item>declare_fundamental_dimensions</item>
         <item>declare_fundamental_units</item>
+        <item>declare_index_properties</item>
         <item>declare_qty</item>
         <item>declare_translated</item>
         <item>declare_unit_conversion</item>
         <item>declare_units</item>
         <item>declare_weights</item>
+        <item>decode_float</item>
+        <item>decode_time</item>
         <item>decreasing</item>
         <item>decsym</item>
         <item>default_let_rule_package</item>
         <item>defcon</item>
         <item>define</item>
         <item>define_alt_display</item>
+        <item>define_opproperty</item>
         <item>define_variable</item>
         <item>defint</item>
         <item>defmatch</item>
@@ -488,8 +537,16 @@
         <item>dispfun</item>
         <item>display</item>
         <item>display2d</item>
+        <item>display2d_unicode</item>
+        <item>display_box_double_lines</item>
+        <item>display_determinant_bars</item>
         <item>display_format_internal</item>
+        <item>display_index_separator</item>
+        <item>display_matrix_brackets</item>
+        <item>display_matrix_padding_horizontal</item>
+        <item>display_matrix_padding_vertical</item>
         <item>disprule</item>
+        <item>dispsym</item>
         <item>dispterms</item>
         <item>distrib</item>
         <item>distribute_over</item>
@@ -499,6 +556,8 @@
         <item>dkummer_m</item>
         <item>dkummer_u</item>
         <item>dlange</item>
+        <item>dlsode_init</item>
+        <item>dlsode_step</item>
         <item>do</item>
         <item>doallmxops</item>
         <item>dodecahedron_graph</item>
@@ -520,6 +579,7 @@
         <item>dotproduct</item>
         <item>dotscrules</item>
         <item>dotsimp</item>
+        <item>double_factorial</item>
         <item>dpart</item>
         <item>draw</item>
         <item>draw2d</item>
@@ -528,6 +588,7 @@
         <item>draw_graph</item>
         <item>draw_graph_program</item>
         <item>draw_realpart</item>
+        <item>draw_renderer</item>
         <item>drawdf</item>
         <item>dscalar</item>
         <item>e</item>
@@ -569,10 +630,13 @@
         <item>ematrix</item>
         <item>empty_graph</item>
         <item>emptyp</item>
+        <item>encode_time</item>
         <item>endcons</item>
         <item>endphi</item>
         <item>endtheta</item>
         <item>engineering_format_floats</item>
+        <item>engineering_format_max</item>
+        <item>engineering_format_min</item>
         <item>enhanced3d</item>
         <item>entermatrix</item>
         <item>entertensor</item>
@@ -588,6 +652,7 @@
         <item>erfflag</item>
         <item>erfi</item>
         <item>errcatch</item>
+        <item>errexp1</item>
         <item>error</item>
         <item>error_size</item>
         <item>error_syms</item>
@@ -599,6 +664,7 @@
         <item>ev_point</item>
         <item>eval</item>
         <item>eval_string</item>
+        <item>eval_string_lisp</item>
         <item>even</item>
         <item>evenfun</item>
         <item>evenp</item>
@@ -611,6 +677,7 @@
         <item>example</item>
         <item>exp</item>
         <item>expand</item>
+        <item>expand_hypergeometric</item>
         <item>expandwrt</item>
         <item>expandwrt_denom</item>
         <item>expandwrt_factored</item>
@@ -636,17 +703,21 @@
         <item>exptisolate</item>
         <item>exptsubst</item>
         <item>exsec</item>
+        <item>ext_diff</item>
         <item>extdiff</item>
         <item>extract_linear_equations</item>
         <item>extremal_subset</item>
         <item>ezgcd</item>
         <item>f90</item>
+        <item>f90_output_line_length_max</item>
         <item>facexpand</item>
         <item>facsum</item>
         <item>facsum_combine</item>
         <item>factcomb</item>
         <item>factlim</item>
         <item>factor</item>
+        <item>factor_max_degree</item>
+        <item>factor_max_degree_print_warning</item>
         <item>factorfacsum</item>
         <item>factorflag</item>
         <item>factorial</item>
@@ -665,13 +736,19 @@
         <item>features</item>
         <item>fernfale</item>
         <item>fft</item>
+        <item>fftpack5_fft</item>
+        <item>fftpack5_inverse_fft</item>
+        <item>fftpack5_inverse_real_fft</item>
+        <item>fftpack5_real_fft</item>
         <item>fib</item>
         <item>fibtophi</item>
         <item>fifth</item>
         <item>file_name</item>
         <item>file_output_append</item>
         <item>file_search</item>
+        <item>file_search_cache</item>
         <item>file_search_demo</item>
+        <item>file_search_ignore_dirs</item>
         <item>file_search_lisp</item>
         <item>file_search_maxima</item>
         <item>file_search_tests</item>
@@ -698,6 +775,12 @@
         <item>flipflag</item>
         <item>float</item>
         <item>float2bf</item>
+        <item>float_bits</item>
+        <item>float_eps</item>
+        <item>float_infinity_p</item>
+        <item>float_nan_p</item>
+        <item>float_precision</item>
+        <item>float_sign</item>
         <item>floatnump</item>
         <item>floor</item>
         <item>flower_snark</item>
@@ -711,7 +794,11 @@
         <item>font_size</item>
         <item>for</item>
         <item>forget</item>
+        <item>format</item>
+        <item>format_piece</item>
+        <item>fortcurrind</item>
         <item>fortindent</item>
+        <item>fortlinelen</item>
         <item>fortran</item>
         <item>fortspaces</item>
         <item>fourcos</item>
@@ -740,8 +827,11 @@
         <item>fullmapl</item>
         <item>fullratsimp</item>
         <item>fullratsubst</item>
+        <item>fullratsubstflag</item>
         <item>fullsetify</item>
         <item>funcsolve</item>
+        <item>function_arguments</item>
+        <item>function_calls</item>
         <item>functions</item>
         <item>fundamental_dimensions</item>
         <item>fundamental_units</item>
@@ -754,8 +844,12 @@
         <item>gamma_greek</item>
         <item>gamma_incomplete</item>
         <item>gamma_incomplete_generalized</item>
+        <item>gamma_incomplete_lower</item>
         <item>gamma_incomplete_regularized</item>
         <item>gammalim</item>
+        <item>garbage_collect</item>
+        <item>gate</item>
+        <item>gate_matrix</item>
         <item>gauss_a</item>
         <item>gauss_b</item>
         <item>gaussprob</item>
@@ -767,28 +861,50 @@
         <item>gd</item>
         <item>gdet</item>
         <item>gen_laguerre</item>
+        <item>gendecs</item>
         <item>generalized_lambert_w</item>
         <item>genfact</item>
+        <item>genfloat</item>
         <item>genindex</item>
         <item>genmatrix</item>
+        <item>genstmtincr</item>
+        <item>genstmtno</item>
         <item>gensumnum</item>
         <item>gensym</item>
+        <item>gentran</item>
+        <item>gentran_off</item>
+        <item>gentran_on</item>
+        <item>gentranin</item>
+        <item>gentraninshut</item>
+        <item>gentranlang</item>
+        <item>gentranopt</item>
+        <item>gentranout</item>
+        <item>gentranparser</item>
+        <item>gentranpop</item>
+        <item>gentranpush</item>
+        <item>gentranseg</item>
+        <item>gentranshut</item>
         <item>geo_amortization</item>
         <item>geo_annuity_fv</item>
         <item>geo_annuity_pv</item>
         <item>geomap</item>
         <item>geometric</item>
         <item>geometric_mean</item>
+        <item>geomview</item>
         <item>geomview_command</item>
         <item>geosum</item>
         <item>get</item>
+        <item>get_all_vertices_by_label</item>
+        <item>get_coef</item>
         <item>get_edge_weight</item>
+        <item>get_index_properties</item>
         <item>get_lu_factors</item>
         <item>get_output_stream_string</item>
         <item>get_pixel</item>
         <item>get_plot_option</item>
         <item>get_tex_environment</item>
         <item>get_tex_environment_default</item>
+        <item>get_unique_vertex_by_label</item>
         <item>get_vertex_label</item>
         <item>getcurrentdirectory</item>
         <item>getenv</item>
@@ -798,6 +914,7 @@
         <item>girth</item>
         <item>global_variances</item>
         <item>globalsolve</item>
+        <item>gnuplot</item>
         <item>gnuplot_close</item>
         <item>gnuplot_command</item>
         <item>gnuplot_curve_styles</item>
@@ -808,6 +925,7 @@
         <item>gnuplot_file_name</item>
         <item>gnuplot_out_file</item>
         <item>gnuplot_pdf_term_command</item>
+        <item>gnuplot_pipes</item>
         <item>gnuplot_pm3d</item>
         <item>gnuplot_png_term_command</item>
         <item>gnuplot_postamble</item>
@@ -816,7 +934,11 @@
         <item>gnuplot_replot</item>
         <item>gnuplot_reset</item>
         <item>gnuplot_restart</item>
+        <item>gnuplot_script_file</item>
+        <item>gnuplot_send</item>
         <item>gnuplot_start</item>
+        <item>gnuplot_strings</item>
+        <item>gnuplot_svg_background</item>
         <item>gnuplot_svg_term_command</item>
         <item>gnuplot_term</item>
         <item>gnuplot_view_args</item>
@@ -847,6 +969,8 @@
         <item>grind</item>
         <item>grobner_basis</item>
         <item>grotzch_graph</item>
+        <item>gruntz</item>
+        <item>guess_exact_value</item>
         <item>halfangles</item>
         <item>hamilton_cycle</item>
         <item>hamilton_path</item>
@@ -855,6 +979,9 @@
         <item>hankel_2</item>
         <item>harmonic</item>
         <item>harmonic_mean</item>
+        <item>harmonic_number</item>
+        <item>harmonic_to_psi</item>
+        <item>has_key</item>
         <item>hav</item>
         <item>head_angle</item>
         <item>head_both</item>
@@ -870,8 +997,11 @@
         <item>hipow</item>
         <item>histogram</item>
         <item>histogram_description</item>
+        <item>histogram_skyline</item>
         <item>hodge</item>
+        <item>hompack_polsys</item>
         <item>horner</item>
+        <item>hstep</item>
         <item>hypergeometric</item>
         <item>hypergeometric_representation</item>
         <item>hypergeometric_simp</item>
@@ -940,6 +1070,7 @@
         <item>info_display</item>
         <item>infolists</item>
         <item>init_atensor</item>
+        <item>init_cartan</item>
         <item>init_ctensor</item>
         <item>inm</item>
         <item>inmc1</item>
@@ -950,6 +1081,7 @@
         <item>inrt</item>
         <item>intanalysis</item>
         <item>integer</item>
+        <item>integer_decode_float</item>
         <item>integer_partitions</item>
         <item>integerp</item>
         <item>integervalued</item>
@@ -998,6 +1130,7 @@
         <item>is_graph_or_digraph</item>
         <item>is_isomorphic</item>
         <item>is_planar</item>
+        <item>is_power_of_two</item>
         <item>is_sconnected</item>
         <item>is_tree</item>
         <item>is_vertex_in_graph</item>
@@ -1011,6 +1144,7 @@
         <item>iterations</item>
         <item>itr</item>
         <item>jacobi</item>
+        <item>jacobi_am</item>
         <item>jacobi_cd</item>
         <item>jacobi_cn</item>
         <item>jacobi_cs</item>
@@ -1031,6 +1165,9 @@
         <item>julia_parameter</item>
         <item>julia_set</item>
         <item>julia_sin</item>
+        <item>k1</item>
+        <item>k2</item>
+        <item>kbateman</item>
         <item>kdels</item>
         <item>kdelta</item>
         <item>keepfloat</item>
@@ -1039,6 +1176,7 @@
         <item>kill</item>
         <item>killcontext</item>
         <item>kinvariant</item>
+        <item>km</item>
         <item>kostka</item>
         <item>kron_delta</item>
         <item>kronecker_product</item>
@@ -1094,6 +1232,10 @@
         <item>ldefint</item>
         <item>ldisp</item>
         <item>ldisplay</item>
+        <item>least_negative_float</item>
+        <item>least_negative_normalized_float</item>
+        <item>least_positive_float</item>
+        <item>least_positive_normalized_float</item>
         <item>leftjust</item>
         <item>legend</item>
         <item>legendre_p</item>
@@ -1105,7 +1247,10 @@
         <item>letrat</item>
         <item>letrules</item>
         <item>letsimp</item>
+        <item>levels</item>
         <item>levi_civita</item>
+        <item>levin_options</item>
+        <item>levin_u_sum</item>
         <item>lfg</item>
         <item>lfreeof</item>
         <item>lg</item>
@@ -1113,9 +1258,11 @@
         <item>lhospitallim</item>
         <item>lhs</item>
         <item>li</item>
+        <item>lie_diff</item>
         <item>liediff</item>
         <item>limit</item>
         <item>limsubst</item>
+        <item>linalg_rank</item>
         <item>line_graph</item>
         <item>line_type</item>
         <item>line_width</item>
@@ -1128,6 +1275,7 @@
         <item>linel</item>
         <item>linenum</item>
         <item>linewidth</item>
+        <item>linsert</item>
         <item>linsolve</item>
         <item>linsolve_params</item>
         <item>linsolvewarn</item>
@@ -1143,6 +1291,7 @@
         <item>listoftens</item>
         <item>listofvars</item>
         <item>listp</item>
+        <item>literal</item>
         <item>lmax</item>
         <item>lmin</item>
         <item>lmxchar</item>
@@ -1171,10 +1320,14 @@
         <item>lorentz_gauge</item>
         <item>lowercasep</item>
         <item>lpart</item>
+        <item>lrats_max_iter</item>
         <item>lratsubst</item>
         <item>lreduce</item>
+        <item>lreplace</item>
         <item>lriem</item>
         <item>lriemann</item>
+        <item>lrsetq</item>
+        <item>lsetq</item>
         <item>lsquares_estimates</item>
         <item>lsquares_estimates_approximate</item>
         <item>lsquares_estimates_exact</item>
@@ -1217,6 +1370,8 @@
         <item>maperror</item>
         <item>maplist</item>
         <item>mapprint</item>
+        <item>markedvarp</item>
+        <item>markvar</item>
         <item>mat_cond</item>
         <item>mat_fullunblocker</item>
         <item>mat_function</item>
@@ -1225,6 +1380,7 @@
         <item>mat_unblocker</item>
         <item>matchdeclare</item>
         <item>matchfix</item>
+        <item>matching_parts</item>
         <item>mathml_display</item>
         <item>matrix</item>
         <item>matrix_element_add</item>
@@ -1243,6 +1399,7 @@
         <item>max_matching</item>
         <item>maxapplydepth</item>
         <item>maxapplyheight</item>
+        <item>maxexpprintlen</item>
         <item>maxima_tempdir</item>
         <item>maxima_userdir</item>
         <item>maximize_lp</item>
@@ -1295,8 +1452,10 @@
         <item>min_edge_cut</item>
         <item>min_vertex_cover</item>
         <item>min_vertex_cut</item>
+        <item>minclinelen</item>
         <item>minf</item>
         <item>minfactorial</item>
+        <item>minfortlinelen</item>
         <item>minimalPoly</item>
         <item>minimize_lp</item>
         <item>minimum_spanning_tree</item>
@@ -1314,12 +1473,15 @@
         <item>mode_checkp</item>
         <item>mode_declare</item>
         <item>mode_identity</item>
+        <item>modedeclare</item>
         <item>modular_linear_solver</item>
         <item>modulus</item>
         <item>moebius</item>
         <item>mon2schur</item>
         <item>mono</item>
         <item>monomial_dimensions</item>
+        <item>most_negative_float</item>
+        <item>most_positive_float</item>
         <item>multi_display_for_texinfo</item>
         <item>multi_elem</item>
         <item>multi_orbit</item>
@@ -1350,6 +1512,7 @@
         <item>newdet</item>
         <item>newline</item>
         <item>newton</item>
+        <item>newtondebug</item>
         <item>newtonepsilon</item>
         <item>newtonmaxiter</item>
         <item>next</item>
@@ -1369,10 +1532,12 @@
         <item>nonegative_lp</item>
         <item>noninteger</item>
         <item>nonmetricity</item>
+        <item>nonnegative_lp</item>
         <item>nonnegintegerp</item>
         <item>nonscalar</item>
         <item>nonscalarp</item>
         <item>nonzeroandfreeof</item>
+        <item>normalize</item>
         <item>not</item>
         <item>notequal</item>
         <item>noun</item>
@@ -1430,12 +1595,14 @@
         <item>opsubst</item>
         <item>optimize</item>
         <item>optimprefix</item>
+        <item>optimvarname</item>
         <item>optionset</item>
         <item>or</item>
         <item>orbit</item>
         <item>orbits</item>
         <item>ordergreat</item>
         <item>ordergreatp</item>
+        <item>ordering</item>
         <item>orderless</item>
         <item>orderlessp</item>
         <item>orientation</item>
@@ -1449,6 +1616,7 @@
         <item>outchar</item>
         <item>outermap</item>
         <item>outofpois</item>
+        <item>output_format_for_help</item>
         <item>packagefile</item>
         <item>pade</item>
         <item>palette</item>
@@ -1463,7 +1631,11 @@
         <item>part2cont</item>
         <item>partfrac</item>
         <item>partition</item>
+        <item>partition_Taylor</item>
+        <item>partition_poly</item>
+        <item>partition_series</item>
         <item>partition_set</item>
+        <item>partition_trig</item>
         <item>partpol</item>
         <item>partswitch</item>
         <item>path_digraph</item>
@@ -1501,10 +1673,27 @@
         <item>pdf_student_t</item>
         <item>pdf_weibull</item>
         <item>pearson_skewness</item>
+        <item>perm_cycles</item>
+        <item>perm_decomp</item>
+        <item>perm_inverse</item>
+        <item>perm_length</item>
+        <item>perm_lex_next</item>
+        <item>perm_lex_rank</item>
+        <item>perm_lex_unrank</item>
+        <item>perm_next</item>
+        <item>perm_parity</item>
+        <item>perm_rank</item>
+        <item>perm_undecomp</item>
+        <item>perm_unrank</item>
         <item>permanent</item>
+        <item>permp</item>
+        <item>perms</item>
+        <item>perms_lex</item>
+        <item>permult</item>
         <item>permut</item>
         <item>permutation</item>
         <item>permutations</item>
+        <item>permute</item>
         <item>petersen_graph</item>
         <item>petrov</item>
         <item>pfeformat</item>
@@ -1528,6 +1717,7 @@
         <item>plot_options</item>
         <item>plot_realpart</item>
         <item>plotdf</item>
+        <item>plotepsilon</item>
         <item>ploteq</item>
         <item>plsquares</item>
         <item>png_file</item>
@@ -1607,6 +1797,8 @@
         <item>posfun</item>
         <item>position</item>
         <item>postfix</item>
+        <item>postsubscript</item>
+        <item>postsuperscript</item>
         <item>potential</item>
         <item>power_mod</item>
         <item>powerdisp</item>
@@ -1614,8 +1806,12 @@
         <item>powerset</item>
         <item>pred</item>
         <item>prederror</item>
+        <item>prefer_d</item>
         <item>prefix</item>
+        <item>presubscript</item>
+        <item>presuperscript</item>
         <item>prev_prime</item>
+        <item>primelmt</item>
         <item>primep</item>
         <item>primep_number_of_tests</item>
         <item>primes</item>
@@ -1639,6 +1835,11 @@
         <item>ps_file</item>
         <item>psexpand</item>
         <item>psi</item>
+        <item>pslq_depth</item>
+        <item>pslq_integer_relation</item>
+        <item>pslq_precision</item>
+        <item>pslq_status</item>
+        <item>pslq_threshold</item>
         <item>psubst</item>
         <item>ptriangularize</item>
         <item>pui</item>
@@ -1650,8 +1851,14 @@
         <item>push</item>
         <item>put</item>
         <item>pv</item>
+        <item>pwilt</item>
+        <item>pytranslate</item>
+        <item>qdisplay</item>
+        <item>qmatrix</item>
+        <item>qmeasure</item>
         <item>qput</item>
         <item>qrange</item>
+        <item>qswap</item>
         <item>qty</item>
         <item>quad_control</item>
         <item>quad_qag</item>
@@ -1691,6 +1898,7 @@
         <item>quantile_student_t</item>
         <item>quantile_weibull</item>
         <item>quartile_skewness</item>
+        <item>qubits</item>
         <item>quit</item>
         <item>qunit</item>
         <item>quotient</item>
@@ -1728,6 +1936,7 @@
         <item>random_noncentral_student_t</item>
         <item>random_normal</item>
         <item>random_pareto</item>
+        <item>random_perm</item>
         <item>random_permutation</item>
         <item>random_poisson</item>
         <item>random_rayleigh</item>
@@ -1738,6 +1947,7 @@
         <item>random_weibull</item>
         <item>range</item>
         <item>rank</item>
+        <item>ranks</item>
         <item>rassociative</item>
         <item>rat</item>
         <item>ratalgdenom</item>
@@ -1751,9 +1961,11 @@
         <item>ratepsilon</item>
         <item>ratexpand</item>
         <item>ratfac</item>
+        <item>ratfor</item>
         <item>ratinterpol</item>
         <item>rational</item>
         <item>rationalize</item>
+        <item>ratlinelen</item>
         <item>ratmx</item>
         <item>ratnumer</item>
         <item>ratnump</item>
@@ -1803,6 +2015,12 @@
         <item>reduce_consts</item>
         <item>reduce_order</item>
         <item>refcheck</item>
+        <item>regex_compile</item>
+        <item>regex_match</item>
+        <item>regex_match_pos</item>
+        <item>regex_split</item>
+        <item>regex_subst</item>
+        <item>regex_subst_first</item>
         <item>region</item>
         <item>region_boundaries</item>
         <item>region_boundaries_plus</item>
@@ -1822,6 +2040,7 @@
         <item>remove_edge</item>
         <item>remove_fundamental_dimensions</item>
         <item>remove_fundamental_units</item>
+        <item>remove_index_properties</item>
         <item>remove_plot_option</item>
         <item>remove_vertex</item>
         <item>rempart</item>
@@ -1832,7 +2051,9 @@
         <item>rename_file</item>
         <item>reset</item>
         <item>reset_displays</item>
+        <item>reset_plot_options</item>
         <item>residue</item>
+        <item>resimplify</item>
         <item>resolution</item>
         <item>resolvante</item>
         <item>resolvante_alternee1</item>
@@ -1860,6 +2081,7 @@
         <item>rinvariant</item>
         <item>risch</item>
         <item>rk</item>
+        <item>rk_adaptive</item>
         <item>rmdir</item>
         <item>rmxchar</item>
         <item>rncombine</item>
@@ -1877,10 +2099,12 @@
         <item>rowop</item>
         <item>rowswap</item>
         <item>rreduce</item>
+        <item>rsetq</item>
         <item>run_testsuite</item>
         <item>run_viewer</item>
         <item>same_xy</item>
         <item>same_xyz</item>
+        <item>sample</item>
         <item>save</item>
         <item>savedef</item>
         <item>savefactors</item>
@@ -1889,6 +2113,7 @@
         <item>scalarmatrixp</item>
         <item>scalarp</item>
         <item>scale</item>
+        <item>scale_float</item>
         <item>scale_lp</item>
         <item>scaled_bessel_i</item>
         <item>scaled_bessel_i0</item>
@@ -1943,6 +2168,7 @@
         <item>show_edge_type</item>
         <item>show_edge_width</item>
         <item>show_edges</item>
+        <item>show_form</item>
         <item>show_id</item>
         <item>show_label</item>
         <item>show_vertex_color</item>
@@ -1969,6 +2195,7 @@
         <item>simpsum</item>
         <item>simtran</item>
         <item>sin</item>
+        <item>sinc</item>
         <item>sinh</item>
         <item>sinnpiflag</item>
         <item>sinsert</item>
@@ -2001,6 +2228,7 @@
         <item>skewness_student_t</item>
         <item>skewness_weibull</item>
         <item>slength</item>
+        <item>slommel</item>
         <item>smake</item>
         <item>small_rhombicosidodecahedron_graph</item>
         <item>small_rhombicuboctahedron_graph</item>
@@ -2011,6 +2239,7 @@
         <item>snub_cube_graph</item>
         <item>snub_dodecahedron_graph</item>
         <item>solve</item>
+        <item>solve_congruences</item>
         <item>solve_rec</item>
         <item>solve_rec_rat</item>
         <item>solvedecomposes</item>
@@ -2039,6 +2268,7 @@
         <item>spherical_to_xyz</item>
         <item>splice</item>
         <item>split</item>
+        <item>splitfield</item>
         <item>sposition</item>
         <item>spring_embedding_depth</item>
         <item>sprint</item>
@@ -2101,6 +2331,7 @@
         <item>strimr</item>
         <item>string</item>
         <item>string_to_octets</item>
+        <item>string_to_regex</item>
         <item>stringdisp</item>
         <item>stringout</item>
         <item>stringp</item>
@@ -2142,6 +2373,7 @@
         <item>system</item>
         <item>t</item>
         <item>tab</item>
+        <item>tablen</item>
         <item>take_channel</item>
         <item>take_inference</item>
         <item>tan</item>
@@ -2160,6 +2392,10 @@
         <item>tellrat</item>
         <item>tellsimp</item>
         <item>tellsimpafter</item>
+        <item>tempvar</item>
+        <item>tempvarname</item>
+        <item>tempvarnum</item>
+        <item>tempvartype</item>
         <item>tensorkill</item>
         <item>tentex</item>
         <item>tenth</item>
@@ -2179,6 +2415,7 @@
         <item>tex1</item>
         <item>tex_display</item>
         <item>texput</item>
+        <item>th</item>
         <item>thetaresolution</item>
         <item>third</item>
         <item>throw</item>
@@ -2188,6 +2425,7 @@
         <item>timer</item>
         <item>timer_devalue</item>
         <item>timer_info</item>
+        <item>timer_reset</item>
         <item>title</item>
         <item>tldefint</item>
         <item>tlimit</item>
@@ -2197,12 +2435,14 @@
         <item>to_poly_solve</item>
         <item>todd_coxeter</item>
         <item>toeplitz</item>
+        <item>toffoli</item>
         <item>tokens</item>
         <item>topological_sort</item>
         <item>totaldisrep</item>
         <item>totalfourier</item>
         <item>totient</item>
         <item>tpartpol</item>
+        <item>tprod</item>
         <item>tr</item>
         <item>tr_array_as_ref</item>
         <item>tr_bound_function_applyp</item>
@@ -2221,6 +2461,7 @@
         <item>tr_warn_undefined_variable</item>
         <item>tr_warnings_get</item>
         <item>trace</item>
+        <item>trace_break_arg</item>
         <item>trace_options</item>
         <item>tracematrix</item>
         <item>track</item>
@@ -2240,14 +2481,18 @@
         <item>treinat</item>
         <item>triangle</item>
         <item>triangularize</item>
+        <item>trigeval</item>
         <item>trigexpand</item>
         <item>trigexpandplus</item>
         <item>trigexpandtimes</item>
+        <item>trigfactor</item>
         <item>triginverses</item>
         <item>trigrat</item>
         <item>trigreduce</item>
         <item>trigsign</item>
         <item>trigsimp</item>
+        <item>trigsolve</item>
+        <item>trigvalue</item>
         <item>trivial_solutions</item>
         <item>true</item>
         <item>trunc</item>
@@ -2260,11 +2505,13 @@
         <item>ttyoff</item>
         <item>tube</item>
         <item>tutte_graph</item>
+        <item>type</item>
         <item>ueivects</item>
         <item>ufg</item>
         <item>uforget</item>
         <item>ug</item>
         <item>ultraspherical</item>
+        <item>uncoef</item>
         <item>und</item>
         <item>underlying_graph</item>
         <item>undiff</item>
@@ -2272,6 +2519,7 @@
         <item>unicode_to_utf8</item>
         <item>union</item>
         <item>unique</item>
+        <item>unit_in_last_place</item>
         <item>unit_step</item>
         <item>unit_vectors</item>
         <item>uniteigenvectors</item>
@@ -2280,6 +2528,7 @@
         <item>unitvector</item>
         <item>unknown</item>
         <item>unless</item>
+        <item>unmarkvar</item>
         <item>unorder</item>
         <item>unsum</item>
         <item>untellrat</item>
@@ -2290,8 +2539,10 @@
         <item>uricci</item>
         <item>uriem</item>
         <item>uriemann</item>
+        <item>url_base</item>
         <item>us_ascii_only</item>
         <item>use_fast_arrays</item>
+        <item>usefortcomplex</item>
         <item>user_preamble</item>
         <item>usersetunits</item>
         <item>utf8_to_unicode</item>
@@ -2347,7 +2598,32 @@
         <item>vertices_to_cycle</item>
         <item>vertices_to_path</item>
         <item>view</item>
+        <item>warning</item>
         <item>warnings</item>
+        <item>wc_defaultsigma</item>
+        <item>wc_defaultvaluespertol</item>
+        <item>wc_distrib2rssparams</item>
+        <item>wc_distrib2toldata</item>
+        <item>wc_ewc_simplify</item>
+        <item>wc_getrssparams</item>
+        <item>wc_inputvalueassumptions</item>
+        <item>wc_inputvalueranges</item>
+        <item>wc_inputvalues_max</item>
+        <item>wc_inputvalues_min</item>
+        <item>wc_max</item>
+        <item>wc_min</item>
+        <item>wc_mintypmax</item>
+        <item>wc_mintypmax2tol</item>
+        <item>wc_mintypmax_num</item>
+        <item>wc_mintypmax_percent</item>
+        <item>wc_mintypmax_rss</item>
+        <item>wc_mintypmax_rss_percent</item>
+        <item>wc_montecarlo</item>
+        <item>wc_systematic</item>
+        <item>wc_tol_sigmas</item>
+        <item>wc_tolappend</item>
+        <item>wc_tolassumptions</item>
+        <item>wc_typicalvalues</item>
         <item>weyl</item>
         <item>wheel_graph</item>
         <item>while</item>
@@ -2356,10 +2632,12 @@
         <item>wigner_3j</item>
         <item>wigner_6j</item>
         <item>wigner_9j</item>
+        <item>window</item>
         <item>windowname</item>
         <item>windowtitle</item>
         <item>wired_surface</item>
         <item>wireframe</item>
+        <item>with_default_2d_display</item>
         <item>with_stdout</item>
         <item>write_binary_data</item>
         <item>write_data</item>
@@ -2376,6 +2654,8 @@
         <item>xlabel</item>
         <item>xlabel_secondary</item>
         <item>xlength</item>
+        <item>xmaxima</item>
+        <item>xmaxima_plot_command</item>
         <item>xrange</item>
         <item>xrange_secondary</item>
         <item>xreduce</item>
@@ -2400,6 +2680,7 @@
         <item>ylabel</item>
         <item>ylabel_secondary</item>
         <item>ylength</item>
+        <item>yp</item>
         <item>yrange</item>
         <item>yrange_secondary</item>
         <item>ytics</item>
