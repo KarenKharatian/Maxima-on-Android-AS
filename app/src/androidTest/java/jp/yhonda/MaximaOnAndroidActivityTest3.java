@@ -5,7 +5,6 @@ import androidx.test.espresso.DataInteraction;
 import androidx.test.espresso.ViewInteraction;
 import androidx.test.espresso.web.assertion.WebViewAssertions;
 import androidx.test.espresso.web.matcher.DomMatchers;
-import androidx.test.espresso.web.sugar.Web;
 import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
@@ -142,7 +141,7 @@ public class MaximaOnAndroidActivityTest3 {
         appCompatMultiAutoCompleteTextView2.perform(replaceText("plot2d(x^2,[x,-2,2])"), closeSoftKeyboard());
 
         ViewInteraction appCompatButton = onView(
-                allOf(withId(R.id.enterB), withText("Enter"),
+                allOf(withId(R.id.enterButton), withText("Enter"),
                         childAtPosition(
                                 childAtPosition(
                                         withClassName(is("android.widget.LinearLayout")),

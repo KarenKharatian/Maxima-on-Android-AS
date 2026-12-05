@@ -1,6 +1,7 @@
 /*
     Copyright 2012, 2013, 2014, 2015, 2016, 2017 Yasuaki Honda (yasuaki.honda@gmail.com)
     Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+
     Modified in 2026 by RoyalXXX. See Git history for details.
 
     This file is part of MaximaOnAndroid.
@@ -21,6 +22,7 @@
 
 package jp.yhonda;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
@@ -48,14 +50,11 @@ import android.webkit.WebViewClient;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.MultiAutoCompleteTextView;
-import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
-
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.pm.PackageInfoCompat;
-
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -78,7 +77,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	int mcmdArrayIndex = 0;
 	Activity thisActivity = this;
 	String maximaURL = null;
-
 	String manjp = "file:///android_asset/maxima-doc/ja/index.html";
 	String manen = "file:///android_asset/maxima-doc/en/index.html";
 	String manURL;
@@ -88,14 +86,11 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	MultiAutoCompleteTextView editText;
 	Button enterB;
 	WebView webview;
-	ScrollView scview;
 	CommandExec maximaProccess;
 	File internalDir;
 	MaximaVersion mvers = new MaximaVersion(5, 50, 0);
-
 	private static final int READ_REQUEST_CODE = 42;
 	private static final long SCRIPT_FILE_MAX_SIZE = 10000000L;
-
 	/* Settings changed in MoAPreferenceActivity; applied in onResume(). */
 	private final Set<String> changedSettings = new HashSet<String>();
 	private final SharedPreferences.OnSharedPreferenceChangeListener settingsListener =
@@ -106,7 +101,8 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				}
 			};
 
-	@Override
+	@SuppressLint("SetJavaScriptEnabled")
+    @Override
 	public void onCreate(Bundle savedInstanceState) {
 		Log.d("MoA", "onCreate()");
 		super.onCreate(savedInstanceState);
@@ -119,9 +115,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 						Toast.LENGTH_LONG).show();
 			}
 		});
-
 		maximaURL = "file:///android_asset/maxima_svg.html";
-
 		PreferenceManager.setDefaultValues(this, R.xml.preference, false);
 		SharedPreferences settings = PreferenceManager
 				.getDefaultSharedPreferences(this);
@@ -144,12 +138,10 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				Log.v("MoA", "sc=" + Float.toString(sc));
 				view.setInitialScale((int) (100 * sc));
 			}
-
 		});
 		float sc = settings.getFloat("maxima main scale", 1.5f);
 		Log.v("MoA", "onCreate sc=" + Float.toString(sc));
 		webview.setInitialScale((int) (100 * sc));
-
 		webview.getSettings().setBuiltInZoomControls(true);
 		webview.getSettings().setDisplayZoomControls(false);
 
@@ -161,8 +153,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				return true;
 			}
 		});
-		scview = (ScrollView) findViewById(R.id.scrollView1);
-
 		webview.addJavascriptInterface(this, "MOA");
 
 		editText = (MultiAutoCompleteTextView) findViewById(R.id.editText1);
@@ -175,7 +165,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		}
 
 		editText.setOnEditorActionListener(this);
-
 		ArrayAdapter<String> adapter =
 				new ArrayAdapter<String>(this,
 						android.R.layout.simple_dropdown_item_1line, getResources().getStringArray(R.array.MaximaCompletionList));
@@ -183,7 +172,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		editText.setAdapter(adapter);
 		webview.setOnTouchListener(this);
 
-		enterB = (Button) findViewById(R.id.enterB);
+		enterB = (Button) findViewById(R.id.enterButton);
 		enterB.setOnClickListener(new View.OnClickListener() {
 			public void onClick(View v) {
 				editText.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
@@ -204,7 +193,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				|| !((new File(internalDir + "/additions")).exists())
 				|| !((new File(internalDir + "/init.lisp")).exists())
 				|| !(new File(internalDir + "/maxima-" + mvers.versionString()))
-						.exists()) {
+				.exists()) {
 			Intent intent = new Intent(this, MOAInstallerActivity.class);
 			intent.setAction(Intent.ACTION_VIEW);
 			intent.putExtra("version", mvers.versionString());
@@ -238,31 +227,30 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				}
 			}
 		} else if ("MOAInstallerActivity".equals(sender)) {
-            if (resultCode == RESULT_OK) {
+			if (resultCode == RESULT_OK) {
 				/* everything is installed properly. */
-                mvers.saveVersToSharedPrefs(this);
-                saveInstalledAppVersionCode();
-                new Thread(new Runnable() {
-                    @Override
-                    public void run() {
-                        startMaxima();
-                    }
-                }).start();
-
-            } else {
-                new AlertDialog.Builder(this)
-                        .setTitle(R.string.installer_title)
-                        .setMessage(R.string.install_failure)
-                        .setPositiveButton(R.string.OK,
-                                new DialogInterface.OnClickListener() {
-                                    @Override
-                                    public void onClick(DialogInterface dialog,
-                                                        int which) {
-                                        finish();
-                                    }
-                                }).show();
-            }
-        }
+				mvers.saveVersToSharedPrefs(this);
+				saveInstalledAppVersionCode();
+				new Thread(new Runnable() {
+					@Override
+					public void run() {
+						startMaxima();
+					}
+				}).start();
+			} else {
+				new AlertDialog.Builder(this)
+						.setTitle(R.string.installer_title)
+						.setMessage(R.string.install_failure)
+						.setPositiveButton(R.string.OK,
+								new DialogInterface.OnClickListener() {
+									@Override
+									public void onClick(DialogInterface dialog,
+														int which) {
+										finish();
+									}
+								}).show();
+			}
+		}
 	}
 
 	@Override
@@ -270,26 +258,21 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		Log.d("MoA","onResume");
 		super.onResume();
 		SharedPreferences sharedPrefs=PreferenceManager.getDefaultSharedPreferences(this);
-
 		if (changedSettings.contains("auto_completion_check_box_pref")) {
 			editText.setThreshold(sharedPrefs.getBoolean("auto_completion_check_box_pref", true) ? 2 : 100);
 		}
-
 		if (changedSettings.contains("manURL")) {
 			manLangChanged=true;
 			manURL=migrateManualURL(sharedPrefs);
 		} else {
 			manLangChanged=false;
 		}
-
 		if (changedSettings.contains("fontSize1")) {
 			editText.setTextSize((float) Integer.parseInt(sharedPrefs.getString("fontSize1","20")));
 		}
-
 		if (changedSettings.contains("fontSize2")) {
 			webview.loadUrl("javascript:window.ChangeExpSize(" + sharedPrefs.getString("fontSize2","20") + ")");
 		}
-
 		changedSettings.clear();
 	}
 
@@ -312,7 +295,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			Log.d("MoA", "exception1");
 			e1.printStackTrace();
 		}
-
 		runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl(maximaURL);}});
 		if (!(new File(internalDir + "/maxima-" + mvers.versionString()))
 				.exists()) {
@@ -328,7 +310,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		env.put("MAXIMA_USERDIR", internalDir + "/maxima-userdir");
 		env.put("MOA_GNUPLOT", NativeBinaries.path(this, NativeBinaries.GNUPLOT));
 		env.put("GNUPLOT_JS_DIR", internalDir + "/additions/gnuplot/js");
-
 		maximaProccess = new CommandExec();
 		try {
 			maximaProccess.execCommand(list, env);
@@ -413,11 +394,12 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 	@JavascriptInterface
 	public void scrollToEnd() {
-		// Called from JavaScript (not the UI thread); give MathJax time to render.
-		scview.postDelayed(new Runnable() {
+		// Called from JavaScript (off the UI thread); wait briefly for MathJax layout before scrolling.
+		webview.postDelayed(new Runnable() {
 			@Override
 			public void run() {
-				scview.fullScroll(ScrollView.FOCUS_DOWN);
+				// Scroll WebView directly to the bottom of the rendered document.
+				webview.pageDown(true);
 			}
 		}, 1000);
 	}
@@ -441,7 +423,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			}
 			inited=true;
 		}
-
 		Log.v("MoA", "sem released");
 		String cmdstr = editText.getText().toString();
 		if ((keyEvent == null) || (keyEvent.getAction() == KeyEvent.ACTION_UP)) {
@@ -471,7 +452,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 					showHTML(manjp, true);
 					return true;
 				}
-
 				removeTmpFiles();
 				cmdstr = maxima_syntax_check(cmdstr);
 				maximaProccess.maximaCmd(cmdstr + "\n");
@@ -484,12 +464,13 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				e.printStackTrace();
 				exitMOA();
 			}
-
 			final String cmdstr2 = cmdstr;
 			runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl("javascript:window.UpdateInput('"
 					+ escapeChars(cmdstr2) + "<br>" + "')");}});
+
 			String resString = maximaProccess.getProcessResult();
 			maximaProccess.clearStringBuilder();
+
 			while (isStartQepcadString(resString)) {
 				List<String> list = new ArrayList<String>();
 				// qepcad reads its help file from $qe/bin and talks to maxima via files.
@@ -514,16 +495,19 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				resString = maximaProccess.getProcessResult();
 				maximaProccess.clearStringBuilder();
 			}
-
 			// Maxima runs gnuplot itself; a plot command leaves maxout.html.
 			if (new File(internalDir, "maxout.html").exists()) {
 				showGraph();
 			}
-
 			displayMaximaCmdResults(resString);
-
+			// Post so any IME/KeyEvent post-processing finishes before selecting all input text.
+			editText.post(new Runnable() {
+				@Override
+				public void run() {
+					editText.selectAll();
+				}
+			});
 		}
-
 		return true;
 	}
 
@@ -538,7 +522,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			displayMaximaCmdResults(res.substring(0, i));
 			return true;
 		}
-
 	}
 
 	private String maxima_syntax_check(String cmd) {
@@ -584,7 +567,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	static private String substitute(String input, String pattern,
-			String replacement) {
+									 String replacement) {
 		return MaximaText.substitute(input, pattern, replacement);
 	}
 
@@ -596,11 +579,11 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		this.startActivity(intent);
 	}
 
-    private void showPreference() {
-        Intent intent = new Intent(this, MoAPreferenceActivity.class);
-        intent.setAction(Intent.ACTION_VIEW);
-        this.startActivity(intent);
-    }
+	private void showPreference() {
+		Intent intent = new Intent(this, MoAPreferenceActivity.class);
+		intent.setAction(Intent.ACTION_VIEW);
+		this.startActivity(intent);
+	}
 
 	private void showManual() {
 		Intent intent = new Intent(this, ManualActivity.class);
@@ -653,7 +636,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		}
 		finishAndRemoveTask();
 	}
-	
+
 	/*
 	 * The manual moved from maxima-doc/[en/]<lang>/maxima.html (Maxima 5.41) to
 	 * maxima-doc/<lang>/index.html; map a stored choice to the new layout.

@@ -63,6 +63,7 @@
     <string name="menu_pt_man">Portuguese manual</string>
     <string name="toast_no_graph">No graph to show.</string>
     <string name="enter">Enter</string>
+    <string name="enter_command_hint">Enter Maxima command…</string>
     <string name="alert_file_path">Enter file path</string>
     <string name="ok">Ok</string>
     <string name="error_loading_script_file">Could not load script file!</string>
