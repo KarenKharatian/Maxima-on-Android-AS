@@ -28,7 +28,7 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 ## 👥 Contributors
 
-### 🛠️ RoyalXXX
+### 🛠️ [RoyalXXX](https://github.com/RoyalXXX/Maxima-on-Android-AS)
 
 Modernization of the project's build system and code base:
 
@@ -36,7 +36,7 @@ Modernization of the project's build system and code base:
 - Fixes in the project's **Java/HTML files** (work is ongoing).
 - **Dependency updates**, including the move to **target SDK 37**.
 
-### 🔬 rszabolcs
+### 🔬 [rszabolcs](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
 Updated the components of Maxima on Android:
 
@@ -71,7 +71,7 @@ Updated the components of Maxima on Android:
 ./gradlew connectedDebugAndroidTest  the same tests on a connected device/emulator
 ```
 
-### 🏛️ Yasuaki Honda — original author
+### 🏛️ [YasuakiHonda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
 
 Yasuaki Honda is the original author of Maxima on Android and developed it up to version **3.2.1**. He released the code under the **GNU GPL, version 2**.
 
