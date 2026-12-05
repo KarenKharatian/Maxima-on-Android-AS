@@ -12,7 +12,7 @@ Maxima · ECL · Gnuplot · QEPCAD B · MathJax — all running natively on Andr
 ![ECL](https://img.shields.io/badge/ECL-26.5.5-lightgrey)
 ![Gnuplot](https://img.shields.io/badge/Gnuplot-6.0.5-red)
 ![MathJax](https://img.shields.io/badge/MathJax-2.7.9-green)
-![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 </div>
 
