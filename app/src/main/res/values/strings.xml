@@ -43,7 +43,7 @@
     <string name="install_maxima_binary">Installing Maxima binary</string>
     <string name="quit_hint">Use Quit in the menu.</string>
     <string name="man_back_to_maxima">Back to Maxima</string>
-    <string name="menu_about">About Maxima on Android</string>
+    <string name="menu_about">About</string>
     <string name="menu_graph">Graph</string>
     <string name="menu_load_script">Load script file</string>
     <string name="menu_manual">Manual</string>

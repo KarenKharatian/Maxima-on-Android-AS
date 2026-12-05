@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
     <item
-        android:id="@+id/about"
-        android:titleCondensed="About MoA"
-        android:title="@string/menu_about"/>
-    <item
         android:id="@+id/man"
         android:titleCondensed="Man"
         android:title="@string/menu_manual"/>
@@ -12,10 +8,6 @@
         android:id="@+id/graph"
         android:titleCondensed="Graph"
         android:title="@string/menu_graph"/>
-    <item
-        android:id="@+id/quit"
-        android:titleCondensed="Quit"
-        android:title="@string/menu_quit"/>
 
     <item
         android:id="@+id/preference"
@@ -37,6 +29,14 @@
         android:id="@+id/loadscript"
         android:titleCondensed="Load script file"
         android:title="@string/menu_load_script"/>
-    
+    <item
+        android:id="@+id/about"
+        android:title="@string/menu_about"
+        android:titleCondensed="About MoA" />
+    <item
+        android:id="@+id/quit"
+        android:title="@string/menu_quit"
+        android:titleCondensed="Quit" />
+
 
 </menu>

@@ -1,5 +1,8 @@
 /*
     Copyright 2012, 2013, 2014, 2015, 2016, 2017 Yasuaki Honda (yasuaki.honda@gmail.com)
+    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+    Modified in 2026 by RoyalXXX. See Git history for details.
+
     This file is part of MaximaOnAndroid.
 
     MaximaOnAndroid is free software: you can redistribute it and/or modify
@@ -640,7 +643,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	private void exitMOA() {
 		try {
 			maximaProccess.maximaCmd("quit();\n");
-			finish();
+			finishAndRemoveTask();
 		} catch (IOException e) {
 			Log.d("MoA", "exception7");
 			e.printStackTrace();
@@ -648,7 +651,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			Log.d("MoA", "exception8");
 			e.printStackTrace();
 		}
-		finish();
+		finishAndRemoveTask();
 	}
 	
 	/*
