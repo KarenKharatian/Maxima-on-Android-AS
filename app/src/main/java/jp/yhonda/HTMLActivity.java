@@ -1,5 +1,8 @@
 /*
     Copyright 2012, 2013, Yasuaki Honda (yasuaki.honda@gmail.com)
+    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+    Modified in 2026 by RoyalXXX. See Git history for details.
+
     This file is part of MaximaOnAndroid.
 
     MaximaOnAndroid is free software: you can redistribute it and/or modify
@@ -18,6 +21,7 @@
 
 package jp.yhonda;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
@@ -39,7 +43,8 @@ public class HTMLActivity extends AppCompatActivity {
 		}
 	};
 
-	@Override
+	@SuppressLint("SetJavaScriptEnabled")
+    @Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		SystemBars.setUp(this);
@@ -73,6 +78,7 @@ public class HTMLActivity extends AppCompatActivity {
 
 		String url = getIntent().getStringExtra("url");
 		webview.setContentDescription(url);
-		webview.loadUrl(url);
+        assert url != null;
+        webview.loadUrl(url);
 	}
 }
