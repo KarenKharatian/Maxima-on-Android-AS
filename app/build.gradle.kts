@@ -56,18 +56,18 @@ android {
             localDevices {
                 // Emulator managed by Gradle for the instrumented tests, on the
                 // targeted Android version:
-                //   ./gradlew pixel7Api37DebugAndroidTest
+                //   ./gradlew mediumPhoneApi37DebugAndroidTest
                 // The google image is used because the app needs WebView.
-                create("pixel7Api37") {
-                    device = "Pixel 7"
+                create<ManagedVirtualDevice>("mediumPhoneApi37") {
+                    device = "Medium Phone"
                     apiLevel = 37
                     systemImageSource = "google"
                 }
                 // The same with 16 KB memory pages: the native programs must
                 // run there too (Google Play requires 16 KB support).
-                //   ./gradlew pixel7Api37Ps16kDebugAndroidTest
-                create("pixel7Api37Ps16k") {
-                    device = "Pixel 7"
+                //   ./gradlew mediumPhoneApi37Ps16kDebugAndroidTest
+                create<ManagedVirtualDevice>("mediumPhoneApi37Ps16k") {
+                    device = "Medium Phone"
                     apiLevel = 37
                     systemImageSource = "google"
                     pageAlignment = ManagedVirtualDevice.PageAlignment.FORCE_16KB_PAGES
