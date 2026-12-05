@@ -35,6 +35,7 @@ Modernization of the project's build system and code base:
 - Migrated the build scripts from **Groovy DSL to Kotlin DSL**, which makes further development more efficient — adding new modules, modern build logic and dependencies is now much easier.
 - Fixes in the project's **Java/HTML files** (work is ongoing).
 - **Dependency updates**, including the move to **target SDK 37**.
+- Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
 
 ### 🔬 [rszabolcs](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
