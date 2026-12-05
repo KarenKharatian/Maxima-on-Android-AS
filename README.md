@@ -12,7 +12,7 @@ Maxima · ECL · Gnuplot · QEPCAD B · MathJax — all running natively on Andr
 ![ECL](https://img.shields.io/badge/ECL-26.5.5-lightgrey)
 ![Gnuplot](https://img.shields.io/badge/Gnuplot-6.0.5-red)
 ![MathJax](https://img.shields.io/badge/MathJax-2.7.9-green)
-![License](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 </div>
 
@@ -46,7 +46,7 @@ Modernization of the project's build system and code base:
 - Fixes in the project's **Java/HTML files** (WIP).
 - **Dependency updates**, including the move to **target SDK 37**.
 - Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
-- Updating `MaximaCompletionList.xml` (WIP)
+- Updated `MaximaCompletionList.xml`. 280 new elements have been added (now consistent with Maxima 5.50.0).
 
 ### 🔬 [rszabolcs](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
