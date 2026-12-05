@@ -109,4 +109,11 @@ crashlytics.properties
 crashlytics-build.properties
 fabric.properties
 
+# Modern Android Studio / App Bundle / Signing
+*.aab
+*.keystore
+app/release/
+.cxx/
+.kotlin/
+
 # End of https://www.gitignore.io/api/androidstudio
