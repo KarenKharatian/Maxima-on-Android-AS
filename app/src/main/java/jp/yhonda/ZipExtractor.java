@@ -1,5 +1,8 @@
 /*
     Copyright 2012, 2013, Yasuaki Honda (yasuaki.honda@gmail.com)
+    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+    Modified in 2026 by RoyalXXX. See Git history for details.
+
     This file is part of MaximaOnAndroid.
 
     MaximaOnAndroid is free software: you can redistribute it and/or modify
@@ -24,6 +27,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.Objects;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -51,7 +55,7 @@ final class ZipExtractor {
                     mkdirs(file);
                     continue;
                 }
-                mkdirs(file.getParentFile());
+                mkdirs(Objects.requireNonNull(file.getParentFile()));
                 try (OutputStream out = new BufferedOutputStream(new FileOutputStream(file))) {
                     int n;
                     while ((n = zin.read(buffer)) != -1) {
