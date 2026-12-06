@@ -52,13 +52,46 @@ final class SystemBars {
     }
 
     /**
-     * Updates system bar icon contrast to match the active light or dark theme.
+     * For screens with a custom Toolbar container that draws colorPrimary behind the status bar
+     * (blue in light mode, black in dark mode) and pads the bottom content independently.
+     */
+    static void setUpWithColoredStatusBar(ComponentActivity activity, View toolbarContainer, View contentView) {
+        updateBarsAppearance(activity, ThemeHelper.isDarkMode(activity));
+        final int tLeft = toolbarContainer.getPaddingLeft();
+        final int tTop = toolbarContainer.getPaddingTop();
+        final int tRight = toolbarContainer.getPaddingRight();
+        final int tBottom = toolbarContainer.getPaddingBottom();
+        final int cLeft = contentView.getPaddingLeft();
+        final int cTop = contentView.getPaddingTop();
+        final int cRight = contentView.getPaddingRight();
+        final int cBottom = contentView.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(toolbarContainer, (v, windowInsets) -> {
+            Insets topInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(tLeft + topInsets.left, tTop + topInsets.top,
+                    tRight + topInsets.right, tBottom);
+            return windowInsets;
+        });
+        ViewCompat.setOnApplyWindowInsetsListener(contentView, (v, windowInsets) -> {
+            Insets bottomInsets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars()
+                    | WindowInsetsCompat.Type.displayCutout()
+                    | WindowInsetsCompat.Type.ime());
+            v.setPadding(cLeft + bottomInsets.left, cTop,
+                    cRight + bottomInsets.right, cBottom + bottomInsets.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
+    }
+
+    /**
+     * Updates system bar icon contrast: white status bar icons over the blue/black
+     * ActionBar, and dark/light navigation bar icons matching the active theme.
      */
     static void updateBarsAppearance(ComponentActivity activity, boolean isDark) {
-        SystemBarStyle barStyle = isDark
+        SystemBarStyle statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT);
+        SystemBarStyle navBarStyle = isDark
                 ? SystemBarStyle.dark(Color.TRANSPARENT)
                 : SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
-        EdgeToEdge.enable(activity, barStyle, barStyle);
+        EdgeToEdge.enable(activity, statusBarStyle, navBarStyle);
     }
 
     /**

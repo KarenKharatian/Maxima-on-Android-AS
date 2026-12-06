@@ -6,10 +6,19 @@
     android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
-    <include layout="@layout/main_toolbar" />
+    <FrameLayout
+        android:id="@+id/toolbarContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary"
+        android:elevation="4dp">
+
+        <include layout="@layout/main_toolbar" />
+    </FrameLayout>
 
     <!-- Keep WebView (index 0) and the input row (index 1) in a LinearLayout so test matchers remain valid. -->
     <LinearLayout
+        android:id="@+id/mainContent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"

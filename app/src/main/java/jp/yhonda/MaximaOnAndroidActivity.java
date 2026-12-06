@@ -119,7 +119,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	public void onCreate(Bundle savedInstanceState) {
 		Log.d("MoA", "onCreate()");
 		super.onCreate(savedInstanceState);
-		SystemBars.setUp(this);
+		SystemBars.updateBarsAppearance(this, ThemeHelper.isDarkMode(this));
 		// Back does not leave the console (Maxima would be stopped); quit is in the menu.
 		getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
 			@Override
@@ -137,6 +137,10 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		deleteTemporaryScripts();
 
 		setContentView(R.layout.main);
+		SystemBars.setUpWithColoredStatusBar(
+				this,
+				findViewById(R.id.toolbarContainer),
+				findViewById(R.id.mainContent));
 		Toolbar toolbar = findViewById(R.id.toolbar);
 		setSupportActionBar(toolbar);
 		appliedDarkMode = ThemeHelper.isDarkMode(this);
@@ -340,23 +344,24 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		int hintColor = dark ? 0xFF9E9E9E : 0xFF757575;
 
 		ViewGroup root = findViewById(R.id.mainRoot);
-		if (appliedDarkMode != null && appliedDarkMode != dark && root != null) {
+		ViewGroup toolbarContainer = findViewById(R.id.toolbarContainer);
+		if (appliedDarkMode != null && appliedDarkMode != dark && toolbarContainer != null) {
 			// Recreate the Toolbar with a fresh themed context so its overflow popup menu updates immediately.
 			getTheme().applyStyle(R.style.MOATheme_NoActionBar, true);
-			View oldToolbar = findViewById(R.id.toolbar);
-			if (oldToolbar != null) {
-				root.removeView(oldToolbar);
-			}
+			toolbarContainer.removeAllViews();
 			Context themedContext = new ContextThemeWrapper(
 					this, dark ? R.style.MOAToolbarContextDark : R.style.MOAToolbarContextLight);
 			Toolbar newToolbar = (Toolbar) LayoutInflater.from(themedContext)
-					.inflate(R.layout.main_toolbar, root, false);
-			root.addView(newToolbar, 0);
+					.inflate(R.layout.main_toolbar, toolbarContainer, false);
+			toolbarContainer.addView(newToolbar);
 			setSupportActionBar(newToolbar);
 			invalidateOptionsMenu();
 		}
 		appliedDarkMode = dark;
 
+		if (toolbarContainer != null) {
+			toolbarContainer.setBackgroundColor(actionBarColor);
+		}
 		ActionBar actionBar = getSupportActionBar();
 		if (actionBar != null) {
 			actionBar.setBackgroundDrawable(new ColorDrawable(actionBarColor));
