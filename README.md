@@ -5,7 +5,7 @@
 ### A fork of Maxima on Android by Yasuaki Honda, maintained and developed by RoyalXXX.
 
 <small>
-Copyright (C) 2012-2019 Yasuaki Honda <a href="https://github.com/YasuakiHonda">Yasuaki Honda</a><br>
+Copyright (C) 2012-2019 <a href="https://github.com/YasuakiHonda">Yasuaki Honda</a><br>
 Copyright (C) 2026 <a href="https://github.com/RoyalXXX">RoyalXXX</a><br>
 This fork is licensed under GPLv3 or later.
 </small>
