@@ -409,6 +409,23 @@
       color: var(--text-secondary);
     }
 
+    .credit-bullets {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .credit-bullets li + li {
+      margin-top: 6px;
+    }
+
+    .credit-bullets strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
     .credit-footnote {
       margin-top: 12px;
       padding-top: 12px;
@@ -677,7 +694,6 @@ load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
               <li>Requires Android 6.0 (API 23) or higher on a 64-bit CPU architecture (<code>arm64-v8a</code> or <code>x86_64</code>).</li>
               <li>Using <code>set_draw_defaults()</code> in the <code>draw</code> package will cause <code>draw()</code>, <code>draw2d()</code>, and <code>draw3d()</code> to fail.</li>
               <li><code>load(lapack)</code> is not supported, and certain <code>:lisp</code> commands may fail when auto-terminated with <code>$</code>.</li>
-              <li>Multi-user profiles are not supported; only the primary device owner can install and run Maxima data.</li>
             </ul>
           </div>
         </div>
@@ -703,7 +719,7 @@ load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
             </span>
             <span class="section-title-group">
               <span class="section-title">Credits</span>
-              <span class="section-subtitle">Maintainer, native build documentation, and original author</span>
+              <span class="section-subtitle">The people behind the project and their contributions</span>
             </span>
           </span>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -723,12 +739,17 @@ load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
                 <a href="https://github.com/KarenKharatian/Maxima-on-Android-AS">github.com/KarenKharatian/Maxima-on-Android-AS</a>
               </div>
               <p class="credit-desc">
-                Maintains and develops this fork: migrated Gradle build scripts from Groovy DSL to Kotlin DSL,
-                updated target SDK to 37, introduced <code>&lt;Maxima&gt;-&lt;revision&gt;</code> versioning, added
-                Dark Mode support, expanded command auto-completion for Maxima 5.50.0 (+281 entries), removed the
-                <code>INTERNET</code> permission by opening external links in the default browser, fixed app exit
-                behavior, and replaced the legacy jQuery Mobile About page.
+                Maintains and actively develops this fork, modernizing its architecture, interface, and build pipeline:
               </p>
+              <ul class="credit-bullets">
+                <li><strong>Responsive calculations &amp; Non-blocking UI:</strong> Moved Maxima and QEPCAD execution onto a dedicated background worker (<code>ExecutorService</code>) instead of the main UI thread, eliminating freezes and ANR dialogs while keeping scrolling, zooming, Manual, About, Preferences, and Graph responsive.</li>
+                <li><strong>Background computation &amp; progress feedback:</strong> Calculations continue running even when the app is minimized. Added an indeterminate progress bar above the input field during active computations while keeping the input box editable and cleanly disabling busy controls.</li>
+                <li><strong>Responsive Quit:</strong> Reworked <code>Quit</code> to terminate active Maxima and QEPCAD child processes immediately off the UI thread and properly close the app at any time, even mid-calculation.</li>
+                <li><strong>Dark Mode &amp; modern UI:</strong> Added full Dark Mode support (system-aware or manual Light/Dark theme), refreshed menus and controls with a theme-aware circular send button, and completely rewrote the <code>About</code> page while removing the outdated <strong>jQuery Mobile</strong> framework.</li>
+                <li><strong>Autocompletion &amp; versioning:</strong> Added <strong>281 new entries</strong> to <code>MaximaCompletionList.xml</code> to match Maxima 5.50.0 and introduced the <code>&lt;Maxima&gt;-&lt;revision&gt;</code> versioning scheme.</li>
+                <li><strong>Privacy &amp; permissions:</strong> Removed the <code>INTERNET</code> permission from the manifest by opening external links in the device's default browser, leaving the app with zero required permissions.</li>
+                <li><strong>Build system &amp; codebase modernization:</strong> Migrated Gradle build scripts from <strong>Groovy DSL to Kotlin DSL</strong> and authored the updated build configuration, updated dependencies including moving to <strong>target SDK 37</strong>, updated and fixed numerous Java, HTML, and XML files (along with instrumented tests), and removed obsolete and unnecessary files.</li>
+              </ul>
             </article>
 
             <article class="credit-item">
