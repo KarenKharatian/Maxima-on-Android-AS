@@ -8,7 +8,8 @@
     <style name="MOAPopupThemeLight" parent="ThemeOverlay.AppCompat.Light">
         <item name="colorBackgroundFloating">#FFFFFF</item>
         <item name="android:colorBackground">#FFFFFF</item>
-        <item name="android:textColorPrimary">#212121</item>
+        <item name="android:textColorPrimary">@color/moa_popup_text_light</item>
+        <item name="android:textColorSecondary">@color/moa_popup_text_light</item>
     </style>
 
     <style name="MOADarkPopupMenu" parent="Widget.AppCompat.PopupMenu">
@@ -18,7 +19,8 @@
     <style name="MOAPopupThemeDark" parent="ThemeOverlay.AppCompat.Dark">
         <item name="colorBackgroundFloating">#2B2B2B</item>
         <item name="android:colorBackground">#2B2B2B</item>
-        <item name="android:textColorPrimary">#E6E6E6</item>
+        <item name="android:textColorPrimary">@color/moa_popup_text_dark</item>
+        <item name="android:textColorSecondary">@color/moa_popup_text_dark</item>
         <item name="popupMenuStyle">@style/MOADarkPopupMenu</item>
     </style>
 

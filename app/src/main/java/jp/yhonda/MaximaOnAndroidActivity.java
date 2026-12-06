@@ -57,8 +57,9 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.MultiAutoCompleteTextView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
@@ -66,6 +67,7 @@ import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.core.content.pm.PackageInfoCompat;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -78,6 +80,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.Semaphore;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -96,9 +100,14 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	boolean allExampleFinished = false;
 	Semaphore sem = new Semaphore(1);
 	MultiAutoCompleteTextView editText;
-	Button enterB;
+	ImageButton enterB;
+	ProgressBar calcProgressBar;
 	WebView webview;
 	CommandExec maximaProccess;
+	private final ExecutorService maximaExecutor = Executors.newSingleThreadExecutor();
+	private volatile boolean isComputing = false;
+	private volatile boolean isExiting = false;
+	private volatile CommandExec activeQepcadProcess = null;
 	File internalDir;
 	MaximaVersion mvers = new MaximaVersion(5, 50, 0);
 	private static final int READ_REQUEST_CODE = 42;
@@ -206,11 +215,15 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		editText.setAdapter(adapter);
 		webview.setOnTouchListener(this);
 
+		enterB = findViewById(R.id.enterButton);
+		calcProgressBar = findViewById(R.id.calcProgressBar);
 		applyThemeToViews();
 
-		enterB = (Button) findViewById(R.id.enterButton);
 		enterB.setOnClickListener(new View.OnClickListener() {
 			public void onClick(View v) {
+				if (isComputing) {
+					return;
+				}
 				editText.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
 						KeyEvent.KEYCODE_ENTER));
 				editText.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_UP,
@@ -379,10 +392,38 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			);
 			ViewCompat.setBackgroundTintList(editText, tint);
 		}
+		if (enterB != null) {
+			ColorStateList bgTint = new ColorStateList(
+					new int[][] { new int[] { android.R.attr.state_enabled }, new int[] {} },
+					new int[] { 0xFF2979FF, dark ? 0xFF3A3A3A : 0xFFBDBDBD }
+			);
+			ViewCompat.setBackgroundTintList(enterB, bgTint);
+			ColorStateList iconTint = new ColorStateList(
+					new int[][] { new int[] { android.R.attr.state_enabled }, new int[] {} },
+					new int[] { Color.WHITE, dark ? 0xFF757575 : 0xFFEEEEEE }
+			);
+			ImageViewCompat.setImageTintList(enterB, iconTint);
+		}
+		if (calcProgressBar != null) {
+			int progressColor = dark ? 0xFF4EBFFA : 0xFF2979FF;
+			calcProgressBar.setIndeterminateTintList(ColorStateList.valueOf(progressColor));
+		}
 		if (webview != null) {
 			webview.setBackgroundColor(webBgColor);
 			applyWebViewTheme();
 		}
+	}
+
+	/** Updates UI state while a Maxima computation is running in the background. */
+	private void setComputing(boolean computing) {
+		isComputing = computing;
+		if (enterB != null) {
+			enterB.setEnabled(!computing);
+		}
+		if (calcProgressBar != null) {
+			calcProgressBar.setVisibility(computing ? View.VISIBLE : View.GONE);
+		}
+		invalidateOptionsMenu();
 	}
 
 	private void applyWebViewTheme() {
@@ -395,12 +436,18 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 	@Override
 	protected void onDestroy() {
+		isExiting = true;
 		PreferenceManager.getDefaultSharedPreferences(this)
 				.unregisterOnSharedPreferenceChangeListener(settingsListener);
+		CommandExec qepcad = activeQepcadProcess;
+		if (qepcad != null) {
+			qepcad.destroyForcibly();
+		}
 		// A new activity starts its own Maxima; do not leave this one running.
 		if (maximaProccess != null) {
-			maximaProccess.destroy();
+			maximaProccess.destroyForcibly();
 		}
+		maximaExecutor.shutdownNow();
 		super.onDestroy();
 	}
 
@@ -411,32 +458,55 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		} catch (InterruptedException e1) {
 			Log.d("MoA", "exception1");
 			e1.printStackTrace();
+			Thread.currentThread().interrupt();
+			return;
 		}
-		runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl(maximaURL);}});
-		if (!(new File(internalDir + "/maxima-" + mvers.versionString()))
-				.exists()) {
-			this.finish();
-		}
-		List<String> list = new ArrayList<String>();
-		list.add(NativeBinaries.path(this, NativeBinaries.MAXIMA));
-		list.add("--init-lisp=" + internalDir + "/init.lisp");
-		// Maxima creates its user directory before reading init.lisp, and the
-		// app process has no HOME. init.lisp points gnuplot_command at MOA_GNUPLOT.
-		Map<String, String> env = new HashMap<String, String>();
-		env.put("HOME", internalDir.getAbsolutePath());
-		env.put("MAXIMA_USERDIR", internalDir + "/maxima-userdir");
-		env.put("MOA_GNUPLOT", NativeBinaries.path(this, NativeBinaries.GNUPLOT));
-		env.put("GNUPLOT_JS_DIR", internalDir + "/additions/gnuplot/js");
-		maximaProccess = new CommandExec();
 		try {
-			maximaProccess.execCommand(list, env);
-		} catch (Exception e) {
-			Log.d("MoA", "exception2");
-			exitMOA();
+			runOnUiThread(new Runnable() {
+				@Override
+				public void run() {
+					webview.loadUrl(maximaURL);
+				}
+			});
+			if (!(new File(internalDir + "/maxima-" + mvers.versionString()))
+					.exists()) {
+				runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						finish();
+					}
+				});
+				return;
+			}
+			List<String> list = new ArrayList<String>();
+			list.add(NativeBinaries.path(this, NativeBinaries.MAXIMA));
+			list.add("--init-lisp=" + internalDir + "/init.lisp");
+			// Maxima creates its user directory before reading init.lisp, and the
+			// app process has no HOME. init.lisp points gnuplot_command at MOA_GNUPLOT.
+			Map<String, String> env = new HashMap<String, String>();
+			env.put("HOME", internalDir.getAbsolutePath());
+			env.put("MAXIMA_USERDIR", internalDir + "/maxima-userdir");
+			env.put("MOA_GNUPLOT", NativeBinaries.path(this, NativeBinaries.GNUPLOT));
+			env.put("GNUPLOT_JS_DIR", internalDir + "/additions/gnuplot/js");
+			maximaProccess = new CommandExec();
+			try {
+				maximaProccess.execCommand(list, env);
+			} catch (Exception e) {
+				Log.d("MoA", "exception2");
+				if (!isExiting) {
+					runOnUiThread(new Runnable() {
+						@Override
+						public void run() {
+							exitMOA();
+						}
+					});
+				}
+			}
+			maximaProccess.clearStringBuilder();
+		} finally {
+			sem.release();
+			Log.v("MoA", "sem released.");
 		}
-		maximaProccess.clearStringBuilder();
-		sem.release();
-		Log.v("MoA", "sem released.");
 	}
 
 	private void copyExample(String mcmd) {
@@ -481,24 +551,37 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 	@JavascriptInterface
 	public void reuseOutput(String oNumStr) {
-		if (oNumStr.equals("nolabel")) {
+		if (oNumStr.equals("nolabel") || isComputing || isExiting || maximaProccess == null) {
 			return;
 		}
-		String olabel="$%"+oNumStr;
-		String cmdstr=":lisp ($printf nil \"$$$$$$ R0 ~a $$$$$$\" "+olabel+")";
+		// Avoid interleaving commands on Maxima stdin/stdout while another operation holds the lock.
+		if (!sem.tryAcquire()) {
+			return;
+		}
+		String resString;
 		try {
+			String olabel="$%"+oNumStr;
+			String cmdstr=":lisp ($printf nil \"$$$$$$ R0 ~a $$$$$$\" "+olabel+")";
 			maximaProccess.maximaCmd(cmdstr + "\n");
+			resString = maximaProccess.getProcessResult();
+			maximaProccess.clearStringBuilder();
 		} catch (IOException e) {
 			Log.d("MoA", "reuseOutput exception1");
 			e.printStackTrace();
-			exitMOA();
+			if (!isExiting) {
+				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
+			}
+			return;
 		} catch (Exception e) {
 			Log.d("MoA", "reuseOutput exception2");
 			e.printStackTrace();
-			exitMOA();
+			if (!isExiting) {
+				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
+			}
+			return;
+		} finally {
+			sem.release();
 		}
-		String resString = maximaProccess.getProcessResult();
-		maximaProccess.clearStringBuilder();
 		Pattern pa= Pattern.compile(".*\\$\\$\\$\\$\\$\\$ R0 (.+) \\$\\$\\$\\$\\$\\$.*");
 		Matcher ma=pa.matcher(resString);
 		if (ma.find()) {
@@ -522,73 +605,88 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	public boolean onEditorAction(TextView testview, int id, KeyEvent keyEvent) {
-		try {
-			Log.v("MoA", "onEditorAction");
-			sem.acquire();
-		} catch (InterruptedException e1) {
-			Log.d("MoA", "exception3");
-			e1.printStackTrace();
-			exitMOA();
+		Log.v("MoA", "onEditorAction");
+		if (isComputing || isExiting) {
+			// Ignore keyboard Enter/Send while a calculation is already running.
+			return true;
 		}
-		sem.release();
+		if (keyEvent != null && keyEvent.getAction() != KeyEvent.ACTION_UP) {
+			return true;
+		}
+		final String rawInput = editText.getText().toString();
+		if (rawInput.equals("")) {
+			return true;
+		}
+		if (rawInput.equals("reload;")) {
+			webview.loadUrl(maximaURL);
+			return true;
+		}
+		if (rawInput.equals("sc;")) {
+			this.scrollToEnd();
+			return true;
+		}
+		if (rawInput.equals("quit();")) {
+			exitMOA();
+			return true;
+		}
+		if (rawInput.equals("aboutme;")) {
+			showHTML("file:///android_asset/about.html", true, R.string.menu_about);
+			return true;
+		}
+		if (rawInput.equals("man;")) {
+			showHTML(manen, true, R.string.menu_manual);
+			return true;
+		}
+		if (rawInput.equals("manj;")) {
+			showHTML(manjp, true, R.string.menu_manual);
+			return true;
+		}
+
 		if (!inited) {
 			SharedPreferences settings = PreferenceManager
 					.getDefaultSharedPreferences(thisActivity);
 			final String newsize = settings.getString("fontSize2", "");
 			if (!newsize.equals("")) {
-				runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl("javascript:window.ChangeExpSize("+newsize+")");}});
+				webview.loadUrl("javascript:window.ChangeExpSize(" + newsize + ")");
 			}
-			inited=true;
+			inited = true;
 		}
-		Log.v("MoA", "sem released");
-		String cmdstr = editText.getText().toString();
-		if ((keyEvent == null) || (keyEvent.getAction() == KeyEvent.ACTION_UP)) {
-			try {
-				if (cmdstr.equals("")) {
-					return true;
-				}
-				if (cmdstr.equals("reload;")) {
-					webview.loadUrl(maximaURL);
-					return true;
-				}
-				if (cmdstr.equals("sc;")) {
-					this.scrollToEnd();
-					return true;
-				}
-				if (cmdstr.equals("quit();"))
-					exitMOA();
-				if (cmdstr.equals("aboutme;")) {
-					showHTML("file:///android_asset/about.html", true, R.string.menu_about);
-					return true;
-				}
-				if (cmdstr.equals("man;")) {
-					showHTML(manen, true, R.string.menu_manual);
-					return true;
-				}
-				if (cmdstr.equals("manj;")) {
-					showHTML(manjp, true, R.string.menu_manual);
-					return true;
-				}
-				removeTmpFiles();
-				cmdstr = maxima_syntax_check(cmdstr);
-				maximaProccess.maximaCmd(cmdstr + "\n");
-			} catch (IOException e) {
-				Log.d("MoA", "exception4");
-				e.printStackTrace();
-				exitMOA();
-			} catch (Exception e) {
-				Log.d("MoA", "exception5");
-				e.printStackTrace();
-				exitMOA();
-			}
-			final String cmdstr2 = cmdstr;
-			runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl("javascript:window.UpdateInput('"
-					+ escapeChars(cmdstr2) + "<br>" + "')");}});
 
+		final String cmdstr = maxima_syntax_check(rawInput);
+		setComputing(true);
+		webview.loadUrl("javascript:window.UpdateInput('"
+				+ escapeChars(cmdstr) + "<br>" + "')");
+
+		maximaExecutor.execute(new Runnable() {
+			@Override
+			public void run() {
+				executeMaximaCommand(cmdstr, rawInput);
+			}
+		});
+		return true;
+	}
+
+	/** Runs a Maxima command off the UI thread so the interface stays responsive. */
+	private void executeMaximaCommand(final String cmdstr, final String rawInput) {
+		boolean acquired = false;
+		try {
+			sem.acquire();
+			acquired = true;
+			if (isExiting || maximaProccess == null) {
+				return;
+			}
+			removeTmpFiles();
+			maximaProccess.maximaCmd(cmdstr + "\n");
+			if (isExiting) {
+				return;
+			}
 			String resString = maximaProccess.getProcessResult();
 			maximaProccess.clearStringBuilder();
 
 			while (isStartQepcadString(resString)) {
+				if (isExiting) {
+					return;
+				}
 				List<String> list = new ArrayList<String>();
 				// qepcad reads its help file from $qe/bin and talks to maxima via files.
 				list.add("/system/bin/sh");
@@ -599,10 +697,16 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				list.add(internalDir + "/qepcad_output.txt");
 				list.add(internalDir + "/additions/qepcad");
 				CommandExec qepcadcom = new CommandExec();
+				activeQepcadProcess = qepcadcom;
 				try {
 					qepcadcom.execCommand(list);
 				} catch (Exception e) {
 					Log.d("MoA", "exception7");
+				} finally {
+					activeQepcadProcess = null;
+				}
+				if (isExiting) {
+					return;
 				}
 				try {
 					maximaProccess.maximaCmd("qepcad finished\n");
@@ -612,20 +716,62 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				resString = maximaProccess.getProcessResult();
 				maximaProccess.clearStringBuilder();
 			}
+			if (isExiting) {
+				return;
+			}
 			// Maxima runs gnuplot itself; a plot command leaves maxout.html.
 			if (new File(internalDir, "maxout.html").exists()) {
-				showGraph();
+				runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						if (!isExiting && !isFinishing() && !isDestroyed()) {
+							showGraph();
+						}
+					}
+				});
 			}
 			displayMaximaCmdResults(resString);
-			// Post so any IME/KeyEvent post-processing finishes before selecting all input text.
-			editText.post(new Runnable() {
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+		} catch (IOException e) {
+			Log.d("MoA", "exception4");
+			e.printStackTrace();
+			if (!isExiting) {
+				runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						exitMOA();
+					}
+				});
+			}
+		} catch (Exception e) {
+			Log.d("MoA", "exception5");
+			e.printStackTrace();
+			if (!isExiting) {
+				runOnUiThread(new Runnable() {
+					@Override
+					public void run() {
+						exitMOA();
+					}
+				});
+			}
+		} finally {
+			if (acquired) {
+				sem.release();
+			}
+			runOnUiThread(new Runnable() {
 				@Override
 				public void run() {
-					editText.selectAll();
+					if (!isExiting) {
+						setComputing(false);
+						// Select all only if the user has not edited the input while waiting.
+						if (editText != null && editText.getText().toString().equals(rawInput)) {
+							editText.selectAll();
+						}
+					}
 				}
 			});
 		}
-		return true;
 	}
 
 	private boolean isStartQepcadString(String res) {
@@ -668,10 +814,15 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				runOnUiThread(new Runnable() {@Override public void run() {webview.loadUrl(urlstr);}});
 			}
 		}
-		if (allExampleFinished == true) {
-			Toast.makeText(this, "All examples are executed.",
-					Toast.LENGTH_LONG).show();
+		if (allExampleFinished) {
 			allExampleFinished = false;
+			runOnUiThread(new Runnable() {
+				@Override
+				public void run() {
+					Toast.makeText(MaximaOnAndroidActivity.this, "All examples are executed.",
+							Toast.LENGTH_LONG).show();
+				}
+			});
 		}
 	}
 
@@ -742,16 +893,38 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	private void exitMOA() {
-		try {
-			maximaProccess.maximaCmd("quit();\n");
+		if (isExiting) {
 			finishAndRemoveTask();
-		} catch (IOException e) {
-			Log.d("MoA", "exception7");
-			e.printStackTrace();
-		} catch (Exception e) {
-			Log.d("MoA", "exception8");
-			e.printStackTrace();
+			return;
 		}
+		isExiting = true;
+		CommandExec qepcad = activeQepcadProcess;
+		if (qepcad != null) {
+			qepcad.destroyForcibly();
+		}
+		if (maximaProccess != null) {
+			if (!isComputing && sem.tryAcquire()) {
+				// Maxima is idle: ask it to quit cleanly off the UI thread, then destroy as a fallback.
+				final CommandExec proc = maximaProccess;
+				new Thread(new Runnable() {
+					@Override
+					public void run() {
+						try {
+							proc.maximaCmd("quit();\n");
+						} catch (Exception e) {
+							Log.d("MoA", "exception7", e);
+						} finally {
+							proc.destroyForcibly();
+							sem.release();
+						}
+					}
+				}).start();
+			} else {
+				// Kill an active or starting Maxima process immediately so Quit never blocks the UI.
+				maximaProccess.destroyForcibly();
+			}
+		}
+		maximaExecutor.shutdownNow();
 		finishAndRemoveTask();
 	}
 
@@ -817,6 +990,20 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	@Override
+	public boolean onPrepareOptionsMenu(Menu menu) {
+		// Disable menu commands that interact with Maxima while a calculation is in progress.
+		boolean idle = !isComputing;
+		int[] maximaMenuIds = { R.id.session, R.id.save, R.id.restore, R.id.playback };
+		for (int id : maximaMenuIds) {
+			MenuItem item = menu.findItem(id);
+			if (item != null) {
+				item.setEnabled(idle);
+			}
+		}
+		return super.onPrepareOptionsMenu(menu);
+	}
+
+	@Override
 	public boolean onOptionsItemSelected(MenuItem item) {
 		int itemId = item.getItemId();
 		if (itemId == R.id.about) {
@@ -854,6 +1041,9 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	private void sessionMenu(String cmd) {
+		if (isComputing) {
+			return;
+		}
 		editText.setText(cmd);
 		editText.dispatchKeyEvent(new KeyEvent(KeyEvent.ACTION_DOWN,
 				KeyEvent.KEYCODE_ENTER));

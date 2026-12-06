@@ -29,6 +29,7 @@ import static androidx.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static androidx.test.espresso.action.ViewActions.replaceText;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static androidx.test.espresso.matcher.ViewMatchers.withContentDescription;
 import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.espresso.web.sugar.Web.onWebView;
@@ -64,7 +65,7 @@ public class MaximaOnAndroidActivityTest {
 
         appCompatMultiAutoCompleteTextView.perform(replaceText("sum(a[n],n,1,inf)"), closeSoftKeyboard());
         ViewInteraction appCompatButton2 = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"), isDisplayed()));
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"), isDisplayed()));
         appCompatButton2.perform(click());
         waitFor(1000);
         onWebView().check(webContent(elementById("MathJax-Element-1", notNullValue(Element.class))));
@@ -82,7 +83,7 @@ public class MaximaOnAndroidActivityTest {
                 allOf(withId(R.id.editText1), isDisplayed()));
         appCompatMultiAutoCompleteTextView.perform(replaceText("file_search_maxima"), closeSoftKeyboard());
         ViewInteraction appCompatButton2 = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"), isDisplayed()));
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"), isDisplayed()));
         appCompatButton2.perform(click());
         waitFor(1000);
         onWebView().check(webContent(elementById("MathJax-Element-1", notNullValue(Element.class))));
@@ -102,7 +103,7 @@ public class MaximaOnAndroidActivityTest {
                 allOf(withId(R.id.editText1), isDisplayed()));
         appCompatMultiAutoCompleteTextView.perform(replaceText("askinteger(n);"), closeSoftKeyboard());
         ViewInteraction appCompatButton2 = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"), isDisplayed()));
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"), isDisplayed()));
         appCompatButton2.perform(click());
         waitFor(1000);
         onWebView().check(webContent(elementById("MathJax-Element-1", notNullValue(Element.class))));
@@ -152,7 +153,7 @@ public class MaximaOnAndroidActivityTest {
                 allOf(withId(R.id.editText1), isDisplayed()));
         appCompatMultiAutoCompleteTextView.perform(replaceText("load(ctensor);"), closeSoftKeyboard());
         ViewInteraction appCompatButton2 = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"), isDisplayed()));
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"), isDisplayed()));
         appCompatButton2.perform(click());
         waitFor(1000);
         onWebView().check(webContent(elementById("MathJax-Element-1", notNullValue(Element.class))));
@@ -232,7 +233,7 @@ public class MaximaOnAndroidActivityTest {
                 allOf(withId(R.id.editText1), isDisplayed()));
         appCompatMultiAutoCompleteTextView.perform(replaceText("38*990/20145;"), closeSoftKeyboard());
         ViewInteraction appCompatButton2 = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"), isDisplayed()));
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"), isDisplayed()));
         appCompatButton2.perform(click());
         waitFor(1000);
         // remember the first output element which is clickable

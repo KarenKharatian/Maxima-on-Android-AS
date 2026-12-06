@@ -25,6 +25,7 @@ import java.util.List;
 import java.util.Map;
 import java.io.IOException;
 import java.io.OutputStream;
+import android.os.Build;
 
 public class CommandExec {
 	StringBuilder sb = new StringBuilder(); // output buffer
@@ -61,6 +62,9 @@ public class CommandExec {
 	}
 
 	public void maximaCmd(String mcmd) throws IOException, Exception {
+		if (process == null || is == null) {
+			return;
+		}
 		if (!mcmd.equals("")) {
 			// obtain process standard output stream
 			os = process.getOutputStream();
@@ -104,6 +108,17 @@ public class CommandExec {
 	public void destroy() {
 		if (process != null) {
 			process.destroy();
+		}
+	}
+
+	/** Forcefully terminates the process so any blocking I/O unblocks immediately. */
+	public void destroyForcibly() {
+		if (process != null) {
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+				process.destroyForcibly();
+			} else {
+				process.destroy();
+			}
 		}
 	}
 }

@@ -16,7 +16,7 @@
         <include layout="@layout/main_toolbar" />
     </FrameLayout>
 
-    <!-- Keep WebView (index 0) and the input row (index 1) in a LinearLayout so test matchers remain valid. -->
+    <!-- Keep the WebView container (index 0) and the input row (index 1) in a LinearLayout so test matchers remain valid. -->
     <LinearLayout
         android:id="@+id/mainContent"
         android:layout_width="match_parent"
@@ -24,12 +24,29 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <!-- Let WebView manage its own scrolling and zoom directly without a wrapper ScrollView -->
-        <WebView
-            android:id="@+id/webView1"
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1" />
+            android:layout_weight="1">
+
+            <!-- Let WebView manage its own scrolling and zoom directly without a wrapper ScrollView -->
+            <WebView
+                android:id="@+id/webView1"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- Indeterminate progress indicator shown above the input row during calculations -->
+            <ProgressBar
+                android:id="@+id/calcProgressBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="-6dp"
+                android:indeterminate="true"
+                android:indeterminateTint="#2979FF"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -53,14 +70,19 @@
                 android:minHeight="48dp"
                 android:selectAllOnFocus="true" />
 
-            <Button
+            <ImageButton
                 android:id="@+id/enterButton"
-                style="@style/Widget.AppCompat.Button.Colored"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="6dp"
-                android:minHeight="48dp"
-                android:text="@string/enter" />
+                android:background="@drawable/bg_send_button"
+                android:contentDescription="@string/enter"
+                android:paddingStart="14dp"
+                android:paddingTop="12dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="12dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_send" />
         </LinearLayout>
     </LinearLayout>
 

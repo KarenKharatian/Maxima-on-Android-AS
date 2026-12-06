@@ -37,6 +37,7 @@ import static androidx.test.espresso.web.sugar.Web.onWebView;
 import static org.hamcrest.Matchers.allOf;
 import static org.hamcrest.Matchers.anything;
 import static org.hamcrest.Matchers.is;
+import static jp.yhonda.TestUtil.waitUntil;
 
 @LargeTest
 @RunWith(AndroidJUnit4.class)
@@ -75,10 +76,7 @@ public class MaximaOnAndroidActivityTest3 {
         appCompatTextView2.perform(click());
 
         DataInteraction linearLayout = onData(anything())
-                .inAdapterView(allOf(withId(android.R.id.list),
-                        childAtPosition(
-                                withClassName(is("android.widget.LinearLayout")),
-                                0)))
+                .inAdapterView(withId(android.R.id.list))
                 .atPosition(1);
         linearLayout.perform(click());
 
@@ -141,7 +139,7 @@ public class MaximaOnAndroidActivityTest3 {
         appCompatMultiAutoCompleteTextView2.perform(replaceText("plot2d(x^2,[x,-2,2])"), closeSoftKeyboard());
 
         ViewInteraction appCompatButton = onView(
-                allOf(withId(R.id.enterButton), withText("Enter"),
+                allOf(withId(R.id.enterButton), withContentDescription("Enter"),
                         childAtPosition(
                                 childAtPosition(
                                         withClassName(is("android.widget.LinearLayout")),
@@ -150,14 +148,8 @@ public class MaximaOnAndroidActivityTest3 {
                         isDisplayed()));
         appCompatButton.perform(click());
 
-        // Added a sleep statement to match the app's execution delay.
-        // The recommended way to handle such scenarios is to use Espresso idling resources:
-        // https://google.github.io/android-testing-support-library/docs/espresso/idling-resource/index.html
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Wait for the background plot2d calculation to finish and open HTMLActivity.
+        waitUntil(() -> onView(withId(R.id.webViewInHTMLActivity)).check(matches(isDisplayed())), 15000);
 
         pressBack();
 
