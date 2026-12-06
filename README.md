@@ -37,8 +37,6 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 * **Operating System:** Android 6.0 (API level 23) or higher *(targets API level 37)*
 * **CPU Architecture (ABI):** 64-bit devices only — `arm64-v8a` or `x86_64` *(32-bit `armeabi-v7a` and `x86` architectures are not supported)*
 * **Memory Page Size:** Compatible with both **4 KB** and **16 KB** memory page sizes
-* **Storage:** At least **85 MB** of free internal storage required on first launch to unpack Maxima runtime data and additions (in addition to space for the APK installation and user files)
-* **System WebView:** Up-to-date **Android System WebView** with JavaScript enabled (required for MathJax 2.7.9 SVG math rendering, Gnuplot HTML5 canvas plotting, and the built-in Maxima manual)
 
 ---
 
@@ -54,7 +52,8 @@ Modernization of the project's build system and code base:
 - Dependency updates, including the move to **target SDK 37**.
 - Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
 - Updated `MaximaCompletionList.xml`. 281 new elements have been added (now consistent with Maxima 5.50.0).
-- Improvements to the app's interface to give it a more modern look (WIP).
+- Improvements to the app's interface to give it a more modern look (WIP). Lots of interface improvements, missing menu bars have been added, unnecessary buttons have been removed, etc.
+- Added support for **Dark Mode** 🌙, allowing you to follow system preferences or choose a light or dark theme.
 - The “Quit” button now actually closes the app, rather than just hiding it.
 - Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously, internet access was needed to open web pages when users tapped links within the app. Now, all links are opened in the device's default browser instead.
 - The "About" page has been completely rewritten (WIP). Removed the outdated **jQuery Mobile** framework, which was previously used solely for styling the "About" page.
