@@ -32,6 +32,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
@@ -90,10 +91,21 @@ public class HTMLActivity extends AppCompatActivity {
 		if (isDark && (isAbout || isGraph)) {
 			// Match the dark theme background before the page finishes loading to avoid a white flash.
 			webview.setBackgroundColor(Color.parseColor("#1E1E1E"));
+		} else if (isAbout) {
+			webview.setBackgroundColor(Color.parseColor("#F6F7F9"));
 		}
 		webview.getSettings().setJavaScriptEnabled(true);
 		// Graphs are loaded from file:///data/... (maxout.html); file access is off by default since targetSdk 30.
 		webview.getSettings().setAllowFileAccess(true);
+		if (isAbout) {
+			// Expose theme state synchronously so about.html can apply body.dark before first paint.
+			webview.addJavascriptInterface(new Object() {
+				@JavascriptInterface
+				public boolean isDarkMode() {
+					return isDark;
+				}
+			}, "MOA");
+		}
 		webview.setWebViewClient(new WebViewClient() {
 			@Override
 			public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
