@@ -71,6 +71,28 @@ public class MoAPreferenceActivityTest {
     }
 
     @Test
+    public void uninitializedPreferencesDefaultTo20() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(targetContext);
+        prefs.edit()
+                .remove(FontSizeHelper.KEY_INPUT_FONT_SIZE)
+                .remove(FontSizeHelper.KEY_OUTPUT_FONT_SIZE)
+                .commit();
+
+        try (ActivityScenario<MoAPreferenceActivity> ignored =
+                     ActivityScenario.launch(MoAPreferenceActivity.class)) {
+            waitUntil(() -> onView(allOf(withText("Medium (20 sp)"), isDisplayed()))
+                    .check(matches(isDisplayed())), 10000);
+            waitUntil(() -> onView(allOf(withText("Medium (20 px)"), isDisplayed()))
+                    .check(matches(isDisplayed())), 10000);
+
+            assertEquals("20", PreferenceManager.getDefaultSharedPreferences(targetContext)
+                    .getString(FontSizeHelper.KEY_INPUT_FONT_SIZE, ""));
+            assertEquals("20", PreferenceManager.getDefaultSharedPreferences(targetContext)
+                    .getString(FontSizeHelper.KEY_OUTPUT_FONT_SIZE, ""));
+        }
+    }
+
+    @Test
     public void inputFontSizeSliderShowsLivePreviewAndPersistsSelection() {
         try (ActivityScenario<MoAPreferenceActivity> ignored =
                      ActivityScenario.launch(MoAPreferenceActivity.class)) {

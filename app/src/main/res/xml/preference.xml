@@ -16,26 +16,26 @@
         android:summary="%s"
         android:title="Language for Maxima Manual" />
     <jp.yhonda.FontSizePreference
-        android:defaultValue="20"
+        android:defaultValue="22"
         android:dialogTitle="@string/pref_input_font_size_title"
         android:key="fontSize1"
         android:negativeButtonText="@string/cancel"
         android:positiveButtonText="@string/OK"
         android:title="@string/pref_input_font_size_title"
-        app:maxSize="32"
+        app:maxSize="36"
         app:minSize="12"
         app:previewMode="input"
         app:sizeUnit="sp"
         app:stepSize="2" />
     <jp.yhonda.FontSizePreference
-        android:defaultValue="20"
+        android:defaultValue="30"
         android:dialogTitle="@string/pref_output_font_size_title"
         android:key="fontSize2"
         android:negativeButtonText="@string/cancel"
         android:positiveButtonText="@string/OK"
         android:title="@string/pref_output_font_size_title"
-        app:maxSize="36"
-        app:minSize="12"
+        app:maxSize="48"
+        app:minSize="16"
         app:previewMode="formula"
         app:sizeUnit="px"
         app:stepSize="2" />

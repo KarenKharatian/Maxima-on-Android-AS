@@ -103,9 +103,7 @@ public final class FontSizePreference extends DialogPreference {
 
     @Override
     protected Object onGetDefaultValue(TypedArray a, int index) {
-        String value = a.getString(index);
-        defaultSize = FontSizeHelper.parseAndClamp(value, defaultSize, minSize, maxSize, stepSize);
-        return String.valueOf(defaultSize);
+        return a.getString(index);
     }
 
     @Override

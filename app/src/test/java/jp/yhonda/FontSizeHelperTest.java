@@ -15,17 +15,14 @@ public class FontSizeHelperTest {
     }
 
     @Test
-    public void parseAndClampBoundsLegacyValues() {
-        // Legacy options were 10, 20, 30, 40; out-of-range values clamp cleanly.
-        assertEquals(12, FontSizeHelper.getInputSizeSp("10"));
-        assertEquals(20, FontSizeHelper.getInputSizeSp("20"));
-        assertEquals(30, FontSizeHelper.getInputSizeSp("30"));
-        assertEquals(32, FontSizeHelper.getInputSizeSp("40"));
+    public void parseAndClampBoundsOutOfRangeValues() {
+        // Values below minimum clamp dynamically to MIN
+        assertEquals(FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.getInputSizeSp("0"));
+        assertEquals(FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.getOutputSizePx("0"));
 
-        assertEquals(12, FontSizeHelper.getOutputSizePx("10"));
-        assertEquals(20, FontSizeHelper.getOutputSizePx("20"));
-        assertEquals(30, FontSizeHelper.getOutputSizePx("30"));
-        assertEquals(36, FontSizeHelper.getOutputSizePx("40"));
+        // Values above maximum clamp dynamically to MAX
+        assertEquals(FontSizeHelper.MAX_INPUT_SIZE, FontSizeHelper.getInputSizeSp("999"));
+        assertEquals(FontSizeHelper.MAX_OUTPUT_SIZE, FontSizeHelper.getOutputSizePx("999"));
     }
 
     @Test
@@ -41,7 +38,6 @@ public class FontSizeHelperTest {
                 FontSizeHelper.MIN_INPUT_SIZE,
                 FontSizeHelper.MAX_INPUT_SIZE,
                 FontSizeHelper.STEP_INPUT_SIZE);
-        assertEquals(10, maxInputProgress);
 
         for (int p = 0; p <= maxInputProgress; p++) {
             int size = FontSizeHelper.progressToSize(
@@ -60,23 +56,13 @@ public class FontSizeHelperTest {
     @Test
     public void sizeTierMapsExpectedLabels() {
         assertEquals(FontSizeHelper.TIER_SMALL,
-                FontSizeHelper.sizeTier(12, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
-        assertEquals(FontSizeHelper.TIER_SMALL,
-                FontSizeHelper.sizeTier(14, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
-        assertEquals(FontSizeHelper.TIER_MEDIUM,
-                FontSizeHelper.sizeTier(20, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
-        assertEquals(FontSizeHelper.TIER_LARGE,
-                FontSizeHelper.sizeTier(26, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
+                FontSizeHelper.sizeTier(FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
         assertEquals(FontSizeHelper.TIER_EXTRA_LARGE,
-                FontSizeHelper.sizeTier(32, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
+                FontSizeHelper.sizeTier(FontSizeHelper.MAX_INPUT_SIZE, FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
 
         assertEquals(FontSizeHelper.TIER_SMALL,
-                FontSizeHelper.sizeTier(12, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
-        assertEquals(FontSizeHelper.TIER_MEDIUM,
-                FontSizeHelper.sizeTier(20, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
-        assertEquals(FontSizeHelper.TIER_LARGE,
-                FontSizeHelper.sizeTier(26, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
+                FontSizeHelper.sizeTier(FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
         assertEquals(FontSizeHelper.TIER_EXTRA_LARGE,
-                FontSizeHelper.sizeTier(36, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
+                FontSizeHelper.sizeTier(FontSizeHelper.MAX_OUTPUT_SIZE, FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
     }
 }

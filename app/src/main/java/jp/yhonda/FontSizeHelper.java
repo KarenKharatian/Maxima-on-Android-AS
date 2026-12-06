@@ -27,14 +27,14 @@ final class FontSizeHelper {
     static final String KEY_INPUT_FONT_SIZE = "fontSize1";
     static final String KEY_OUTPUT_FONT_SIZE = "fontSize2";
 
-    static final int DEFAULT_INPUT_SIZE = 20;
+    static final int DEFAULT_INPUT_SIZE = 22;
     static final int MIN_INPUT_SIZE = 12;
-    static final int MAX_INPUT_SIZE = 32;
+    static final int MAX_INPUT_SIZE = 36;
     static final int STEP_INPUT_SIZE = 2;
 
-    static final int DEFAULT_OUTPUT_SIZE = 20;
-    static final int MIN_OUTPUT_SIZE = 12;
-    static final int MAX_OUTPUT_SIZE = 36;
+    static final int DEFAULT_OUTPUT_SIZE = 30;
+    static final int MIN_OUTPUT_SIZE = 16;
+    static final int MAX_OUTPUT_SIZE = 48;
     static final int STEP_OUTPUT_SIZE = 2;
 
     static final int TIER_SMALL = 0;
