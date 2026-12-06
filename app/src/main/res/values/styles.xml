@@ -5,8 +5,6 @@
     <color name="primaryDark">#304ffe</color>
     <color name="accent">#4ebffa</color>
 
-    <style name="ButtonBarButton" />
-
     <style name="MOAPopupThemeLight" parent="ThemeOverlay.AppCompat.Light">
         <item name="colorBackgroundFloating">#FFFFFF</item>
         <item name="android:colorBackground">#FFFFFF</item>
@@ -50,14 +48,6 @@
         <item name="colorPrimaryDark">@color/primaryDark</item>
         <item name="colorAccent">@color/accent</item>
         <item name="actionBarPopupTheme">@style/MOAPopupThemeLight</item>
-    </style>
-
-    <style name="ButtonBar">
-        <item name="android:paddingLeft">2dp</item>
-        <item name="android:paddingTop">5dp</item>
-        <item name="android:paddingRight">2dp</item>
-        <item name="android:paddingBottom">0dp</item>
-        <item name="android:background">@android:drawable/bottom_bar</item>
     </style>
 
 </resources>
