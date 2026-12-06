@@ -2,11 +2,11 @@
 
 # 📐 Maxima on Android 5.50.0
 
-### A fork of Maxima on Android by Yasuaki Honda, maintained and developed by RoyalXXX.
+### A fork of Maxima on Android by Yasuaki Honda, maintained and developed by Karen Kharatian.
 
 <small>
 Copyright (C) 2012-2019 <a href="https://github.com/YasuakiHonda">Yasuaki Honda</a><br>
-Copyright (C) 2026 <a href="https://github.com/RoyalXXX">RoyalXXX</a><br>
+Copyright (C) 2026 <a href="https://github.com/RoyalXXX">Karen Kharatian</a><br>
 This fork is licensed under GPLv3 or later.
 </small>
 
@@ -42,7 +42,7 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 ## 👥 Contributors
 
-### 🛠️ [RoyalXXX](https://github.com/RoyalXXX/Maxima-on-Android-AS) — maintainer and developer of the fork
+### 🛠️ [Karen Kharatian](https://github.com/RoyalXXX/Maxima-on-Android-AS) — maintainer and developer of the fork
 
 Modernization of the project's build system and code base:
 
@@ -58,7 +58,7 @@ Modernization of the project's build system and code base:
 - Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously, internet access was needed to open web pages when users tapped links within the app. Now, all links are opened in the device's default browser instead.
 - The "About" page has been completely rewritten (WIP). Removed the outdated **jQuery Mobile** framework, which was previously used solely for styling the "About" page.
 
-### 🔬 [rszabolcs](https://github.com/rszabolcs/Maxima-on-Android-AS)
+### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
 Updated the components of Maxima on Android:
 
@@ -93,7 +93,7 @@ Updated the components of Maxima on Android:
 ./gradlew connectedDebugAndroidTest  the same tests on a connected device/emulator
 ```
 
-### 🏛️ [YasuakiHonda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
+### 🏛️ [Yasuaki Honda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
 
 Yasuaki Honda is the original author of Maxima on Android and developed it up to version **3.2.1**. He released the code under the **GNU GPL, version 2**.
 
