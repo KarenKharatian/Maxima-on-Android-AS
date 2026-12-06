@@ -2,7 +2,7 @@
 
 # 📐 Maxima on Android 5.50.0
 
-### A fork of Maxima on Android by Yasuaki Honda, maintained and developed by Karen Kharatian.
+### A fork of MoA by Yasuaki Honda, maintained and developed by Karen Kharatian.
 
 <small>
 Copyright (C) 2012-2019 <a href="https://github.com/YasuakiHonda">Yasuaki Honda</a><br>
