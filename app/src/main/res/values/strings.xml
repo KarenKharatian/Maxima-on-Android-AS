@@ -25,7 +25,7 @@
     </string-array>
 
     <string-array name="themeModes">
-        <item>Follow system</item>
+        <item>System default</item>
         <item>Light</item>
         <item>Dark</item>
     </string-array>
