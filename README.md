@@ -46,17 +46,31 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 Modernization of the project's build system and code base:
 
-- Migrated the build scripts from **Groovy DSL to Kotlin DSL**, which makes further development more efficient — adding new modules, modern build logic and dependencies is now much easier.
-- Fixes in the project's **Java/HTML files** (WIP).
-- Unnecessary and obsolete files have been deleted.
-- Dependency updates, including the move to **target SDK 37**.
+**Responsive calculations**
+- **Non-blocking UI:** Maxima and QEPCAD commands now run on a dedicated background worker (`ExecutorService`) instead of the main UI thread. This prevents UI freezes and ANR dialogs on long computations, while scrolling, zooming, Manual, About, Preferences and Graph stay accessible.
+- **Background computation:** Calculations keep running even when the app is minimized, so you can switch to another app and come back to the finished result.
+- **Progress & input state:** Added an indeterminate horizontal progress bar above the input field during active computations. While computing, the `Send button`, keyboard `Enter/Send actions`, output formula reuse (`%oN`) and the Maxima-dependent `Session` menu items (`Save`, `Restore`, `Playback`) are disabled. The input field stays editable, so you can prepare the next command or insert manual examples in advance.
+- **Responsive Quit:** `Quit` now terminates active Maxima/QEPCAD child processes immediately, off the UI thread, so the app can be closed cleanly at any time, even mid-calculation. It now actually closes the app rather than just hiding it.
+
+**Interface & theming**
+- Added **Dark Mode** 🌙🌃: follow the system preference or choose a light or dark theme.
+- A more modern look across the app: many interface improvements, missing menu bars added, unnecessary buttons removed.
+- Replaced the text `Enter` button with a circular messenger-style send icon button with theme-aware enabled/disabled states.
+- Popup menu text selectors updated so disabled items are clearly dimmed in both Light and Dark themes.
+- The `About` page has been completely rewritten. The outdated **jQuery Mobile** framework, previously used solely for styling it, has been removed.
+
+**Maxima core**
+- `MaximaCompletionList.xml` now includes 281 new elements, so autocompletion is consistent with the new core.
 - Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
-- Updated `MaximaCompletionList.xml`. 281 new elements have been added (now consistent with Maxima 5.50.0).
-- Improvements to the app's interface to give it a more modern look (WIP). Lots of interface improvements, missing menu bars have been added, unnecessary buttons have been removed, etc.
-- Added support for **Dark Mode** 🌙🌃, allowing you to follow system preferences or choose a light or dark theme.
-- The “Quit” button now actually closes the app, rather than just hiding it.
-- Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously, internet access was needed to open web pages when users tapped links within the app. Now, all links are opened in the device's default browser instead.
-- The "About" page has been completely rewritten (WIP). Removed the outdated **jQuery Mobile** framework, which was previously used solely for styling the "About" page.
+
+**Privacy & security**
+- Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously it was needed to open web pages from links inside the app; now all links open in the device's default browser.
+
+**Build system & code base**
+- Migrated the build scripts from **Groovy DSL to Kotlin DSL**, making further development more efficient: adding new modules, modern build logic and dependencies is now much easier.
+- Dependency updates, including the move to **target SDK 37**.
+- Fixes in the project's **Java/HTML files**, Espresso tests, etc.
+- Removed unnecessary and obsolete files.
 
 ### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
