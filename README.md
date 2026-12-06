@@ -6,7 +6,7 @@
 
 <small>
 Copyright (C) 2012-2019 <a href="https://github.com/YasuakiHonda">Yasuaki Honda</a><br>
-Copyright (C) 2026 <a href="https://github.com/RoyalXXX">Karen Kharatian</a><br>
+Copyright (C) 2026 <a href="https://github.com/KarenKharatian">Karen Kharatian</a><br>
 This fork is licensed under GPLv3 or later.
 </small>
 
@@ -42,7 +42,7 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 ## 👥 Contributors
 
-### 🛠️ [Karen Kharatian](https://github.com/RoyalXXX/Maxima-on-Android-AS) — maintainer and developer of the fork
+### 🛠️ [Karen Kharatian](https://github.com/KarenKharatian/Maxima-on-Android-AS) — maintainer and developer of the fork
 
 Modernization of the project's build system and code base:
 
