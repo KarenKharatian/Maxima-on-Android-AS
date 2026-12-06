@@ -32,6 +32,10 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
@@ -54,7 +58,9 @@ import android.widget.MultiAutoCompleteTextView;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
+import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 import androidx.core.content.pm.PackageInfoCompat;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -151,6 +157,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				float sc = settings.getFloat("maxima main scale", 1.5f);
 				Log.v("MoA", "sc=" + Float.toString(sc));
 				view.setInitialScale((int) (100 * sc));
+				applyWebViewTheme();
 			}
 		});
 		float sc = settings.getFloat("maxima main scale", 1.5f);
@@ -185,6 +192,8 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		editText.setTokenizer(new MaximaTokenizer());
 		editText.setAdapter(adapter);
 		webview.setOnTouchListener(this);
+
+		applyThemeToViews();
 
 		enterB = (Button) findViewById(R.id.enterButton);
 		enterB.setOnClickListener(new View.OnClickListener() {
@@ -287,7 +296,70 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		if (changedSettings.contains("fontSize2")) {
 			webview.loadUrl("javascript:window.ChangeExpSize(" + sharedPrefs.getString("fontSize2","20") + ")");
 		}
+		if (changedSettings.contains(ThemeHelper.PREF_KEY)) {
+			applyThemeToViews();
+		}
 		changedSettings.clear();
+	}
+
+	@JavascriptInterface
+	public boolean isDarkMode() {
+		return ThemeHelper.isDarkMode(this);
+	}
+
+	@Override
+	public void onConfigurationChanged(Configuration newConfig) {
+		super.onConfigurationChanged(newConfig);
+		// MaximaOnAndroidActivity opts out of uiMode recreation to keep Maxima running, so update colors in place.
+		applyThemeToViews();
+	}
+
+	@Override
+	protected void onNightModeChanged(int mode) {
+		super.onNightModeChanged(mode);
+		applyThemeToViews();
+	}
+
+	private void applyThemeToViews() {
+		boolean dark = ThemeHelper.isDarkMode(this);
+		SystemBars.updateBarsAppearance(this, dark);
+
+		int actionBarColor = dark ? Color.BLACK : 0xFF2979FF;
+		int bgColor = dark ? 0xFF1E1E1E : 0xFFFAFAFA;
+		int webBgColor = dark ? 0xFF1E1E1E : Color.WHITE;
+		int textColor = dark ? 0xFFE6E6E6 : 0xFF212121;
+		int hintColor = dark ? 0xFF9E9E9E : 0xFF757575;
+
+		ActionBar actionBar = getSupportActionBar();
+		if (actionBar != null) {
+			actionBar.setBackgroundDrawable(new ColorDrawable(actionBarColor));
+		}
+		getWindow().setBackgroundDrawable(new ColorDrawable(bgColor));
+		View root = findViewById(R.id.mainRoot);
+		if (root != null) {
+			root.setBackgroundColor(bgColor);
+		}
+		if (editText != null) {
+			editText.setTextColor(textColor);
+			editText.setHintTextColor(hintColor);
+			ColorStateList tint = new ColorStateList(
+					new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
+					new int[] { 0xFF4EBFFA, hintColor }
+			);
+			ViewCompat.setBackgroundTintList(editText, tint);
+		}
+		if (webview != null) {
+			webview.setBackgroundColor(webBgColor);
+			applyWebViewTheme();
+		}
+	}
+
+	private void applyWebViewTheme() {
+		if (webview != null) {
+			webview.evaluateJavascript(
+					"if (window.SetDarkMode) window.SetDarkMode(" + ThemeHelper.isDarkMode(this) + ");",
+					null);
+		}
 	}
 
 	@Override

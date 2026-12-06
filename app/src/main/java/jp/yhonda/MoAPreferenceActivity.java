@@ -82,6 +82,13 @@ public final class MoAPreferenceActivity extends AppCompatActivity {
         @Override
         public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
             updatePreferenceSummary(key);
+            if (ThemeHelper.PREF_KEY.equals(key)) {
+                Activity activity = getActivity();
+                if (activity != null) {
+                    // Apply the newly selected night mode immediately.
+                    ThemeHelper.apply(activity);
+                }
+            }
         }
 
         private void updatePreferenceSummary(String key) {

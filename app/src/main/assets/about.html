@@ -23,6 +23,38 @@
     float:left;
     margin-right:10px;
    }
+   /* Dark theme overrides for jQuery Mobile theme "a"/"d" elements inside about.html. */
+   body.dark,
+   body.dark .ui-page-theme-a,
+   body.dark .ui-overlay-a {
+    background-color: #1e1e1e !important;
+    color: #e6e6e6 !important;
+    text-shadow: none !important;
+   }
+   body.dark .ui-collapsible-content,
+   body.dark .ui-body-a,
+   body.dark .ui-body-d,
+   body.dark .ui-btn,
+   body.dark .ui-listview > li > a.ui-btn {
+    background-color: #2a2a2a !important;
+    border-color: #3d3d3d !important;
+    color: #e6e6e6 !important;
+    text-shadow: none !important;
+   }
+   body.dark .ui-btn:hover,
+   body.dark .ui-collapsible-heading-toggle:hover {
+    background-color: #353535 !important;
+   }
+   body.dark a {
+    color: #64b5f6 !important;
+    text-shadow: none !important;
+   }
+   body.dark pre {
+    background-color: #252525;
+    color: #e6e6e6;
+    padding: 8px;
+    border-radius: 4px;
+   }
   </style>
 </head>
 <body>

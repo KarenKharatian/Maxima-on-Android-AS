@@ -22,10 +22,12 @@
 
 package jp.yhonda;
 
+import android.graphics.Color;
 import android.view.View;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
+import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -45,8 +47,18 @@ final class SystemBars {
      * before setContentView().
      */
     static void setUp(ComponentActivity activity) {
-        EdgeToEdge.enable(activity);
+        updateBarsAppearance(activity, ThemeHelper.isDarkMode(activity));
         padForInsets(activity.findViewById(android.R.id.content));
+    }
+
+    /**
+     * Updates system bar icon contrast to match the active light or dark theme.
+     */
+    static void updateBarsAppearance(ComponentActivity activity, boolean isDark) {
+        SystemBarStyle barStyle = isDark
+                ? SystemBarStyle.dark(Color.TRANSPARENT)
+                : SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
+        EdgeToEdge.enable(activity, barStyle, barStyle);
     }
 
     /**

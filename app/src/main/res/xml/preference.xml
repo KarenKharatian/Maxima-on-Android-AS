@@ -29,4 +29,11 @@
         android:key="fontSize2"
         android:summary="%s"
         android:title="Result formula font size" />
+    <ListPreference
+        android:defaultValue="system"
+        android:entries="@array/themeModes"
+        android:entryValues="@array/themeModeValues"
+        android:key="themeMode"
+        android:summary="%s"
+        android:title="Theme" />
 </PreferenceScreen>

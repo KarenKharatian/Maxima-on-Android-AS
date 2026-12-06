@@ -27,6 +27,7 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
@@ -81,7 +82,15 @@ public class HTMLActivity extends AppCompatActivity {
 		SystemBars.setUp(this);
 		getOnBackPressedDispatcher().addCallback(this, backInPage);
 		setContentView(R.layout.htmlactivity);
+		final String url = getIntent().getStringExtra("url");
+		final boolean isDark = ThemeHelper.isDarkMode(this);
+		final boolean isAbout = url != null && url.endsWith("/about.html");
+		final boolean isGraph = url != null && url.endsWith("/maxout.html");
 		webview = (WebView) findViewById(R.id.webViewInHTMLActivity);
+		if (isDark && (isAbout || isGraph)) {
+			// Match the dark theme background before the page finishes loading to avoid a white flash.
+			webview.setBackgroundColor(Color.parseColor("#1E1E1E"));
+		}
 		webview.getSettings().setJavaScriptEnabled(true);
 		// Graphs are loaded from file:///data/... (maxout.html); file access is off by default since targetSdk 30.
 		webview.getSettings().setAllowFileAccess(true);
@@ -103,6 +112,24 @@ public class HTMLActivity extends AppCompatActivity {
 			public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
 				backInPage.setEnabled(view.canGoBack());
 			}
+
+			@Override
+			public void onPageFinished(WebView view, String loadedUrl) {
+				if (!isDark) {
+					return;
+				}
+				if (isAbout) {
+					view.evaluateJavascript("document.body.classList.add('dark');", null);
+				} else if (isGraph) {
+					// Keep the gnuplot canvas white so black axes/labels stay readable, and darken the surrounding background.
+					view.evaluateJavascript(
+							"(function(){var s=document.createElement('style');"
+							+ "s.textContent='html,body{background-color:#1e1e1e !important;color:#e6e6e6 !important;}"
+							+ "canvas{background-color:#ffffff !important;}';"
+							+ "(document.head||document.documentElement).appendChild(s);})();",
+							null);
+				}
+			}
 		});
 		webview.getSettings().setBuiltInZoomControls(true);
 		// Allow pinch-to-zoom without showing the on-screen +/- zoom buttons.
@@ -122,7 +149,6 @@ public class HTMLActivity extends AppCompatActivity {
 			webview.setLayerType(WebView.LAYER_TYPE_SOFTWARE, null);
 		}
 
-		String url = getIntent().getStringExtra("url");
 		String title = getIntent().getStringExtra("title");
 		if (title != null && !title.isEmpty()) {
 			setTitle(title);

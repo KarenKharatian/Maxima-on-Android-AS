@@ -24,6 +24,17 @@
         <item>40</item>
     </string-array>
 
+    <string-array name="themeModes">
+        <item>Follow system</item>
+        <item>Light</item>
+        <item>Dark</item>
+    </string-array>
+    <string-array name="themeModeValues">
+        <item>system</item>
+        <item>light</item>
+        <item>dark</item>
+    </string-array>
+
     <string name="hello">Hello World, MaximaOnAndroidActivity!</string>
     <string name="app_name">Maxima on Android</string>
     <string name="internal_storage_insufficient">0n the internal storage. Please press Cancel button for now and make sure you have at least 32MB of free space. Then try to run Maxima on Android again!!</string>
