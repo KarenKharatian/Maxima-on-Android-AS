@@ -4,13 +4,52 @@
     <color name="primary">#2979ff</color>
     <color name="primaryDark">#304ffe</color>
     <color name="accent">#4ebffa</color>
-    
+
     <style name="ButtonBarButton" />
-    
+
+    <style name="MOAPopupThemeLight" parent="ThemeOverlay.AppCompat.Light">
+        <item name="colorBackgroundFloating">#FFFFFF</item>
+        <item name="android:colorBackground">#FFFFFF</item>
+        <item name="android:textColorPrimary">#212121</item>
+    </style>
+
+    <style name="MOADarkPopupMenu" parent="Widget.AppCompat.PopupMenu">
+        <item name="android:popupBackground">@drawable/moa_popup_bg_dark</item>
+    </style>
+
+    <style name="MOAPopupThemeDark" parent="ThemeOverlay.AppCompat.Dark">
+        <item name="colorBackgroundFloating">#2B2B2B</item>
+        <item name="android:colorBackground">#2B2B2B</item>
+        <item name="android:textColorPrimary">#E6E6E6</item>
+        <item name="popupMenuStyle">@style/MOADarkPopupMenu</item>
+    </style>
+
+    <style name="MOAToolbarContextLight" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="colorPrimary">#2979ff</item>
+        <item name="colorPrimaryDark">#304ffe</item>
+        <item name="colorAccent">#4ebffa</item>
+        <item name="actionBarPopupTheme">@style/MOAPopupThemeLight</item>
+    </style>
+
+    <style name="MOAToolbarContextDark" parent="Theme.AppCompat.NoActionBar">
+        <item name="colorPrimary">#000000</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#4ebffa</item>
+        <item name="actionBarPopupTheme">@style/MOAPopupThemeDark</item>
+    </style>
+
     <style name="MOATheme" parent="Theme.AppCompat.DayNight.DarkActionBar">
         <item name="colorPrimary">@color/primary</item>
         <item name="colorPrimaryDark">@color/primaryDark</item>
         <item name="colorAccent">@color/accent</item>
+        <item name="actionBarPopupTheme">@style/MOAPopupThemeLight</item>
+    </style>
+
+    <style name="MOATheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryDark">@color/primaryDark</item>
+        <item name="colorAccent">@color/accent</item>
+        <item name="actionBarPopupTheme">@style/MOAPopupThemeLight</item>
     </style>
 
     <style name="ButtonBar">

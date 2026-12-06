@@ -6,43 +6,53 @@
     android:background="?android:attr/colorBackground"
     android:orientation="vertical">
 
-    <!-- Let WebView manage its own scrolling and zoom directly without a wrapper ScrollView -->
-    <WebView
-        android:id="@+id/webView1"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
+    <include layout="@layout/main_toolbar" />
 
+    <!-- Keep WebView (index 0) and the input row (index 1) in a LinearLayout so test matchers remain valid. -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="8dp"
-        android:paddingVertical="4dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <MultiAutoCompleteTextView
-            android:id="@+id/editText1"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:hint="@string/enter_command_hint"
-            android:imeOptions="actionSend"
-            android:importantForAutofill="no"
-            android:inputType="text|textFilter|textNoSuggestions"
-            android:keepScreenOn="true"
-            android:maxLines="1"
-            android:minHeight="48dp"
-            android:selectAllOnFocus="true" />
+        <!-- Let WebView manage its own scrolling and zoom directly without a wrapper ScrollView -->
+        <WebView
+            android:id="@+id/webView1"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
 
-        <Button
-            android:id="@+id/enterButton"
-            style="@style/Widget.AppCompat.Button.Colored"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:minHeight="48dp"
-            android:text="@string/enter" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="4dp">
+
+            <MultiAutoCompleteTextView
+                android:id="@+id/editText1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:hint="@string/enter_command_hint"
+                android:imeOptions="actionSend"
+                android:importantForAutofill="no"
+                android:inputType="text|textFilter|textNoSuggestions"
+                android:keepScreenOn="true"
+                android:maxLines="1"
+                android:minHeight="48dp"
+                android:selectAllOnFocus="true" />
+
+            <Button
+                android:id="@+id/enterButton"
+                style="@style/Widget.AppCompat.Button.Colored"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:minHeight="48dp"
+                android:text="@string/enter" />
+        </LinearLayout>
     </LinearLayout>
 
 </LinearLayout>

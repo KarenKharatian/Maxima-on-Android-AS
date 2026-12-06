@@ -27,6 +27,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -40,11 +41,14 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
 import android.util.Log;
+import android.view.ContextThemeWrapper;
 import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.View.OnTouchListener;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
@@ -60,6 +64,7 @@ import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.ViewCompat;
 import androidx.core.content.pm.PackageInfoCompat;
 import java.io.File;
@@ -98,6 +103,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	MaximaVersion mvers = new MaximaVersion(5, 50, 0);
 	private static final int READ_REQUEST_CODE = 42;
 	private static final long SCRIPT_FILE_MAX_SIZE = 10000000L;
+	private Boolean appliedDarkMode = null;
 	/* Settings changed in MoAPreferenceActivity; applied in onResume(). */
 	private final Set<String> changedSettings = new HashSet<String>();
 	private final SharedPreferences.OnSharedPreferenceChangeListener settingsListener =
@@ -131,6 +137,9 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		deleteTemporaryScripts();
 
 		setContentView(R.layout.main);
+		Toolbar toolbar = findViewById(R.id.toolbar);
+		setSupportActionBar(toolbar);
+		appliedDarkMode = ThemeHelper.isDarkMode(this);
 		internalDir = this.getFilesDir();
 
 		webview = (WebView) findViewById(R.id.webView1);
@@ -330,12 +339,29 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		int textColor = dark ? 0xFFE6E6E6 : 0xFF212121;
 		int hintColor = dark ? 0xFF9E9E9E : 0xFF757575;
 
+		ViewGroup root = findViewById(R.id.mainRoot);
+		if (appliedDarkMode != null && appliedDarkMode != dark && root != null) {
+			// Recreate the Toolbar with a fresh themed context so its overflow popup menu updates immediately.
+			getTheme().applyStyle(R.style.MOATheme_NoActionBar, true);
+			View oldToolbar = findViewById(R.id.toolbar);
+			if (oldToolbar != null) {
+				root.removeView(oldToolbar);
+			}
+			Context themedContext = new ContextThemeWrapper(
+					this, dark ? R.style.MOAToolbarContextDark : R.style.MOAToolbarContextLight);
+			Toolbar newToolbar = (Toolbar) LayoutInflater.from(themedContext)
+					.inflate(R.layout.main_toolbar, root, false);
+			root.addView(newToolbar, 0);
+			setSupportActionBar(newToolbar);
+			invalidateOptionsMenu();
+		}
+		appliedDarkMode = dark;
+
 		ActionBar actionBar = getSupportActionBar();
 		if (actionBar != null) {
 			actionBar.setBackgroundDrawable(new ColorDrawable(actionBarColor));
 		}
 		getWindow().setBackgroundDrawable(new ColorDrawable(bgColor));
-		View root = findViewById(R.id.mainRoot);
 		if (root != null) {
 			root.setBackgroundColor(bgColor);
 		}
