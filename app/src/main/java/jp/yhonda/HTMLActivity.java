@@ -22,10 +22,16 @@
 package jp.yhonda;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
@@ -43,8 +49,32 @@ public class HTMLActivity extends AppCompatActivity {
 		}
 	};
 
+	/**
+	 * Opens external http/https URLs in the device's default browser.
+	 * Returns true if handled externally, or false so local pages load in WebView.
+	 */
+	static boolean openIfExternal(Context context, Uri uri) {
+		if (uri == null) {
+			return false;
+		}
+		String scheme = uri.getScheme();
+		if (!"http".equalsIgnoreCase(scheme) && !"https".equalsIgnoreCase(scheme)) {
+			return false;
+		}
+		Intent intent = new Intent(Intent.ACTION_VIEW, uri);
+		if (!(context instanceof Activity)) {
+			intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+		}
+		try {
+			context.startActivity(intent);
+		} catch (ActivityNotFoundException e) {
+			Log.w("MoA", "No browser app found to open URL: " + uri, e);
+		}
+		return true;
+	}
+
 	@SuppressLint("SetJavaScriptEnabled")
-    @Override
+	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		SystemBars.setUp(this);
@@ -55,6 +85,19 @@ public class HTMLActivity extends AppCompatActivity {
 		// Graphs are loaded from file:///data/... (maxout.html); file access is off by default since targetSdk 30.
 		webview.getSettings().setAllowFileAccess(true);
 		webview.setWebViewClient(new WebViewClient() {
+			@Override
+			public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+				// Open external links in the default browser instead of inside WebView.
+				return openIfExternal(view.getContext(), request.getUrl());
+			}
+
+			@SuppressWarnings("deprecation")
+			@Override
+			public boolean shouldOverrideUrlLoading(WebView view, String url) {
+				// Fallback for API 23 where the WebResourceRequest overload is not called.
+				return openIfExternal(view.getContext(), url != null ? Uri.parse(url) : null);
+			}
+
 			@Override
 			public void doUpdateVisitedHistory(WebView view, String url, boolean isReload) {
 				backInPage.setEnabled(view.canGoBack());
@@ -78,7 +121,7 @@ public class HTMLActivity extends AppCompatActivity {
 
 		String url = getIntent().getStringExtra("url");
 		webview.setContentDescription(url);
-        assert url != null;
-        webview.loadUrl(url);
+		assert url != null;
+		webview.loadUrl(url);
 	}
 }

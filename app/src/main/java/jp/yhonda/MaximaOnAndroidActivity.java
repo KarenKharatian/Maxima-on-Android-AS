@@ -6,7 +6,7 @@
 
     This file is part of MaximaOnAndroid.
 
-    MaximaOnAndroid is free software: you can redistribute it and/or modify
+    MaximaOnAndro id is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
     the Free Software Foundation, either version 2 of the License, or
     (at your option) any later version.
@@ -45,6 +45,7 @@ import android.view.View.OnTouchListener;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ArrayAdapter;
@@ -102,7 +103,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			};
 
 	@SuppressLint("SetJavaScriptEnabled")
-    @Override
+	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		Log.d("MoA", "onCreate()");
 		super.onCreate(savedInstanceState);
@@ -130,6 +131,19 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		webview.getSettings().setJavaScriptEnabled(true);
 		WebView.setWebContentsDebuggingEnabled(true);
 		webview.setWebViewClient(new WebViewClient() {
+			@Override
+			public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+				// Open external links in the default browser instead of replacing the console page.
+				return HTMLActivity.openIfExternal(view.getContext(), request.getUrl());
+			}
+
+			@SuppressWarnings("deprecation")
+			@Override
+			public boolean shouldOverrideUrlLoading(WebView view, String url) {
+				// Fallback for API 23 where the WebResourceRequest overload is not called.
+				return HTMLActivity.openIfExternal(view.getContext(), url != null ? Uri.parse(url) : null);
+			}
+
 			public void onPageFinished(WebView view, String url) {
 				Log.v("MoA", "onPageFinished");
 				SharedPreferences settings = PreferenceManager
