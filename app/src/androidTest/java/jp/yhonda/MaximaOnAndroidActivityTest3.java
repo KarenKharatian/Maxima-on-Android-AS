@@ -51,12 +51,12 @@ public class MaximaOnAndroidActivityTest3 {
         openActionBarOverflowOrOptionsMenu(getInstrumentation().getTargetContext());
 
         ViewInteraction appCompatTextView = onView(
-                allOf(withId(androidx.appcompat.R.id.title), withText("About Maxima on Android"),
+                allOf(withId(androidx.appcompat.R.id.title), withText("About"),
                         isDisplayed()));
         appCompatTextView.perform(click());
 
         ViewInteraction webView = onView(
-                allOf(withId(R.id.webViewInHTMLActivity), withContentDescription("file:///android_asset/About_MoA/index.html"),
+                allOf(withId(R.id.webViewInHTMLActivity), withContentDescription("file:///android_asset/about.html"),
                         childAtPosition(
                                 childAtPosition(
                                         withId(android.R.id.content),

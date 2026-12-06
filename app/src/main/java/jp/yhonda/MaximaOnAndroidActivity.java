@@ -8,7 +8,7 @@
 
     MaximaOnAndro id is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 2 of the License, or
+    the Free Software Foundation, either version 3 of the License, or
     (at your option) any later version.
 
     MaximaOnAndroid is distributed in the hope that it will be useful,
@@ -455,7 +455,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				if (cmdstr.equals("quit();"))
 					exitMOA();
 				if (cmdstr.equals("aboutme;")) {
-					showHTML("file:///android_asset/About_MoA/index.html", true);
+					showHTML("file:///android_asset/about.html", true);
 					return true;
 				}
 				if (cmdstr.equals("man;")) {
@@ -716,7 +716,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	public boolean onOptionsItemSelected(MenuItem item) {
 		int itemId = item.getItemId();
 		if (itemId == R.id.about) {
-			showHTML("file:///android_asset/About_MoA/index.html", true);
+			showHTML("file:///android_asset/about.html", true);
 			return true;
 		} else if (itemId == R.id.preference) {
 			showPreference();

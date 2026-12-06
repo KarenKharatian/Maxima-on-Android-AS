@@ -101,9 +101,6 @@ Copyright 2012,2013,2014,2015,2016,2017,2018,2019 Yasuaki Honda, Chiba, Japan
 
 #### License
 
-You can find all the license terms in the assets-About_MoA-index.html file. Here is a
-copy of the same language:
-
 Maxima on Android
 Copyright 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019 Yasuaki Honda (yasuaki.honda@gmail.com)
 
