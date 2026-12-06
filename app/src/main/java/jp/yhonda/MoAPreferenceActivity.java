@@ -1,3 +1,25 @@
+/*
+    Copyright (C) 2012-2019 Yasuaki Honda (yasuaki.honda@gmail.com)
+	Copyright (C) 2026 RoyalXXX (https://github.com/RoyalXXX)
+
+    This file is part of MaximaOnAndroid.
+    Originally developed by Yasuaki Honda.
+	This fork is maintained and further developed by RoyalXXX.
+
+    This program is free software: you can redistribute it and/or modify
+	it under the terms of the GNU General Public License as published by
+	the Free Software Foundation, either version 3 of the License, or
+	(at your option) any later version.
+
+	This program is distributed in the hope that it will be useful,
+	but WITHOUT ANY WARRANTY; without even the implied warranty of
+	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+	GNU General Public License for more details.
+
+	You should have received a copy of the GNU General Public License
+	along with this program. If not, see https://www.gnu.org/licenses/.
+*/
+
 package jp.yhonda;
 
 import android.app.Activity;
@@ -11,28 +33,6 @@ import android.preference.PreferenceFragment;
 import android.preference.PreferenceManager;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-/*
-    Copyright 2012, 2013, 2014, 2015, 2016, 2017 Yasuaki Honda (yasuaki.honda@gmail.com)
-    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
-
-    Modified in 2026 by RoyalXXX. See Git history for details.
-
-    This file is part of MaximaOnAndroid.
-
-    MaximaOnAndroid is free software: you can redistribute it and/or modify
-    it under the terms of the GNU General Public License as published by
-    the Free Software Foundation, either version 3 of the License, or
-    (at your option) any later version.
-
-    MaximaOnAndroid is distributed in the hope that it will be useful,
-    but WITHOUT ANY WARRANTY; without even the implied warranty of
-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-    GNU General Public License for more details.
-
-    You should have received a copy of the GNU General Public License
-    along with MaximaOnAndroid.  If not, see <http://www.gnu.org/licenses/>.
- */
 
 public final class MoAPreferenceActivity extends AppCompatActivity {
     @Override
