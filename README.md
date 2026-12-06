@@ -56,6 +56,7 @@ Modernization of the project's build system and code base:
 - Added **Dark Mode** 🌙🌃: follow the system preference or choose a light or dark theme.
 - A more modern look across the app: many interface improvements, missing menu bars added, unnecessary buttons removed.
 - Replaced the text `Enter` button with a circular messenger-style send icon button with theme-aware enabled/disabled states.
+- Improved font size controls with intuitive sliders, dedicated units (sp for input, px for MathJax output), and a live text preview.
 - Popup menu text selectors updated so disabled items are clearly dimmed in both Light and Dark themes.
 - The `About` page has been completely rewritten. The outdated **jQuery Mobile** framework, previously used solely for styling it, has been removed.
 
