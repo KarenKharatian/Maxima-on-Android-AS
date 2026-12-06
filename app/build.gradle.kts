@@ -81,6 +81,7 @@ android {
                     device = "Medium Phone"
                     apiLevel = 37
                     systemImageSource = "google"
+                    pageAlignment = ManagedVirtualDevice.PageAlignment.FORCE_4KB_PAGES
                 }
                 // The same with 16 KB memory pages: the native programs must
                 // run there too (Google Play requires 16 KB support).
