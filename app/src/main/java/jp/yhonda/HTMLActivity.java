@@ -105,6 +105,8 @@ public class HTMLActivity extends AppCompatActivity {
 			}
 		});
 		webview.getSettings().setBuiltInZoomControls(true);
+		// Allow pinch-to-zoom without showing the on-screen +/- zoom buttons.
+		webview.getSettings().setDisplayZoomControls(false);
 		webview.getSettings().setUseWideViewPort(true);
 		webview.getSettings().setLoadWithOverviewMode(true);
 		webview.setWebChromeClient(new WebChromeClient() {
@@ -121,6 +123,19 @@ public class HTMLActivity extends AppCompatActivity {
 		}
 
 		String url = getIntent().getStringExtra("url");
+		String title = getIntent().getStringExtra("title");
+		if (title != null && !title.isEmpty()) {
+			setTitle(title);
+		} else if (url != null) {
+			// Fallback title when HTMLActivity is launched without an explicit title extra.
+			if (url.endsWith("/about.html")) {
+				setTitle(R.string.menu_about);
+			} else if (url.endsWith("/maxout.html")) {
+				setTitle(R.string.menu_graph);
+			} else if (url.contains("/maxima-doc/")) {
+				setTitle(R.string.menu_manual);
+			}
+		}
 		webview.setContentDescription(url);
 		assert url != null;
 		webview.loadUrl(url);

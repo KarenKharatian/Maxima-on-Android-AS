@@ -38,9 +38,6 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
 import android.util.Base64;
 import android.util.Log;
-import android.view.Menu;
-import android.view.MenuInflater;
-import android.view.MenuItem;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnTouchListener;
@@ -192,24 +189,10 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 	};
 
 	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		super.onCreateOptionsMenu(menu);
-		MenuInflater inflater = getMenuInflater();
-		inflater.inflate(R.menu.manmenu, menu);
+	public boolean onSupportNavigateUp() {
+		// Return directly to Maxima via the ActionBar Up button without an overflow menu.
+		finish();
 		return true;
-	}
-
-	@Override
-	public boolean onOptionsItemSelected(MenuItem item) {
-		int itemId = item.getItemId();
-		if (itemId == R.id.gomaxima) {
-			Intent intent = new Intent(this, MaximaOnAndroidActivity.class);
-			setResult(RESULT_OK, intent);
-			intent.putExtra("sender", "ManualActivity");
-			finish();
-			return true;
-		}
-		return false;
 	}
 
 	private void addJSforCopyExample() {

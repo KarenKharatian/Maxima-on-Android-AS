@@ -1,16 +1,23 @@
 package jp.yhonda;
 
+import android.app.Activity;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.os.Bundle;
 import android.preference.CheckBoxPreference;
 import android.preference.ListPreference;
 import android.preference.Preference;
-import android.preference.PreferenceActivity;
+import android.preference.PreferenceFragment;
 import android.preference.PreferenceManager;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 /*
     Copyright 2012, 2013, 2014, 2015, 2016, 2017 Yasuaki Honda (yasuaki.honda@gmail.com)
+    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+
+    Modified in 2026 by RoyalXXX. See Git history for details.
+
     This file is part of MaximaOnAndroid.
 
     MaximaOnAndroid is free software: you can redistribute it and/or modify
@@ -27,47 +34,69 @@ import android.preference.PreferenceManager;
     along with MaximaOnAndroid.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-public final class MoAPreferenceActivity extends PreferenceActivity implements OnSharedPreferenceChangeListener {
+public final class MoAPreferenceActivity extends AppCompatActivity {
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        addPreferencesFromResource(R.xml.preference);
-        SystemBars.setUpPlain(this);
+        // Use AppCompatActivity so the preferences screen shares the same ActionBar and Up navigation.
+        SystemBars.setUp(this);
+        if (savedInstanceState == null) {
+            getFragmentManager()
+                    .beginTransaction()
+                    .replace(android.R.id.content, new PrefsFragment())
+                    .commit();
+        }
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        PreferenceManager.getDefaultSharedPreferences(this).registerOnSharedPreferenceChangeListener(this);
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-        PreferenceManager.getDefaultSharedPreferences(this).unregisterOnSharedPreferenceChangeListener(this);
-    }
-
-    public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
-        updatePreferenceSummary(key);
-    }
-
-    private void updatePreferenceSummary(String key) {
-        Preference pref = findPreference(key);
-        if (pref == null) {
-            return;
+    /**
+     * Hosts the framework preference hierarchy inside AppCompatActivity so the
+     * existing ListView-based preference layout and dialogs remain unchanged.
+     */
+    public static class PrefsFragment extends PreferenceFragment implements OnSharedPreferenceChangeListener {
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            addPreferencesFromResource(R.xml.preference);
         }
 
-        if (pref.getClass().equals(CheckBoxPreference.class)) {
-            CheckBoxPreference checkbox_preference = (CheckBoxPreference)pref;
-            if (checkbox_preference.isChecked()) {
-                checkbox_preference.setSummary("Yes");
-            } else {
-                checkbox_preference.setSummary("No");
+        @Override
+        public void onResume() {
+            super.onResume();
+            Activity activity = getActivity();
+            if (activity != null) {
+                PreferenceManager.getDefaultSharedPreferences(activity)
+                        .registerOnSharedPreferenceChangeListener(this);
             }
-        } else if (pref.getClass().equals(ListPreference.class)) {
-            ListPreference list_preference = (ListPreference)pref;
-            list_preference.setSummary(list_preference.getEntry());
         }
 
+        @Override
+        public void onPause() {
+            super.onPause();
+            Activity activity = getActivity();
+            if (activity != null) {
+                PreferenceManager.getDefaultSharedPreferences(activity)
+                        .unregisterOnSharedPreferenceChangeListener(this);
+            }
+        }
+
+        @Override
+        public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
+            updatePreferenceSummary(key);
+        }
+
+        private void updatePreferenceSummary(String key) {
+            Preference pref = findPreference(key);
+            if (pref == null) {
+                return;
+            }
+
+            if (pref instanceof CheckBoxPreference) {
+                CheckBoxPreference checkboxPreference = (CheckBoxPreference) pref;
+                checkboxPreference.setSummary(checkboxPreference.isChecked() ? "Yes" : "No");
+            } else if (pref instanceof ListPreference) {
+                ListPreference listPreference = (ListPreference) pref;
+                listPreference.setSummary(listPreference.getEntry());
+            }
+        }
     }
 }

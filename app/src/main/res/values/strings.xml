@@ -25,7 +25,7 @@
     </string-array>
 
     <string name="hello">Hello World, MaximaOnAndroidActivity!</string>
-    <string name="app_name">MaximaOnAndroid</string>
+    <string name="app_name">Maxima on Android</string>
     <string name="internal_storage_insufficient">0n the internal storage. Please press Cancel button for now and make sure you have at least 32MB of free space. Then try to run Maxima on Android again!!</string>
     <string name="storage_insufficient_for_maxima_data">Maxima on Android requires additional 85MB of free storage for Maxima data installation. Unfortunately there seems no enough space found on the internal and external storage. Please press Cancel button for now and make sure you have at least 85MB of free space. Then try to run Maxima on Android again!!</string>
     <string name="deletion_of_existing_files__failed">Deletion of existing files failed.</string>
@@ -42,7 +42,6 @@
     <string name="install_maxima_data">Installing Maxima data</string>
     <string name="install_maxima_binary">Installing Maxima binary</string>
     <string name="quit_hint">Use Quit in the menu.</string>
-    <string name="man_back_to_maxima">Back to Maxima</string>
     <string name="menu_about">About</string>
     <string name="menu_graph">Graph</string>
     <string name="menu_load_script">Load script file</string>

@@ -1,4 +1,9 @@
 /*
+    Copyright 2012-2019 Yasuaki Honda (yasuaki.honda@gmail.com)
+    Copyright 2026 RoyalXXX (https://github.com/RoyalXXX)
+
+    Modified in 2026 by RoyalXXX. See Git history for details.
+
     This file is part of MaximaOnAndroid.
 
     MaximaOnAndroid is free software: you can redistribute it and/or modify
@@ -17,14 +22,12 @@
 
 package jp.yhonda;
 
-import android.app.Activity;
 import android.view.View;
 
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 /**
@@ -44,17 +47,6 @@ final class SystemBars {
     static void setUp(ComponentActivity activity) {
         EdgeToEdge.enable(activity);
         padForInsets(activity.findViewById(android.R.id.content));
-    }
-
-    /**
-     * For framework screens without an action bar (the preferences): pad the
-     * content view and use dark status bar icons on the light background.
-     */
-    static void setUpPlain(Activity activity) {
-        View content = activity.findViewById(android.R.id.content);
-        padForInsets(content);
-        WindowCompat.getInsetsController(activity.getWindow(), content)
-                .setAppearanceLightStatusBars(true);
     }
 
     /**

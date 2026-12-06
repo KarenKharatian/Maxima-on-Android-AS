@@ -455,15 +455,15 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				if (cmdstr.equals("quit();"))
 					exitMOA();
 				if (cmdstr.equals("aboutme;")) {
-					showHTML("file:///android_asset/about.html", true);
+					showHTML("file:///android_asset/about.html", true, R.string.menu_about);
 					return true;
 				}
 				if (cmdstr.equals("man;")) {
-					showHTML(manen, true);
+					showHTML(manen, true, R.string.menu_manual);
 					return true;
 				}
 				if (cmdstr.equals("manj;")) {
-					showHTML(manjp, true);
+					showHTML(manjp, true, R.string.menu_manual);
 					return true;
 				}
 				removeTmpFiles();
@@ -585,11 +585,12 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		return MaximaText.substitute(input, pattern, replacement);
 	}
 
-	private void showHTML(String url, boolean hwaccel) {
+	private void showHTML(String url, boolean hwaccel, int titleResId) {
 		Intent intent = new Intent(this, HTMLActivity.class);
 		intent.setAction(Intent.ACTION_VIEW);
 		intent.putExtra("url", url);
 		intent.putExtra("hwaccel", hwaccel);
+		intent.putExtra("title", getString(titleResId));
 		this.startActivity(intent);
 	}
 
@@ -611,7 +612,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	private void showGraph() {
 		File graph = new File(internalDir, "maxout.html");
 		if (graph.exists()) {
-			showHTML("file://" + graph.getAbsolutePath(), false);
+			showHTML("file://" + graph.getAbsolutePath(), false, R.string.menu_graph);
 		} else {
 			Toast.makeText(this, getString(R.string.toast_no_graph), Toast.LENGTH_LONG).show();
 		}
@@ -716,7 +717,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	public boolean onOptionsItemSelected(MenuItem item) {
 		int itemId = item.getItemId();
 		if (itemId == R.id.about) {
-			showHTML("file:///android_asset/about.html", true);
+			showHTML("file:///android_asset/about.html", true, R.string.menu_about);
 			return true;
 		} else if (itemId == R.id.preference) {
 			showPreference();
