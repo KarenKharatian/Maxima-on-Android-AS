@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <declare-styleable name="FontSizePreference">
-        <attr name="minSize" format="integer" />
-        <attr name="maxSize" format="integer" />
-        <attr name="stepSize" format="integer" />
         <attr name="sizeUnit" format="string" />
         <attr name="previewMode" format="string" />
     </declare-styleable>

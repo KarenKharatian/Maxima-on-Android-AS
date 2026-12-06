@@ -5,8 +5,8 @@
     <CheckBoxPreference
         android:defaultValue="true"
         android:key="auto_completion_check_box_pref"
-        android:summary="Yes"
-        android:title="Use auto completion"
+        android:summary="@string/pref_auto_completion_summary"
+        android:title="@string/pref_auto_completion_title"
         android:visibility="visible" />
     <ListPreference
         android:defaultValue="file:///android_asset/maxima-doc/en/index.html"
@@ -14,37 +14,34 @@
         android:entryValues="@array/manualLanguageValues"
         android:key="manURL"
         android:summary="%s"
-        android:title="Language for Maxima Manual" />
+        android:title="@string/pref_manual_language_title" />
+    <!--
+        NOTE: The range, step and default value of the two FontSizePreference entries below
+        are defined in FontSizeHelper.java (DEFAULT_/MIN_/MAX_/STEP_ INPUT_SIZE and
+        OUTPUT_SIZE). app:previewMode selects which set of constants is used.
+    -->
     <jp.yhonda.FontSizePreference
-        android:defaultValue="22"
         android:dialogTitle="@string/pref_input_font_size_title"
         android:key="fontSize1"
         android:negativeButtonText="@string/cancel"
         android:positiveButtonText="@string/OK"
         android:title="@string/pref_input_font_size_title"
-        app:maxSize="36"
-        app:minSize="12"
         app:previewMode="input"
-        app:sizeUnit="sp"
-        app:stepSize="2" />
+        app:sizeUnit="sp" />
     <jp.yhonda.FontSizePreference
-        android:defaultValue="30"
         android:dialogTitle="@string/pref_output_font_size_title"
         android:key="fontSize2"
         android:negativeButtonText="@string/cancel"
         android:positiveButtonText="@string/OK"
         android:title="@string/pref_output_font_size_title"
-        app:maxSize="48"
-        app:minSize="16"
         app:previewMode="formula"
-        app:sizeUnit="px"
-        app:stepSize="2" />
+        app:sizeUnit="px" />
     <ListPreference
         android:defaultValue="system"
         android:entries="@array/themeModes"
         android:entryValues="@array/themeModeValues"
         android:key="themeMode"
         android:summary="%s"
-        android:title="Theme" />
+        android:title="@string/pref_theme_title" />
 
 </PreferenceScreen>

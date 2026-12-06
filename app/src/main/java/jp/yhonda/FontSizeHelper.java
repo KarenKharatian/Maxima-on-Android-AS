@@ -22,10 +22,17 @@ package jp.yhonda;
 /**
  * Pure-Java sizing, clamping, and tier-mapping helpers for input and formula
  * font preferences so all conversions are covered by JVM unit tests.
+ *
+ * <p>The default/min/max/step constants below are used by both the settings
+ * dialog (FontSizePreference) and the code that reads the stored preferences.
  */
 final class FontSizeHelper {
     static final String KEY_INPUT_FONT_SIZE = "fontSize1";
     static final String KEY_OUTPUT_FONT_SIZE = "fontSize2";
+
+    // NOTE: The default/min/max/step values below are the single source of
+    // truth. FontSizePreference (the settings dialog) uses them too, so
+    // changing them here is enough; preference.xml no longer declares them.
 
     static final int DEFAULT_INPUT_SIZE = 22;
     static final int MIN_INPUT_SIZE = 12;
@@ -41,6 +48,14 @@ final class FontSizeHelper {
     static final int TIER_MEDIUM = 1;
     static final int TIER_LARGE = 2;
     static final int TIER_EXTRA_LARGE = 3;
+
+    // Tier boundaries as a fraction of the (min..max) range: a size whose
+    // position in the range is below the given ratio belongs to that tier.
+    // They are chosen so that both default sizes (22 sp and 30 px) fall into
+    // the Medium tier.
+    static final double TIER_SMALL_UPPER_RATIO = 0.15;
+    static final double TIER_MEDIUM_UPPER_RATIO = 0.48;
+    static final double TIER_LARGE_UPPER_RATIO = 0.74;
 
     private FontSizeHelper() {
     }
@@ -98,13 +113,13 @@ final class FontSizeHelper {
         }
         int clamped = Math.max(min, Math.min(max, size));
         double ratio = (double) (clamped - min) / (double) (max - min);
-        if (ratio < 0.15) {
+        if (ratio < TIER_SMALL_UPPER_RATIO) {
             return TIER_SMALL;
         }
-        if (ratio < 0.48) {
+        if (ratio < TIER_MEDIUM_UPPER_RATIO) {
             return TIER_MEDIUM;
         }
-        if (ratio < 0.74) {
+        if (ratio < TIER_LARGE_UPPER_RATIO) {
             return TIER_LARGE;
         }
         return TIER_EXTRA_LARGE;

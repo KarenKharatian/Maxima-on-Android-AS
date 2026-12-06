@@ -97,15 +97,6 @@
                 android:layout_height="match_parent"
                 android:focusable="false"
                 android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/fontSizePreviewFallback"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center"
-                android:text="@string/pref_font_size_preview_formula_fallback"
-                android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
 </ScrollView>

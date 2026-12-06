@@ -31,7 +31,6 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
-import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.SeekBar;
@@ -41,10 +40,16 @@ import android.widget.TextView;
  * Slider-based preference for command input and formula output font sizes,
  * displaying human-readable labels (Small/Medium/Large/Extra large), explicit
  * units (sp/px), and a live preview inside the dialog.
+ *
+ * <p>The range, step and default value come from {@link FontSizeHelper}
+ * (input or output constants, depending on app:previewMode). From the
+ * preference XML only app:previewMode ("input" or "formula") and
+ * app:sizeUnit are used.
  */
 public final class FontSizePreference extends DialogPreference {
     private static final String PREVIEW_MODE_FORMULA = "formula";
     private static final String PREVIEW_MODE_INPUT = "input";
+    private static final String FORMULA_PREVIEW_ASSET = "file:///android_asset/font_preview.html";
 
     private int minSize = FontSizeHelper.MIN_INPUT_SIZE;
     private int maxSize = FontSizeHelper.MAX_INPUT_SIZE;
@@ -58,7 +63,6 @@ public final class FontSizePreference extends DialogPreference {
 
     private TextView valueLabel;
     private TextView previewText;
-    private TextView previewFallback;
     private WebView previewWebView;
     private float previewWebScale = 1.5f;
 
@@ -82,9 +86,6 @@ public final class FontSizePreference extends DialogPreference {
         if (attrs != null) {
             TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.FontSizePreference);
             try {
-                minSize = a.getInt(R.styleable.FontSizePreference_minSize, FontSizeHelper.MIN_INPUT_SIZE);
-                maxSize = a.getInt(R.styleable.FontSizePreference_maxSize, FontSizeHelper.MAX_INPUT_SIZE);
-                stepSize = Math.max(1, a.getInt(R.styleable.FontSizePreference_stepSize, FontSizeHelper.STEP_INPUT_SIZE));
                 String unitAttr = a.getString(R.styleable.FontSizePreference_sizeUnit);
                 if (unitAttr != null && !unitAttr.isEmpty()) {
                     sizeUnit = unitAttr;
@@ -97,8 +98,23 @@ public final class FontSizePreference extends DialogPreference {
                 a.recycle();
             }
         }
-        defaultSize = FontSizeHelper.clampAndSnap(FontSizeHelper.DEFAULT_INPUT_SIZE, minSize, maxSize, stepSize);
+        // Range, step and default come from FontSizeHelper (the single source of
+        // truth), chosen by the preview mode declared in preference.xml.
+        int rawDefault;
+        if (PREVIEW_MODE_FORMULA.equals(previewMode)) {
+            minSize = FontSizeHelper.MIN_OUTPUT_SIZE;
+            maxSize = FontSizeHelper.MAX_OUTPUT_SIZE;
+            stepSize = Math.max(1, FontSizeHelper.STEP_OUTPUT_SIZE);
+            rawDefault = FontSizeHelper.DEFAULT_OUTPUT_SIZE;
+        } else {
+            minSize = FontSizeHelper.MIN_INPUT_SIZE;
+            maxSize = FontSizeHelper.MAX_INPUT_SIZE;
+            stepSize = Math.max(1, FontSizeHelper.STEP_INPUT_SIZE);
+            rawDefault = FontSizeHelper.DEFAULT_INPUT_SIZE;
+        }
+        defaultSize = FontSizeHelper.clampAndSnap(rawDefault, minSize, maxSize, stepSize);
         currentSize = defaultSize;
+        pendingSize = defaultSize;
     }
 
     @Override
@@ -146,7 +162,6 @@ public final class FontSizePreference extends DialogPreference {
         View previewContainer = view.findViewById(R.id.fontSizePreviewContainer);
         previewText = view.findViewById(R.id.fontSizePreviewText);
         previewWebView = view.findViewById(R.id.fontSizePreviewWebView);
-        previewFallback = view.findViewById(R.id.fontSizePreviewFallback);
 
         minLabel.setText(context.getString(R.string.pref_font_size_bound_format, minSize, sizeUnit));
         defaultLabel.setText(context.getString(R.string.pref_font_size_default_format, defaultSize, sizeUnit));
@@ -200,54 +215,40 @@ public final class FontSizePreference extends DialogPreference {
     private void setupInputPreview(boolean isDark) {
         previewText.setVisibility(View.VISIBLE);
         previewWebView.setVisibility(View.GONE);
-        previewFallback.setVisibility(View.GONE);
         previewText.setTextColor(isDark ? 0xFFE6E6E6 : 0xFF212121);
     }
 
     @SuppressLint("SetJavaScriptEnabled")
     private void setupFormulaPreview(Context context, boolean isDark) {
         previewText.setVisibility(View.GONE);
-        previewFallback.setVisibility(View.VISIBLE);
-        previewFallback.setTextColor(isDark ? 0xFFE6E6E6 : 0xFF111111);
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         previewWebScale = prefs.getFloat("maxima main scale", 1.5f);
 
+        // The WebView background matches the theme, so until MathJax has
+        // typeset the formula (the formula element is hidden in the page)
+        // the preview area is simply empty.
         previewWebView.setVisibility(View.VISIBLE);
         previewWebView.setBackgroundColor(isDark ? 0xFF1E1E1E : Color.WHITE);
         previewWebView.getSettings().setJavaScriptEnabled(true);
+        // The page lives in the app's assets and needs to read the bundled MathJax files.
+        previewWebView.getSettings().setAllowFileAccess(true);
         previewWebView.setVerticalScrollBarEnabled(false);
         previewWebView.setHorizontalScrollBarEnabled(true);
         previewWebView.setInitialScale((int) (100 * previewWebScale));
-        previewWebView.addJavascriptInterface(new Object() {
-            @JavascriptInterface
-            public void onReady() {
-                if (previewFallback != null) {
-                    previewFallback.post(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (previewFallback != null) {
-                                previewFallback.setVisibility(View.GONE);
-                            }
-                        }
-                    });
-                }
-            }
-        }, "MOAPreview");
         previewWebView.setWebViewClient(new WebViewClient() {
             @Override
             public void onPageFinished(WebView view, String url) {
+                // Apply the latest slider value in case it changed while the page was loading.
                 view.evaluateJavascript(
                         "if (window.setPreviewSize) window.setPreviewSize(" + pendingSize + ");",
                         null);
             }
         });
-        previewWebView.loadDataWithBaseURL(
-                "file:///android_asset/",
-                buildFormulaPreviewHtml(isDark, pendingSize),
-                "text/html",
-                "UTF-8",
-                null);
+        // Theme and initial size are passed to the page as query parameters.
+        previewWebView.loadUrl(FORMULA_PREVIEW_ASSET
+                + "?dark=" + (isDark ? "1" : "0")
+                + "&size=" + pendingSize);
     }
 
     private void updatePreviewAndLabel() {
@@ -255,9 +256,6 @@ public final class FontSizePreference extends DialogPreference {
             valueLabel.setText(formatSizeLabel(pendingSize));
         }
         if (PREVIEW_MODE_FORMULA.equals(previewMode)) {
-            if (previewFallback != null) {
-                previewFallback.setTextSize(TypedValue.COMPLEX_UNIT_SP, pendingSize);
-            }
             if (previewWebView != null) {
                 previewWebView.evaluateJavascript(
                         "if (window.setPreviewSize) window.setPreviewSize(" + pendingSize + ");",
@@ -291,47 +289,6 @@ public final class FontSizePreference extends DialogPreference {
                 context.getString(tierResId), size, sizeUnit);
     }
 
-    private static String buildFormulaPreviewHtml(boolean isDark, int initialSizePx) {
-        String bgColor = isDark ? "#1e1e1e" : "#ffffff";
-        String fgColor = isDark ? "#e6e6e6" : "#111111";
-        return "<!DOCTYPE html><html><head>"
-                + "<meta charset='utf-8'/>"
-                + "<style>"
-                + "html,body{margin:0;padding:0;width:100%;height:100%;background:" + bgColor + ";color:" + fgColor + ";}"
-                + "body{display:flex;align-items:center;justify-content:center;overflow-x:auto;overflow-y:hidden;}"
-                + "#previewFormula{visibility:hidden;font-size:" + initialSizePx + "px;padding:4px 8px;}"
-                + "</style>"
-                + "<script type='text/x-mathjax-config'>"
-                + "MathJax.Hub.Config({"
-                + "showMathMenu:false,"
-                + "messageStyle:'none',"
-                + "extensions:['tex2jax.js'],"
-                + "jax:['input/TeX','output/SVG'],"
-                + "tex2jax:{displayMath:[['$$','$$']]},"
-                + "SVG:{availableFonts:['Neo-Euler'],linebreaks:{automatic:false}}"
-                + "});"
-                + "</script>"
-                + "<script type='text/javascript' src='MathJax-2.7.9/MathJax.js?config=TeX-AMS-MML_SVG'></script>"
-                + "<script>"
-                + "window.setPreviewSize=function(px){"
-                + "var el=document.getElementById('previewFormula');"
-                + "if(el){el.style.fontSize=px+'px';}"
-                + "};"
-                + "window.addEventListener('DOMContentLoaded',function(){"
-                + "if(window.MathJax&&MathJax.Hub){"
-                + "MathJax.Hub.Queue(function(){"
-                + "var el=document.getElementById('previewFormula');"
-                + "if(el){el.style.visibility='visible';}"
-                + "if(window.MOAPreview&&window.MOAPreview.onReady){window.MOAPreview.onReady();}"
-                + "});"
-                + "}"
-                + "});"
-                + "</script>"
-                + "</head><body>"
-                + "<div id='previewFormula'>$$\\int_0^\\infty e^{-x}\\sin(x)\\,dx = \\frac{1}{2}$$</div>"
-                + "</body></html>";
-    }
-
     @Override
     protected void onDialogClosed(boolean positiveResult) {
         if (previewWebView != null) {
@@ -344,15 +301,14 @@ public final class FontSizePreference extends DialogPreference {
         }
         valueLabel = null;
         previewText = null;
-        previewFallback = null;
 
         if (positiveResult) {
             currentSize = pendingSize;
             String value = String.valueOf(currentSize);
             if (callChangeListener(value)) {
                 persistString(value);
+                // setSummary() already notifies the preference list of the change.
                 refreshSummary();
-                notifyChanged();
             }
         }
     }
