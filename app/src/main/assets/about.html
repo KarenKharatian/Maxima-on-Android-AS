@@ -117,12 +117,25 @@
       height: 48px;
       flex-shrink: 0;
       border-radius: 12px;
-      background-color: var(--accent-soft);
-      border: 1px solid var(--accent-border);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       color: var(--accent);
+    }
+
+    .app-mark-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .app-mark[data-fallback="true"] {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
     }
 
     .hero-heading {
@@ -593,11 +606,35 @@
     <!-- App identity, repository link, copyright, and license summary -->
     <header class="hero-card">
       <div class="hero-top">
-        <div class="app-mark" aria-hidden="true">
+        <div class="app-mark" id="appMark" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 4H7l6.5 8L7 20h11" />
           </svg>
         </div>
+        <script>
+          /* Replace the inline fallback mark with the real app launcher icon provided by HTMLActivity. */
+          (function () {
+            var mark = document.getElementById("appMark");
+            if (!mark) return;
+            try {
+              if (window.MOA && window.MOA.getAppIconDataUrl) {
+                var dataUrl = window.MOA.getAppIconDataUrl();
+                if (dataUrl) {
+                  var img = document.createElement("img");
+                  img.className = "app-mark-img";
+                  img.alt = "";
+                  img.src = dataUrl;
+                  mark.innerHTML = "";
+                  mark.appendChild(img);
+                  return;
+                }
+              }
+            } catch (e) {
+              /* Keep the inline SVG fallback when opened outside the Android WebView. */
+            }
+            mark.setAttribute("data-fallback", "true");
+          })();
+        </script>
         <div class="hero-heading">
           <h1 class="app-title">Maxima on Android <span class="app-version">5.50.0-1</span></h1>
           <p class="app-tagline">A fork of MoA by Yasuaki Honda, maintained and developed by Karen Kharatian.</p>

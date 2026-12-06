@@ -17,12 +17,6 @@
         <item>file:///android_asset/maxima-doc/es/index.html</item>
     </string-array>
 
-    <string-array name="fontSize">
-        <item>10</item>
-        <item>20</item>
-        <item>30</item>
-        <item>40</item>
-    </string-array>
 
     <string-array name="themeModes">
         <item>System default</item>
@@ -62,4 +56,17 @@
     <string name="error_loading_script_file">Could not load script file!</string>
     <string name="script_file_too_large">File too large! Size must not exceed 10MB.</string>
 
+    <string name="cancel">Cancel</string>
+    <string name="pref_input_font_size_title">Command input text size</string>
+    <string name="pref_output_font_size_title">Result formula font size</string>
+    <string name="pref_font_size_small">Small</string>
+    <string name="pref_font_size_medium">Medium</string>
+    <string name="pref_font_size_large">Large</string>
+    <string name="pref_font_size_extra_large">Extra large</string>
+    <string name="pref_font_size_summary_format">%1$s (%2$d %3$s)</string>
+    <string name="pref_font_size_bound_format">%1$d %2$s</string>
+    <string name="pref_font_size_default_format">Default (%1$d %2$s)</string>
+    <string name="pref_font_size_preview_label">Preview</string>
+    <string name="pref_font_size_preview_input">integrate(sin(x)^2, x);</string>
+    <string name="pref_font_size_preview_formula_fallback">∫₀^∞ e⁻ˣ sin(x) dx = 1/2</string>
 </resources>

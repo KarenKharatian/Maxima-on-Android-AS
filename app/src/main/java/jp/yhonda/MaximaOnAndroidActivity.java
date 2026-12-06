@@ -179,6 +179,11 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				float sc = settings.getFloat("maxima main scale", 1.5f);
 				Log.v("MoA", "sc=" + Float.toString(sc));
 				view.setInitialScale((int) (100 * sc));
+				int outputSize = FontSizeHelper.getOutputSizePx(
+						settings.getString(FontSizeHelper.KEY_OUTPUT_FONT_SIZE, null));
+				view.evaluateJavascript(
+						"if (window.ChangeExpSize) window.ChangeExpSize(" + outputSize + ");",
+						null);
 				applyWebViewTheme();
 			}
 		});
@@ -199,7 +204,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		webview.addJavascriptInterface(this, "MOA");
 
 		editText = (MultiAutoCompleteTextView) findViewById(R.id.editText1);
-		editText.setTextSize((float) Integer.parseInt(settings.getString("fontSize1","20")));
+		editText.setTextSize((float) FontSizeHelper.getInputSizeSp(settings.getString(FontSizeHelper.KEY_INPUT_FONT_SIZE, null)));
 		Boolean bflag=settings.getBoolean("auto_completion_check_box_pref", true);
 		if (bflag) {
 			editText.setThreshold(2);
@@ -316,11 +321,16 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		} else {
 			manLangChanged=false;
 		}
-		if (changedSettings.contains("fontSize1")) {
-			editText.setTextSize((float) Integer.parseInt(sharedPrefs.getString("fontSize1","20")));
+		if (changedSettings.contains(FontSizeHelper.KEY_INPUT_FONT_SIZE)) {
+			editText.setTextSize((float) FontSizeHelper.getInputSizeSp(
+					sharedPrefs.getString(FontSizeHelper.KEY_INPUT_FONT_SIZE, null)));
 		}
-		if (changedSettings.contains("fontSize2")) {
-			webview.loadUrl("javascript:window.ChangeExpSize(" + sharedPrefs.getString("fontSize2","20") + ")");
+		if (changedSettings.contains(FontSizeHelper.KEY_OUTPUT_FONT_SIZE)) {
+			int outputSize = FontSizeHelper.getOutputSizePx(
+					sharedPrefs.getString(FontSizeHelper.KEY_OUTPUT_FONT_SIZE, null));
+			webview.evaluateJavascript(
+					"if (window.ChangeExpSize) window.ChangeExpSize(" + outputSize + ");",
+					null);
 		}
 		if (changedSettings.contains(ThemeHelper.PREF_KEY)) {
 			applyThemeToViews();
@@ -645,10 +655,11 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		if (!inited) {
 			SharedPreferences settings = PreferenceManager
 					.getDefaultSharedPreferences(thisActivity);
-			final String newsize = settings.getString("fontSize2", "");
-			if (!newsize.equals("")) {
-				webview.loadUrl("javascript:window.ChangeExpSize(" + newsize + ")");
-			}
+			int newsize = FontSizeHelper.getOutputSizePx(
+					settings.getString(FontSizeHelper.KEY_OUTPUT_FONT_SIZE, null));
+			webview.evaluateJavascript(
+					"if (window.ChangeExpSize) window.ChangeExpSize(" + newsize + ");",
+					null);
 			inited = true;
 		}
 

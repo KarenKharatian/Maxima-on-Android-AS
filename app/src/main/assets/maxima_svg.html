@@ -103,15 +103,21 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 			document.getElementById("MathList").appendChild(node);
 		}
 
-        window.expSize=16;
+        window.expSize = 20;
         window.ChangeExpSize = function(s) {
-            window.expSize=s;
-            console.log("ChangeExpSize"+window.expSize);
-        }    
+            window.expSize = s;
+            // Resize already rendered formula blocks alongside future outputs.
+            var blocks = document.getElementsByClassName("moa-formula-block");
+            for (var i = 0; i < blocks.length; i++) {
+                blocks[i].style.fontSize = window.expSize + "px";
+            }
+            console.log("ChangeExpSize" + window.expSize);
+        }
         window.appendNodeWithSize = function(node) {
-            console.log("appendNodeWithSize"+window.expSize);
-            var divnode=document.createElement("div");
-            divnode.style.fontSize=window.expSize+"px";
+            console.log("appendNodeWithSize" + window.expSize);
+            var divnode = document.createElement("div");
+            divnode.className = "moa-formula-block";
+            divnode.style.fontSize = window.expSize + "px";
             divnode.appendChild(node);
             document.getElementById("MathList").appendChild(divnode);
         }

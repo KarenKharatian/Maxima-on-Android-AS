@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:tools="http://schemas.android.com/tools"
-    xmlns:android="http://schemas.android.com/apk/res/android">
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <CheckBoxPreference
         android:defaultValue="true"
@@ -15,20 +15,30 @@
         android:key="manURL"
         android:summary="%s"
         android:title="Language for Maxima Manual" />
-    <ListPreference
+    <jp.yhonda.FontSizePreference
         android:defaultValue="20"
-        android:entries="@array/fontSize"
-        android:entryValues="@array/fontSize"
+        android:dialogTitle="@string/pref_input_font_size_title"
         android:key="fontSize1"
-        android:summary="%s"
-        android:title="Command input text size" />
-    <ListPreference
+        android:negativeButtonText="@string/cancel"
+        android:positiveButtonText="@string/OK"
+        android:title="@string/pref_input_font_size_title"
+        app:maxSize="32"
+        app:minSize="12"
+        app:previewMode="input"
+        app:sizeUnit="sp"
+        app:stepSize="2" />
+    <jp.yhonda.FontSizePreference
         android:defaultValue="20"
-        android:entries="@array/fontSize"
-        android:entryValues="@array/fontSize"
+        android:dialogTitle="@string/pref_output_font_size_title"
         android:key="fontSize2"
-        android:summary="%s"
-        android:title="Result formula font size" />
+        android:negativeButtonText="@string/cancel"
+        android:positiveButtonText="@string/OK"
+        android:title="@string/pref_output_font_size_title"
+        app:maxSize="36"
+        app:minSize="12"
+        app:previewMode="formula"
+        app:sizeUnit="px"
+        app:stepSize="2" />
     <ListPreference
         android:defaultValue="system"
         android:entries="@array/themeModes"
@@ -36,4 +46,5 @@
         android:key="themeMode"
         android:summary="%s"
         android:title="Theme" />
+
 </PreferenceScreen>

@@ -27,9 +27,15 @@ import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.drawable.AdaptiveIconDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Log;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
@@ -40,6 +46,9 @@ import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.res.ResourcesCompat;
+
+import java.io.ByteArrayOutputStream;
 
 /** Shows a local page: a graph (maxout.html) or the About page. */
 public class HTMLActivity extends AppCompatActivity {
@@ -76,7 +85,47 @@ public class HTMLActivity extends AppCompatActivity {
 		return true;
 	}
 
-	@SuppressLint("SetJavaScriptEnabled")
+	/**
+	 * Renders the app's launcher icon at a density-appropriate resolution into a PNG data URL
+	 * so about.html displays crisp artwork on all screen densities and API levels.
+	 */
+	@SuppressLint("ThreadConstraint")
+	private String buildAppIconDataUrl() {
+		Drawable icon = ResourcesCompat.getDrawable(getResources(), R.mipmap.ic_launcher, getTheme());
+		if (icon == null) {
+			return "";
+		}
+		float density = getResources().getDisplayMetrics().density;
+		int sizePx = Math.max(96, Math.min(256, Math.round(48.0f * Math.max(density, 2.0f))));
+		Bitmap bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888);
+		try {
+			Canvas canvas = new Canvas(bitmap);
+			canvas.drawColor(Color.WHITE);
+			if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && icon instanceof AdaptiveIconDrawable) {
+				Drawable foreground = ((AdaptiveIconDrawable) icon).getForeground();
+				if (foreground != null) {
+					// ic_launcher_foreground centers the 54dp logo in a 108dp canvas (25%..75%);
+					// expanding bounds by 30% fills 80% of the badge cleanly without mask clipping.
+					int inset = Math.round(sizePx * 0.30f);
+					foreground.setBounds(-inset, -inset, sizePx + inset, sizePx + inset);
+					foreground.draw(canvas);
+				} else {
+					icon.setBounds(0, 0, sizePx, sizePx);
+					icon.draw(canvas);
+				}
+			} else {
+				icon.setBounds(0, 0, sizePx, sizePx);
+				icon.draw(canvas);
+			}
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			bitmap.compress(Bitmap.CompressFormat.PNG, 100, out);
+			return "data:image/png;base64," + Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP);
+		} finally {
+			bitmap.recycle();
+		}
+	}
+
+	@SuppressLint({"SetJavaScriptEnabled", "ThreadConstraint"})
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
@@ -98,11 +147,17 @@ public class HTMLActivity extends AppCompatActivity {
 		// Graphs are loaded from file:///data/... (maxout.html); file access is off by default since targetSdk 30.
 		webview.getSettings().setAllowFileAccess(true);
 		if (isAbout) {
-			// Expose theme state synchronously so about.html can apply body.dark before first paint.
+			final String appIconDataUrl = buildAppIconDataUrl();
+			// Expose theme state and the launcher icon synchronously so about.html can apply them before first paint.
 			webview.addJavascriptInterface(new Object() {
 				@JavascriptInterface
 				public boolean isDarkMode() {
 					return isDark;
+				}
+
+				@JavascriptInterface
+				public String getAppIconDataUrl() {
+					return appIconDataUrl;
 				}
 			}, "MOA");
 		}

@@ -57,15 +57,26 @@ public final class MoAPreferenceActivity extends AppCompatActivity {
         public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
             addPreferencesFromResource(R.xml.preference);
+            refreshAllSummaries();
         }
 
         @Override
         public void onResume() {
             super.onResume();
+            refreshAllSummaries();
             Activity activity = getActivity();
             if (activity != null) {
                 PreferenceManager.getDefaultSharedPreferences(activity)
                         .registerOnSharedPreferenceChangeListener(this);
+            }
+        }
+
+        private void refreshAllSummaries() {
+            for (int i = 0; i < getPreferenceScreen().getPreferenceCount(); i++) {
+                Preference pref = getPreferenceScreen().getPreference(i);
+                if (pref != null && pref.getKey() != null) {
+                    updatePreferenceSummary(pref.getKey());
+                }
             }
         }
 
@@ -103,6 +114,8 @@ public final class MoAPreferenceActivity extends AppCompatActivity {
             } else if (pref instanceof ListPreference) {
                 ListPreference listPreference = (ListPreference) pref;
                 listPreference.setSummary(listPreference.getEntry());
+            } else if (pref instanceof FontSizePreference) {
+                ((FontSizePreference) pref).refreshSummary();
             }
         }
     }

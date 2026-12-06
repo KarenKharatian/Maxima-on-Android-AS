@@ -104,7 +104,10 @@ public class MaximaOnAndroidActivityTest2 {
     @Test
     public void AboutMoA() {
         waitForStartup();
-
+        openMenuAndSelect("About");
+        waitUntil(() -> onWebView()
+                .withElement(findElement(Locator.XPATH, "//div[@id='appMark']/img")), 15000);
+        pressBack();
     }
 
     private static Matcher<View> childAtPosition(
