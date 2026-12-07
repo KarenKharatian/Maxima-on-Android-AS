@@ -22,13 +22,13 @@ public class FontSizeHelperTest {
     }
 
     @Test
-    public void defaultsAreInsideRangeAndOnStepGrid() {
+    public void defaultsAreInsideRange() {
         assertEquals(FontSizeHelper.DEFAULT_INPUT_SIZE,
-                FontSizeHelper.clampAndSnap(FontSizeHelper.DEFAULT_INPUT_SIZE,
-                        FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE, FontSizeHelper.STEP_INPUT_SIZE));
+                FontSizeHelper.clamp(FontSizeHelper.DEFAULT_INPUT_SIZE,
+                        FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE));
         assertEquals(FontSizeHelper.DEFAULT_OUTPUT_SIZE,
-                FontSizeHelper.clampAndSnap(FontSizeHelper.DEFAULT_OUTPUT_SIZE,
-                        FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE, FontSizeHelper.STEP_OUTPUT_SIZE));
+                FontSizeHelper.clamp(FontSizeHelper.DEFAULT_OUTPUT_SIZE,
+                        FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE));
     }
 
     @Test
@@ -43,23 +43,23 @@ public class FontSizeHelperTest {
     }
 
     @Test
-    public void clampAndSnapRoundsToNearestStep() {
+    public void parseAndClampKeepsInRangeValuesUnchanged() {
         assertEquals(18, FontSizeHelper.getInputSizeSp("18"));
-        assertEquals(20, FontSizeHelper.getInputSizeSp("19"));
-        assertEquals(24, FontSizeHelper.getOutputSizePx("23"));
+        assertEquals(19, FontSizeHelper.getInputSizeSp("19"));
+        assertEquals(23, FontSizeHelper.getOutputSizePx("23"));
     }
 
     @Test
     public void progressAndSizeRoundTrip() {
-        assertRoundTrip(FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE, FontSizeHelper.STEP_INPUT_SIZE);
-        assertRoundTrip(FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE, FontSizeHelper.STEP_OUTPUT_SIZE);
+        assertRoundTrip(FontSizeHelper.MIN_INPUT_SIZE, FontSizeHelper.MAX_INPUT_SIZE);
+        assertRoundTrip(FontSizeHelper.MIN_OUTPUT_SIZE, FontSizeHelper.MAX_OUTPUT_SIZE);
     }
 
-    private static void assertRoundTrip(int min, int max, int step) {
-        int maxProgress = FontSizeHelper.maxProgress(min, max, step);
+    private static void assertRoundTrip(int min, int max) {
+        int maxProgress = FontSizeHelper.maxProgress(min, max);
         for (int p = 0; p <= maxProgress; p++) {
-            int size = FontSizeHelper.progressToSize(p, min, max, step);
-            assertEquals(p, FontSizeHelper.sizeToProgress(size, min, max, step));
+            int size = FontSizeHelper.progressToSize(p, min, max);
+            assertEquals(p, FontSizeHelper.sizeToProgress(size, min, max));
         }
     }
 

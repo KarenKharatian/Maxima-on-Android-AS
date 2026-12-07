@@ -41,10 +41,10 @@ import android.widget.TextView;
  * displaying human-readable labels (Small/Medium/Large/Extra large), explicit
  * units (sp/px), and a live preview inside the dialog.
  *
- * <p>The range, step and default value come from {@link FontSizeHelper}
- * (input or output constants, depending on app:previewMode). From the
- * preference XML only app:previewMode ("input" or "formula") and
- * app:sizeUnit are used.
+ * <p>The range and default value come from {@link FontSizeHelper}
+ * (input or output constants, depending on app:previewMode). The slider
+ * step is always 1. From the preference XML only app:previewMode ("input"
+ * or "formula") and app:sizeUnit are used.
  */
 public final class FontSizePreference extends DialogPreference {
     private static final String PREVIEW_MODE_FORMULA = "formula";
@@ -53,7 +53,6 @@ public final class FontSizePreference extends DialogPreference {
 
     private int minSize = FontSizeHelper.MIN_INPUT_SIZE;
     private int maxSize = FontSizeHelper.MAX_INPUT_SIZE;
-    private int stepSize = FontSizeHelper.STEP_INPUT_SIZE;
     private int defaultSize = FontSizeHelper.DEFAULT_INPUT_SIZE;
     private String sizeUnit = "sp";
     private String previewMode = PREVIEW_MODE_INPUT;
@@ -98,21 +97,19 @@ public final class FontSizePreference extends DialogPreference {
                 a.recycle();
             }
         }
-        // Range, step and default come from FontSizeHelper (the single source of
+        // Range and default come from FontSizeHelper (the single source of
         // truth), chosen by the preview mode declared in preference.xml.
         int rawDefault;
         if (PREVIEW_MODE_FORMULA.equals(previewMode)) {
             minSize = FontSizeHelper.MIN_OUTPUT_SIZE;
             maxSize = FontSizeHelper.MAX_OUTPUT_SIZE;
-            stepSize = Math.max(1, FontSizeHelper.STEP_OUTPUT_SIZE);
             rawDefault = FontSizeHelper.DEFAULT_OUTPUT_SIZE;
         } else {
             minSize = FontSizeHelper.MIN_INPUT_SIZE;
             maxSize = FontSizeHelper.MAX_INPUT_SIZE;
-            stepSize = Math.max(1, FontSizeHelper.STEP_INPUT_SIZE);
             rawDefault = FontSizeHelper.DEFAULT_INPUT_SIZE;
         }
-        defaultSize = FontSizeHelper.clampAndSnap(rawDefault, minSize, maxSize, stepSize);
+        defaultSize = FontSizeHelper.clamp(rawDefault, minSize, maxSize);
         currentSize = defaultSize;
         pendingSize = defaultSize;
     }
@@ -135,7 +132,7 @@ public final class FontSizePreference extends DialogPreference {
                 raw = fallback;
             }
         }
-        currentSize = FontSizeHelper.parseAndClamp(raw, defaultSize, minSize, maxSize, stepSize);
+        currentSize = FontSizeHelper.parseAndClamp(raw, defaultSize, minSize, maxSize);
         if (!restorePersistedValue) {
             persistString(String.valueOf(currentSize));
         }
@@ -152,7 +149,7 @@ public final class FontSizePreference extends DialogPreference {
         Context context = getContext();
         boolean isDark = ThemeHelper.isDarkMode(context);
 
-        pendingSize = FontSizeHelper.clampAndSnap(currentSize, minSize, maxSize, stepSize);
+        pendingSize = FontSizeHelper.clamp(currentSize, minSize, maxSize);
 
         valueLabel = view.findViewById(R.id.fontSizeValueLabel);
         SeekBar seekBar = view.findViewById(R.id.fontSizeSeekBar);
@@ -175,14 +172,14 @@ public final class FontSizePreference extends DialogPreference {
             setupInputPreview(isDark);
         }
 
-        seekBar.setMax(FontSizeHelper.maxProgress(minSize, maxSize, stepSize));
-        seekBar.setProgress(FontSizeHelper.sizeToProgress(pendingSize, minSize, maxSize, stepSize));
+        seekBar.setMax(FontSizeHelper.maxProgress(minSize, maxSize));
+        seekBar.setProgress(FontSizeHelper.sizeToProgress(pendingSize, minSize, maxSize));
         updatePreviewAndLabel();
 
         seekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
-                pendingSize = FontSizeHelper.progressToSize(progress, minSize, maxSize, stepSize);
+                pendingSize = FontSizeHelper.progressToSize(progress, minSize, maxSize);
                 updatePreviewAndLabel();
             }
 
@@ -198,7 +195,7 @@ public final class FontSizePreference extends DialogPreference {
         defaultLabel.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                seekBar.setProgress(FontSizeHelper.sizeToProgress(defaultSize, minSize, maxSize, stepSize));
+                seekBar.setProgress(FontSizeHelper.sizeToProgress(defaultSize, minSize, maxSize));
             }
         });
     }
