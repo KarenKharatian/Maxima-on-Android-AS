@@ -1,5 +1,5 @@
 /*
-    Copyright (C) 2026 Karen Kharatian (https://github.com/KarenKharatian)
+    Copyright (C) 2026 Karen Kharatian (https://github.com/karen-kharatian)
 
     This file is part of MaximaOnAndroid.
 
