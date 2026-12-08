@@ -368,7 +368,18 @@
       white-space: pre;
     }
 
-    /* Credits list */
+    .code-example-label {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .guide-list .code-block {
+      margin-top: 4px;
+    }
+
+    /* Contributors list */
     .credit-list {
       display: flex;
       flex-direction: column;
@@ -706,10 +717,13 @@
               <li><strong>Tap to reuse:</strong> Tap any previous input line or rendered LaTeX result in the session view to copy that command back into the input box.</li>
               <li><strong>Interactive manual examples:</strong> In the <strong>Manual</strong>, tap any shaded session example to load its first command into the input box, then choose <strong>Next Example</strong> from the menu to step through subsequent lines.</li>
               <li><strong>Graphing with Gnuplot:</strong> Call <code>plot2d</code>, <code>plot3d</code>, <code>draw2d</code>, or <code>draw3d</code> to render plots. You can reopen the most recent plot via <strong>Graph</strong> in the menu.</li>
-              <li><strong>Quantifier elimination (QEPCAD B):</strong> Load the interface package with <code>load(qepmax);</code> and pass quantified polynomial formulas to <code>qe(...)</code>.</li>
+              <li>
+                  <strong>Quantifier elimination (QEPCAD B):</strong> Load the interface package with <code>load(qepmax);</code> and pass quantified polynomial formulas to <code>qe(...)</code>.
+                  <div class="code-example-label">Example</div>
+                  <pre class="code-block">load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
+              </li>
               <li><strong>Scripts &amp; startup init:</strong> Use <strong>Load script file</strong> in the menu to run <code>.mac</code> files from storage, or place custom startup commands in <code>/data/local/tmp/maxima-init.mac</code>.</li>
             </ul>
-              <pre class="code-block">load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
           </div>
 
           <div class="guide-group">
@@ -723,75 +737,77 @@
         </div>
       </section>
 
-      <!-- 2. Credits -->
-      <section class="section-card">
-        <button
-          type="button"
-          class="section-trigger"
-          aria-expanded="false"
-          aria-controls="section-credits"
-          data-section-toggle="section-credits"
-        >
-          <span class="section-trigger-left">
-            <span class="section-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                <circle cx="9" cy="7" r="4" />
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-              </svg>
-            </span>
-            <span class="section-title-group">
-              <span class="section-title">Credits</span>
-              <span class="section-subtitle">The people behind the project and their contributions</span>
-            </span>
-          </span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+<!-- 2. Contributors -->
+<section class="section-card">
+    <button
+            type="button"
+            class="section-trigger"
+            aria-expanded="false"
+            aria-controls="section-contributors"
+            data-section-toggle="section-contributors"
+    >
+  <span class="section-trigger-left">
+    <span class="section-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    </span>
+    <span class="section-title-group">
+      <span class="section-title">Contributors</span>
+      <span class="section-subtitle">The people behind the project and their contributions</span>
+    </span>
+  </span>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </button>
+        </svg>
+    </button>
 
-        <div id="section-credits" class="section-content" hidden>
-          <div class="credit-list">
+    <div id="section-contributors" class="section-content" hidden>
+        <div class="credit-list">
             <article class="credit-item">
-              <div class="credit-header">
-                <span class="credit-name">Karen Kharatian</span>
-                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                <span class="credit-role">Maintainer &amp; Developer of the Fork</span>
-              </div>
-              <div class="credit-links">
-                <a href="https://github.com/karen-kharatian/Maxima-on-Android">github.com/karen-kharatian/Maxima-on-Android</a>
-              </div>
-              <p class="credit-desc">
-                Maintains and actively develops this fork, modernizing its architecture, interface, and build pipeline:
-              </p>
-              <ul class="credit-bullets">
-                <li><strong>Responsive calculations &amp; Non-blocking UI:</strong> Moved Maxima and QEPCAD execution onto a dedicated background worker (<code>ExecutorService</code>) instead of the main UI thread, eliminating freezes and ANR dialogs while keeping scrolling, zooming, Manual, About, Preferences, and Graph responsive.</li>
-                <li><strong>Background computation &amp; progress feedback:</strong> Calculations continue running even when the app is minimized. Added an indeterminate progress bar above the input field during active computations while keeping the input box editable and cleanly disabling busy controls.</li>
-                <li><strong>Responsive Quit:</strong> Reworked <code>Quit</code> to terminate active Maxima and QEPCAD child processes immediately off the UI thread and properly close the app at any time, even mid-calculation.</li>
-                <li><strong>Dark Mode &amp; modern UI:</strong> Added full Dark Mode support (system-aware or manual Light/Dark theme), refreshed menus and controls with a theme-aware circular send button, and completely rewrote the <code>About</code> page while removing the outdated <strong>jQuery Mobile</strong> framework.</li>
-                <li><strong>Autocompletion &amp; versioning:</strong> Added <strong>281 new entries</strong> to <code>MaximaCompletionList.xml</code> to match Maxima 5.50.0 and introduced the <code>&lt;Maxima&gt;-&lt;revision&gt;</code> versioning scheme.</li>
-                <li><strong>Privacy &amp; permissions:</strong> Removed the <code>INTERNET</code> permission from the manifest by opening external links in the device's default browser, leaving the app with zero required permissions.</li>
-                <li><strong>Build system &amp; codebase modernization:</strong> Migrated Gradle build scripts from <strong>Groovy DSL to Kotlin DSL</strong> and authored the updated build configuration, updated dependencies including moving to <strong>target SDK 37</strong>, updated and fixed numerous Java, HTML, and XML files (along with instrumented tests), and removed obsolete and unnecessary files.</li>
-              </ul>
+                <div class="credit-header">
+                    <span class="credit-name">Karen Kharatian</span>
+                    <span class="meta-sep" aria-hidden="true">&middot;</span>
+                    <span class="credit-role">Maintainer &amp; Developer of the Fork</span>
+                </div>
+                <div class="credit-links">
+                    <a href="https://github.com/karen-kharatian/Maxima-on-Android">github.com/karen-kharatian/Maxima-on-Android</a>
+                </div>
+                <p class="credit-desc">
+                    Maintains and actively develops this fork, modernizing its architecture, user interface, and build system:
+                </p>
+                <ul class="credit-bullets">
+                    <li><strong>Non-blocking UI &amp; background computation:</strong> Moved Maxima and QEPCAD B execution onto a dedicated background worker (<code>ExecutorService</code>) instead of the main UI thread, eliminating freezes and ANR dialogs while keeping scrolling, zooming, <strong>Manual</strong>, <strong>About</strong>, <strong>Preferences</strong>, and <strong>Graph</strong> responsive. Calculations continue running even when the app is minimized.</li>
+                    <li><strong>Progress &amp; input state:</strong> Added an indeterminate horizontal progress bar above the input field during active computations. While computing, the <code>Send</code> button, keyboard <code>Enter</code>/<code>Send</code> actions, output formula reuse (<code>%oN</code>), and Maxima-dependent <strong>Session</strong> menu items (<code>Save</code>, <code>Restore</code>, <code>Playback</code>) are disabled, while the input field remains editable so you can prepare the next command or insert manual examples in advance.</li>
+                    <li><strong>Responsive Quit:</strong> Reworked <code>Quit</code> to terminate active Maxima and QEPCAD B child processes immediately off the UI thread, closing the app cleanly at any time&mdash;even mid-calculation&mdash;rather than merely hiding it.</li>
+                    <li><strong>Dark Mode &amp; modernized interface:</strong> Added full <strong>Dark Mode</strong> support (follow the system preference or choose a Light or Dark theme), refined layouts and menu bars while removing unnecessary buttons, replaced the text <code>Enter</code> button with a circular messenger-style send icon button with theme-aware enabled and disabled states, and completely rewrote the <strong>About</strong> page while removing the outdated <strong>jQuery Mobile</strong> framework.</li>
+                    <li><strong>Pinch-to-zoom (two-finger zoom):</strong> Fixed two issues from the original app where zooming in prevented zooming back out and changing zoom required restarting the app for text wrapping to adjust. Zoom can now be freely increased and decreased, with the page layout reflowing immediately without a restart.</li>
+                    <li><strong>Font size controls:</strong> Improved font size settings in <strong>Preferences</strong> with intuitive sliders, dedicated units (<code>sp</code> for input, <code>px</code> for MathJax output), and a live text preview.</li>
+                    <li><strong>Maxima core, autocompletion &amp; versioning:</strong> Added <strong>281 new entries</strong> to <code>MaximaCompletionList.xml</code> so autocompletion matches <strong>Maxima 5.50.0</strong>, and adopted the <code>&lt;Maxima version&gt;-&lt;app revision&gt;</code> versioning scheme (e.g., <code>5.50.0-1</code>).</li>
+                    <li><strong>Privacy &amp; security:</strong> Removed the <code>INTERNET</code> permission from <code>AndroidManifest.xml</code>, leaving the app with zero required permissions. External links now open directly in the device's default browser.</li>
+                    <li><strong>Build system &amp; codebase modernization:</strong> Added, updated, and fixed numerous Java, HTML, and XML files, unit tests, and supporting resources; migrated Gradle build scripts from <strong>Groovy DSL to Kotlin DSL</strong> and authored the updated build configuration; updated dependencies including moving to <strong>target SDK 37</strong>; enabled release minification and resource shrinking with <strong>ProGuard</strong> rules; and removed obsolete and unnecessary files.</li>
+                </ul>
             </article>
 
             <article class="credit-item">
-              <div class="credit-header">
-                <span class="credit-name">Szabolcs Rozgonyi</span>
-                <span class="meta-sep" aria-hidden="true">&middot;</span>
-                <span class="credit-role">Native Build Instructions &amp; Toolchain Updates</span>
-              </div>
-              <div class="credit-links">
-                <a href="https://github.com/rszabolcs/Maxima-on-Android-AS">github.com/rszabolcs/Maxima-on-Android-AS</a>
-              </div>
-              <p class="credit-desc">
-                Authored the comprehensive, reproducible native build instructions and Docker cross-compilation
-                pipeline (<code>native/README.md</code> and <code>native/</code> scripts), documenting step by step
-                how to compile all 64-bit native binaries (<code>arm64-v8a</code>, <code>x86_64</code>) with 16 KB
-                page-size support from pinned upstream sources, and updated Maxima (5.50.0), ECL (26.5.5),
-                Gnuplot (6.0.5), MathJax (2.7.9), QEPCAD B (1.74), and Saclib (2.2.8).
-              </p>
+                <div class="credit-header">
+                    <span class="credit-name">Szabolcs Rozgonyi</span>
+                    <span class="meta-sep" aria-hidden="true">&middot;</span>
+                    <span class="credit-role">Native Build Instructions &amp; Toolchain Updates</span>
+                </div>
+                <div class="credit-links">
+                    <a href="https://github.com/rszabolcs/Maxima-on-Android-AS">github.com/rszabolcs/Maxima-on-Android-AS</a>
+                </div>
+                <p class="credit-desc">
+                    Authored the comprehensive, reproducible native build instructions and Docker cross-compilation
+                    pipeline (<code>native/README.md</code> and <code>native/</code> scripts), documenting step by step
+                    how to compile all 64-bit native binaries (<code>arm64-v8a</code>, <code>x86_64</code>) with 16 KB
+                    page-size support from fixed, checksum-verified upstream releases, and updated Maxima (5.50.0), ECL (26.5.5),
+                    Gnuplot (6.0.5), MathJax (2.7.9), QEPCAD B (1.74), and Saclib (2.2.8).
+                </p>
             </article>
 
             <article class="credit-item">
@@ -853,7 +869,7 @@
                   <span class="meta-sep" aria-hidden="true">&middot;</span>
                   <span class="license-kind">GNU GPL v3 or later</span>
                 </div>
-                <a class="license-url" href="https://github.com/karen-kharatian/Maxima-on-Android">https://github.com/karen-kharatian/Maxima-on-Android-AS</a>
+                <a class="license-url" href="https://github.com/karen-kharatian/Maxima-on-Android">https://github.com/karen-kharatian/Maxima-on-Android</a>
               </div>
               <button
                 type="button"
@@ -2349,7 +2365,7 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</pre>
 
   <script>
     (function () {
-      /* Toggle top-level About sections (Overview & Quick Guide, Credits, Open Source Licenses). */
+      /* Toggle top-level About sections (Overview & Quick Guide, Contributors, Open Source Licenses). */
       var sectionButtons = document.querySelectorAll("[data-section-toggle]");
       for (var i = 0; i < sectionButtons.length; i++) {
         sectionButtons[i].addEventListener("click", function () {

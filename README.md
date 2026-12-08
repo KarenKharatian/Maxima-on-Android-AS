@@ -57,39 +57,39 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 ### 🛠️ [Karen Kharatian](https://github.com/karen-kharatian/Maxima-on-Android) — maintainer and developer of the fork
 
-Modernization of the project's build system and code base:
+Maintains and actively develops this fork, modernizing its architecture, user interface, and build system:
 
 **Responsive calculations**
-- **Non-blocking UI:** Maxima and QEPCAD commands now run on a dedicated background worker (`ExecutorService`) instead of the main UI thread. This prevents UI freezes and ANR dialogs on long computations, while scrolling, zooming, Manual, About, Preferences and Graph stay accessible.
-- **Background computation:** Calculations keep running even when the app is minimized, so you can switch to another app and come back to the finished result.
-- **Progress & input state:** Added an indeterminate horizontal progress bar above the input field during active computations. While computing, the `Send button`, keyboard `Enter/Send actions`, output formula reuse (`%oN`) and the Maxima-dependent `Session` menu items (`Save`, `Restore`, `Playback`) are disabled. The input field stays editable, so you can prepare the next command or insert manual examples in advance.
-- **Responsive Quit:** `Quit` now terminates active Maxima/QEPCAD child processes immediately, off the UI thread, so the app can be closed cleanly at any time, even mid-calculation. It now actually closes the app rather than just hiding it.
+- **Non-blocking UI:** Maxima and QEPCAD B commands now run on a dedicated background worker (`ExecutorService`) instead of the main UI thread. This prevents UI freezes and ANR dialogs during long computations while keeping scrolling, zooming, **Manual**, **About**, **Preferences**, and **Graph** responsive.
+- **Background computation:** Calculations continue running even when the app is minimized, allowing you to switch to other apps and return to the finished result.
+- **Progress & input state:** Added an indeterminate horizontal progress bar above the input field during active computations. While computing, the `Send` button, keyboard `Enter`/`Send` actions, output formula reuse (`%oN`), and Maxima-dependent **Session** menu items (`Save`, `Restore`, `Playback`) are disabled, while the input field remains editable so you can prepare the next command or insert manual examples in advance.
+- **Responsive Quit:** `Quit` now terminates active Maxima and QEPCAD B child processes immediately off the UI thread, closing the app cleanly at any time—even mid-calculation—rather than merely hiding it.
 
 **Interface & theming**
-- Added **Dark Mode** 🌙🌃: follow the system preference or choose a light or dark theme.
-- A more modern look across the app: many interface improvements, missing menu bars added, unnecessary buttons removed.
-- Fixed **pinch-to-zoom (two-finger zoom)** 🔍, which had two problems in the original app: once zoomed in, the page could not be zoomed back out; and after zooming, the app had to be restarted for text wrapping to work correctly. Now the zoom can be freely increased and decreased, and the page layout is reflowed immediately after zooming, so no restart is needed.
-- Replaced the text `Enter` button with a circular messenger-style send icon button with theme-aware enabled/disabled states.
-- Improved font size controls in Preferences with intuitive sliders, dedicated units (sp for input, px for MathJax output), and a live text preview.
-- The `About` page has been completely rewritten. The outdated **jQuery Mobile** framework, previously used solely for styling it, has been removed.
+- **Dark Mode:** Added full **Dark Mode** support 🌙🌃 — follow the system preference or manually choose a Light or Dark theme.
+- **Modernized interface:** Applied numerous UI improvements across the app, added missing menu bars, and removed unnecessary buttons.
+- **Pinch-to-zoom (two-finger zoom):** Fixed **pinch-to-zoom (two-finger zoom)** 🔍, resolving two issues from the original app: once zoomed in, the page could not be zoomed back out, and changing zoom required restarting the app for text wrapping to adjust. Zoom can now be freely increased and decreased, with the page layout reflowing immediately without a restart.
+- **Circular send button:** Replaced the text `Enter` button with a circular messenger-style send icon button featuring theme-aware enabled and disabled states.
+- **Font size controls:** Improved font size settings in **Preferences** with intuitive sliders, dedicated units (`sp` for input, `px` for MathJax output), and a live text preview.
+- **Rewritten About page:** Completely rewrote the **About** page and removed the outdated **jQuery Mobile** framework, which had previously been used solely for styling it.
 
 **Maxima core**
-- `MaximaCompletionList.xml` now includes 281 new elements, so autocompletion is consistent with the new core (**Maxima 5.50.0**).
-- Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
+- **Updated autocompletion:** Added **281 new entries** to `MaximaCompletionList.xml` so autocompletion matches the updated **Maxima 5.50.0** core.
+- **Versioning scheme:** Adopted the `<Maxima version>-<app revision>` versioning scheme (e.g., `5.50.0-1`) to clearly reflect both the underlying Maxima core version and Android app updates.
 
 **Privacy & security**
-- Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously it was needed to open web pages from links inside the app; now all links open in the device's default browser.
+- **Zero permissions:** Removed the `INTERNET` permission from `AndroidManifest.xml`, leaving the app with no required permissions. External links now open directly in the device's default browser.
 
-**Build system & code base**
-- Added, updated and fixed numerous **Java**, **HTML** and **XML** files, tests, etc.
-- Migrated the build scripts from **Groovy DSL to Kotlin DSL**, making further development more efficient: adding new modules, modern build logic and dependencies is now much easier.
-- Dependency updates, including the move to **target SDK 37**.
-- Release builds are now minified and resource-shrunk, with ProGuard rules.
-- Removed unnecessary and obsolete files.
+**Build system & codebase**
+- **Codebase improvements:** Added, updated, and fixed numerous **Java**, **HTML**, and **XML** files, **unit tests**, and supporting resources.
+- **Kotlin DSL migration:** Migrated Gradle build scripts from **Groovy DSL to Kotlin DSL** and authored the updated build configuration, making modularization, build logic, and dependency management cleaner and more maintainable.
+- **SDK & dependency updates:** Updated project dependencies and moved to **target SDK 37**.
+- **Release optimization:** Enabled code minification and resource shrinking for release builds with **ProGuard** rules.
+- **Cleanup:** Removed obsolete and unnecessary files.
 
 ### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS) — native build instructions &amp; toolchain updates
 
-Authored the comprehensive, reproducible native build instructions and Docker cross-compilation pipeline and scripts, documenting step by step how to compile all 64-bit native binaries with 16 KB page-size support from pinned upstream sources, and updated the components of MoA.
+Authored the comprehensive, reproducible native build instructions and Docker cross-compilation pipeline (`native/README.md` and `native/` scripts), documenting step by step how to compile all 64-bit native binaries (`arm64-v8a`, `x86_64`) with 16 KB page-size support from fixed, checksum-verified upstream releases, and updated the core components of Maxima on Android (including QEPCAD B 1.74 and Saclib 2.2.8).
 
 | Component | Old version | New version |
 |-----------|:-----------:|:-----------:|
@@ -97,17 +97,6 @@ Authored the comprehensive, reproducible native build instructions and Docker cr
 | Lisp ECL  | 16.1.3      | **26.5.5**  |
 | Gnuplot   | 5.2.4       | **6.0.5**   |
 | MathJax   | 2.7.5       | **2.7.9**   |
-
-#### Building
-
-- The app runs Maxima 5.50.0 (ECL 26.5.5), gnuplot and QEPCAD B as native
-  programs for arm64-v8a and x86_64, and shows the Maxima 5.50.0 manual and
-  MathJax-rendered output in web views. None of these are committed: they are
-  built from pinned upstream sources by the scripts in `native/` (see
-  `native/README.md`) and published as a GitHub Release; the Gradle build
-  downloads the release named in `native/prebuilt.properties`. To use a local
-  build instead, run `native/docker-build.sh all` and build with
-  `-Pmoa.nativeDir=native/out`.
 
 ### 🏛️ [Yasuaki Honda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
 
