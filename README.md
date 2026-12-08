@@ -29,8 +29,6 @@ This fork is licensed under GPLv3 or later.
 
 **Maxima on Android** (MoA) brings the [Maxima](https://maxima.sourceforge.io/) computer algebra system to Android devices. The app runs Maxima, Gnuplot and QEPCAD B as native programs for `arm64-v8a` and `x86_64`, and displays the Maxima manual and MathJax-rendered output in web views.
 
-The project was originally created by **Yasuaki Honda** and is now continued by a community of contributors.
-
 ## 📋 System Requirements
 
 ### Android Device (Runtime)
