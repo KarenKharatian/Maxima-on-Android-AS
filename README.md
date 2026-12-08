@@ -87,9 +87,9 @@ Modernization of the project's build system and code base:
 - Release builds are now minified and resource-shrunk, with ProGuard rules.
 - Removed unnecessary and obsolete files.
 
-### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS)
+### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS) — Native Build Instructions &amp; Toolchain Updates
 
-Updated the components of Maxima on Android:
+Authored the comprehensive, reproducible native build instructions and Docker cross-compilation pipeline and scripts, documenting step by step how to compile all 64-bit native binaries with 16 KB page-size support from pinned upstream sources, and updated the components of MoA.
 
 | Component | Old version | New version |
 |-----------|:-----------:|:-----------:|
@@ -100,7 +100,6 @@ Updated the components of Maxima on Android:
 
 #### Building
 
-- Android Studio / Gradle (the wrapper is included): `./gradlew assembleDebug`
 - The app runs Maxima 5.50.0 (ECL 26.5.5), gnuplot and QEPCAD B as native
   programs for arm64-v8a and x86_64, and shows the Maxima 5.50.0 manual and
   MathJax-rendered output in web views. None of these are committed: they are
