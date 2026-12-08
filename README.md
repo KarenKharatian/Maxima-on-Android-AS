@@ -38,6 +38,19 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 * **CPU Architecture (ABI):** 64-bit devices only — `arm64-v8a` or `x86_64` *(32-bit `armeabi-v7a` and `x86` architectures are not supported)*
 * **Memory Page Size:** Compatible with both **4 KB** and **16 KB** memory page sizes
 
+### Development Environment (Build & Testing)
+* **Build System:** Android Studio / Gradle **9.9.3** *(wrapper included)*, Android Gradle Plugin **9.5.3**
+* **Android SDK:** Compile & Target SDK **37** *(Min SDK **23**)*
+* **JDK:** Java **25** for the Gradle daemon *(configured in `gradle/gradle-daemon-jvm.properties`)*; Java **17** source/target compatibility
+* **Native Binaries:** Prebuilt native bundle is downloaded automatically on first build from the GitHub Release configured in `native/prebuilt.properties`; **Docker** is only required if building native components locally (`native/docker-build.sh`)
+
+#### Testing
+```text
+./gradlew testDebugUnitTest          JVM unit tests (app/src/test)
+./gradlew lintDebug                  Android Lint; any error fails the build
+./gradlew check                      both of the above
+```
+
 ---
 
 ## 👥 Contributors
@@ -96,14 +109,6 @@ Updated the components of Maxima on Android:
   downloads the release named in `native/prebuilt.properties`. To use a local
   build instead, run `native/docker-build.sh all` and build with
   `-Pmoa.nativeDir=native/out`.
-
-#### Testing
-
-```text
-./gradlew testDebugUnitTest          JVM unit tests (app/src/test)
-./gradlew lintDebug                  Android Lint; any error fails the build
-./gradlew check                      both of the above
-```
 
 ### 🏛️ [Yasuaki Honda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
 
