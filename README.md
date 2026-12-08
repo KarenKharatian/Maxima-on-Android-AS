@@ -55,23 +55,24 @@ Modernization of the project's build system and code base:
 **Interface & theming**
 - Added **Dark Mode** 🌙🌃: follow the system preference or choose a light or dark theme.
 - A more modern look across the app: many interface improvements, missing menu bars added, unnecessary buttons removed.
+- Fixed **pinch-to-zoom (two-finger zoom)** 🔍, which had two problems in the original app: once zoomed in, the page could not be zoomed back out; and after zooming, the app had to be restarted for text wrapping to work correctly. Now the zoom can be freely increased and decreased, and the page layout is reflowed immediately after zooming, so no restart is needed.
 - Replaced the text `Enter` button with a circular messenger-style send icon button with theme-aware enabled/disabled states.
 - Improved font size controls in Preferences with intuitive sliders, dedicated units (sp for input, px for MathJax output), and a live text preview.
-- Popup menu text selectors updated so disabled items are clearly dimmed in both Light and Dark themes.
 - The `About` page has been completely rewritten. The outdated **jQuery Mobile** framework, previously used solely for styling it, has been removed.
 
 **Maxima core**
-- `MaximaCompletionList.xml` now includes 281 new elements, so autocompletion is consistent with the new core.
+- `MaximaCompletionList.xml` now includes 281 new elements, so autocompletion is consistent with the new core (**Maxima 5.50.0**).
 - Changed the versioning scheme to `<Maxima version>-<app revision>` (e.g., 5.50.0-1) to clearly reflect the underlying Maxima core version alongside Android app updates.
 
 **Privacy & security**
 - Removed the **INTERNET** permission from the Android manifest. The app no longer requires any permissions. Previously it was needed to open web pages from links inside the app; now all links open in the device's default browser.
 
 **Build system & code base**
+- Added, updated and fixed numerous **Java**, **HTML** and **XML** files, tests, etc.
 - Migrated the build scripts from **Groovy DSL to Kotlin DSL**, making further development more efficient: adding new modules, modern build logic and dependencies is now much easier.
 - Dependency updates, including the move to **target SDK 37**.
-- Updated and fixed numerous **Java**, **HTML** and **XML** files, Espresso tests, etc.
-- Removed unnecessary and obsolete files.
+- Release builds are now minified and resource-shrunk, with ProGuard rules.
+- Removed unnecessary and obsolete files, redundant log statements and empty lifecycle overrides.
 
 ### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS)
 
