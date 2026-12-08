@@ -39,6 +39,7 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.preference.PreferenceManager;
 import android.util.Log;
 import android.view.ContextThemeWrapper;
@@ -53,6 +54,7 @@ import android.view.View.OnTouchListener;
 import android.webkit.ConsoleMessage;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
+import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -126,7 +128,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	@SuppressLint("SetJavaScriptEnabled")
 	@Override
 	public void onCreate(Bundle savedInstanceState) {
-		Log.d("MoA", "onCreate()");
 		super.onCreate(savedInstanceState);
 		SystemBars.updateBarsAppearance(this, ThemeHelper.isDarkMode(this));
 		// Back does not leave the console (Maxima would be stopped); quit is in the menu.
@@ -172,13 +173,26 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				return HTMLActivity.openIfExternal(view.getContext(), url != null ? Uri.parse(url) : null);
 			}
 
+			@Override
+			public void onScaleChanged(WebView view, float oldScale, float newScale) {
+				super.onScaleChanged(view, oldScale, newScale);
+				// Re-wrap text and formulas once the pinch gesture has settled.
+				view.removeCallbacks(relayoutAfterZoom);
+				view.postDelayed(relayoutAfterZoom, 400);
+			}
+
 			public void onPageFinished(WebView view, String url) {
-				Log.v("MoA", "onPageFinished");
 				SharedPreferences settings = PreferenceManager
 						.getDefaultSharedPreferences(thisActivity);
 				float sc = settings.getFloat("maxima main scale", 1.5f);
-				Log.v("MoA", "sc=" + Float.toString(sc));
 				view.setInitialScale((int) (100 * sc));
+				// With wide viewport enabled (see onCreate) the layout width no longer follows the
+				// initial scale, so set the body width explicitly to the visible width in CSS px
+				// (view width / scale) minus the default 8px body margins. Text and formulas then wrap
+				// at the screen edge exactly as before. window.innerWidth is not used because with a
+				// wide viewport it does not reliably report the visible width.
+				applyLayoutWidth(sc, false);
+				refreshContentSize(null);
 				int outputSize = FontSizeHelper.getOutputSizePx(
 						settings.getString(FontSizeHelper.KEY_OUTPUT_FONT_SIZE, null));
 				view.evaluateJavascript(
@@ -188,16 +202,55 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			}
 		});
 		float sc = settings.getFloat("maxima main scale", 1.5f);
-		Log.v("MoA", "onCreate sc=" + Float.toString(sc));
 		webview.setInitialScale((int) (100 * sc));
 		webview.getSettings().setBuiltInZoomControls(true);
 		webview.getSettings().setDisplayZoomControls(false);
+		// Same viewport mode as the manual: the minimum zoom is then not pinned to the saved scale.
+		webview.getSettings().setUseWideViewPort(true);
+		webview.getSettings().setLoadWithOverviewMode(true);
+		// The wide layout viewport is larger than the visible area, which would let the user scroll
+		// through an empty page area. Keep scrolling within the real content instead.
+		webview.setOnScrollChangeListener(new View.OnScrollChangeListener() {
+			@Override
+			public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
+				clampWebViewScroll();
+				long now = SystemClock.uptimeMillis();
+				if (now - lastWebViewResize > 500) {
+					// Remember where the user left the page; ignore scroll changes caused by a resize.
+					lastStableScrollY = webview.getScrollY();
+				}
+				if (now - lastContentMeasure > 300) {
+					lastContentMeasure = now;
+					refreshContentSize(null);
+				}
+			}
+		});
+		// When the keyboard (or another window change) resizes the WebView, the scroll offset is
+		// clamped to the new, smaller range and is not brought back when the original size returns
+		// (e.g. after switching to another activity and back). Restore the last stable offset.
+		webview.addOnLayoutChangeListener(new View.OnLayoutChangeListener() {
+			@Override
+			public void onLayoutChange(View v, int left, int top, int right, int bottom,
+									   int oldLeft, int oldTop, int oldRight, int oldBottom) {
+				if (bottom - top == oldBottom - oldTop) {
+					return;
+				}
+				lastWebViewResize = SystemClock.uptimeMillis();
+				v.postDelayed(new Runnable() {
+					@Override
+					public void run() {
+						int maxY = maxWebViewScrollY();
+						int target = Math.min(lastStableScrollY, maxY);
+						if (maxY != Integer.MAX_VALUE && webview.getScrollY() < target) {
+							webview.scrollTo(webview.getScrollX(), target);
+						}
+					}
+				}, 100);
+			}
+		});
 
 		webview.setWebChromeClient(new WebChromeClient() {
 			public boolean onConsoleMessage(ConsoleMessage cm) {
-				Log.d("MyApplication",
-						cm.message() + " -- From line " + cm.lineNumber()
-								+ " of " + cm.sourceId());
 				return true;
 			}
 		});
@@ -264,10 +317,8 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 	@Override
 	protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-		Log.v("MoA", "onActivityResult()");
 		super.onActivityResult(requestCode, resultCode, data);
 		String sender = (data != null) ? data.getStringExtra("sender") : null;
-		Log.v("MoA", "sender = " + sender);
 		if (requestCode == READ_REQUEST_CODE) {
 			// The user has selected a script file to load.
 			if (resultCode == RESULT_OK && data != null && data.getData() != null) {
@@ -309,7 +360,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 	@Override
 	protected void onResume() {
-		Log.d("MoA","onResume");
 		super.onResume();
 		SharedPreferences sharedPrefs=PreferenceManager.getDefaultSharedPreferences(this);
 		if (changedSettings.contains("auto_completion_check_box_pref")) {
@@ -462,11 +512,9 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	private void startMaxima() {
-		Log.d("MoA", "startMaxima()");
 		try {
 			sem.acquire();
 		} catch (InterruptedException e1) {
-			Log.d("MoA", "exception1");
 			e1.printStackTrace();
 			Thread.currentThread().interrupt();
 			return;
@@ -502,7 +550,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			try {
 				maximaProccess.execCommand(list, env);
 			} catch (Exception e) {
-				Log.d("MoA", "exception2");
 				if (!isExiting) {
 					runOnUiThread(new Runnable() {
 						@Override
@@ -515,12 +562,10 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			maximaProccess.clearStringBuilder();
 		} finally {
 			sem.release();
-			Log.v("MoA", "sem released.");
 		}
 	}
 
 	private void copyExample(String mcmd) {
-		Log.d("MoA", "copyExample()");
 		mcmdArray = MaximaText.exampleCommands(mcmd);
 		mcmdArrayIndex = 0;
 		copyExampleInputToInputArea();
@@ -529,7 +574,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	private void copyExampleInputToInputArea() {
 		if (mcmdArray == null)
 			return;
-		Log.d("MoA", "copyExampleInputToInputArea()");
 		editText.setText(mcmdArray[mcmdArrayIndex]);
 		editText.setSelection(mcmdArray[mcmdArrayIndex].length());
 		editText.requestFocus();
@@ -576,14 +620,12 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			resString = maximaProccess.getProcessResult();
 			maximaProccess.clearStringBuilder();
 		} catch (IOException e) {
-			Log.d("MoA", "reuseOutput exception1");
 			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
 			}
 			return;
 		} catch (Exception e) {
-			Log.d("MoA", "reuseOutput exception2");
 			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
@@ -602,20 +644,146 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		}
 	}
 
+	/* Size of the rendered content in CSS px, measured by JavaScript; 0 means unknown. */
+	private volatile float contentCssWidth = 0f;
+	private volatile float contentCssHeight = 0f;
+	private long lastContentMeasure = 0;
+	/* Last scroll offset set by the user or by auto-scroll, not by a WebView resize; and when the last resize happened. */
+	private int lastStableScrollY = 0;
+	private long lastWebViewResize = 0;
+
+	/* Layout width (CSS px) last applied to the page body; used to skip no-op relayouts. */
+	private int appliedCssWidth = -1;
+
+	/** Re-wraps the page for the current zoom level after a pinch gesture has settled. */
+	private final Runnable relayoutAfterZoom = new Runnable() {
+		@SuppressWarnings("deprecation")
+		@Override
+		public void run() {
+			applyLayoutWidth(webview.getScale(), true);
+		}
+	};
+
+	/**
+	 * Sets the body width to the visible width in CSS px (view width / scale) minus the default 8px
+	 * body margins, so text wraps at the screen edge for the given scale. If {@code rerenderMath}
+	 * is true and the width actually changed, MathJax typesets the formulas again so that their
+	 * automatic line breaks match the new width.
+	 */
+	private void applyLayoutWidth(float scale, boolean rerenderMath) {
+		if (webview.getWidth() <= 0 || scale <= 0f) {
+			return;
+		}
+		int cssWidth = Math.round(webview.getWidth() / scale) - 16;
+		if (appliedCssWidth >= 0 && Math.abs(cssWidth - appliedCssWidth) <= 2) {
+			return;
+		}
+		appliedCssWidth = cssWidth;
+		String js = "(function(){if(document.body){document.body.style.width='" + cssWidth + "px';}"
+				+ (rerenderMath ? "if(window.MathJax&&MathJax.Hub){MathJax.Hub.Queue(['Rerender',MathJax.Hub]);}" : "")
+				+ "})();";
+		webview.evaluateJavascript(js, null);
+		if (rerenderMath) {
+			// The content size changes with re-wrapping: re-measure it and pull the scroll offset back
+			// into range (the pinch leaves a horizontal offset that no longer exists after re-wrapping).
+			final Runnable remeasure = new Runnable() {
+				@Override
+				public void run() {
+					refreshContentSize(new Runnable() {
+						@Override
+						public void run() {
+							clampWebViewScroll();
+						}
+					});
+				}
+			};
+			webview.postDelayed(remeasure, 150);
+			webview.postDelayed(remeasure, 600);
+			webview.postDelayed(remeasure, 2000);
+		}
+	}
+
+	/** Measures the rendered content size asynchronously, then runs {@code after} (may be null) on the UI thread. */
+	private void refreshContentSize(final Runnable after) {
+		webview.evaluateJavascript(
+				"(function(){var b=document.body;if(!b)return '';"
+						+ "return (Math.max(b.scrollWidth,b.offsetWidth)+16)+','+(b.offsetHeight+16);})();",
+				new ValueCallback<String>() {
+					@Override
+					public void onReceiveValue(String value) {
+						try {
+							String t = value == null ? "" : value.replace("\"", "");
+							int i = t.indexOf(',');
+							if (i > 0) {
+								contentCssWidth = Float.parseFloat(t.substring(0, i));
+								contentCssHeight = Float.parseFloat(t.substring(i + 1));
+								if (webview instanceof ClampedWebView) {
+									// Make the scroll bars match the real content size.
+									((ClampedWebView) webview).setContentCssSize(contentCssWidth, contentCssHeight);
+								}
+							}
+						} catch (RuntimeException e) {
+						}
+						if (after != null) {
+							after.run();
+						}
+					}
+				});
+	}
+
+	/** Largest horizontal scroll offset (view px) that still shows content; unlimited while unknown. */
+	@SuppressWarnings("deprecation")
+	private int maxWebViewScrollX() {
+		if (contentCssWidth <= 0f) {
+			return Integer.MAX_VALUE;
+		}
+		int max = Math.round(contentCssWidth * webview.getScale()) - webview.getWidth();
+		// Ignore rounding noise: content that fits the view must not scroll horizontally at all.
+		return max <= 3 ? 0 : max;
+	}
+
+	/** Largest vertical scroll offset (view px) that still shows content; unlimited while unknown. */
+	@SuppressWarnings("deprecation")
+	private int maxWebViewScrollY() {
+		if (contentCssHeight <= 0f) {
+			return Integer.MAX_VALUE;
+		}
+		return Math.max(0, Math.round(contentCssHeight * webview.getScale()) - webview.getHeight());
+	}
+
+	private void clampWebViewScroll() {
+		int x = webview.getScrollX();
+		int y = webview.getScrollY();
+		int cx = Math.min(x, maxWebViewScrollX());
+		int cy = Math.min(y, maxWebViewScrollY());
+		if (cx != x || cy != y) {
+			webview.scrollTo(cx, cy);
+		}
+	}
+
 	@JavascriptInterface
 	public void scrollToEnd() {
 		// Called from JavaScript (off the UI thread); wait briefly for MathJax layout before scrolling.
 		webview.postDelayed(new Runnable() {
 			@Override
 			public void run() {
-				// Scroll WebView directly to the bottom of the rendered document.
-				webview.pageDown(true);
+				// Scroll to the bottom of the rendered content (not of the larger empty layout viewport).
+				refreshContentSize(new Runnable() {
+					@Override
+					public void run() {
+						int maxY = maxWebViewScrollY();
+						if (maxY == Integer.MAX_VALUE) {
+							webview.pageDown(true);
+						} else {
+							webview.scrollTo(Math.min(webview.getScrollX(), maxWebViewScrollX()), maxY);
+						}
+					}
+				});
 			}
 		}, 1000);
 	}
 
 	public boolean onEditorAction(TextView testview, int id, KeyEvent keyEvent) {
-		Log.v("MoA", "onEditorAction");
 		if (isComputing || isExiting) {
 			// Ignore keyboard Enter/Send while a calculation is already running.
 			return true;
@@ -712,7 +880,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				try {
 					qepcadcom.execCommand(list);
 				} catch (Exception e) {
-					Log.d("MoA", "exception7");
 				} finally {
 					activeQepcadProcess = null;
 				}
@@ -722,7 +889,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				try {
 					maximaProccess.maximaCmd("qepcad finished\n");
 				} catch (Exception e) {
-					Log.d("MoA", "exception8");
 				}
 				resString = maximaProccess.getProcessResult();
 				maximaProccess.clearStringBuilder();
@@ -745,7 +911,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		} catch (IOException e) {
-			Log.d("MoA", "exception4");
 			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {
@@ -756,7 +921,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				});
 			}
 		} catch (Exception e) {
-			Log.d("MoA", "exception5");
 			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {
@@ -807,7 +971,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	}
 
 	private void displayMaximaCmdResults(String resString) {
-		Log.v("MoA cmd", resString);
 		String[] resArray = resString.split("\\$\\$\\$\\$\\$\\$");
 		for (int i = 0; i < resArray.length; i++) {
 			if (i % 2 == 0) {
@@ -923,7 +1086,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 						try {
 							proc.maximaCmd("quit();\n");
 						} catch (Exception e) {
-							Log.d("MoA", "exception7", e);
 						} finally {
 							proc.destroyForcibly();
 							sem.release();
@@ -980,10 +1142,8 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	@Override
 	public boolean onTouch(View arg0, MotionEvent arg1) {
 		if ((arg0 == webview) && (arg1.getAction() == MotionEvent.ACTION_UP)) {
-			Log.v("MoA", "onTouch on webview");
 			@SuppressWarnings("deprecation")
 			float sc = webview.getScale();
-			Log.v("MoA", "sc=" + Float.toString(sc));
 			SharedPreferences settings = PreferenceManager
 					.getDefaultSharedPreferences(this);
 			Editor editor = settings.edit();

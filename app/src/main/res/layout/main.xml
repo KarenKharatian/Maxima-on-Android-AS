@@ -30,7 +30,7 @@
             android:layout_weight="1">
 
             <!-- Let WebView manage its own scrolling and zoom directly without a wrapper ScrollView -->
-            <WebView
+            <jp.yhonda.ClampedWebView
                 android:id="@+id/webView1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent" />
