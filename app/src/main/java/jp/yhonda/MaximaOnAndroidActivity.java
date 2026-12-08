@@ -189,7 +189,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			public void onPageFinished(WebView view, String url) {
 				SharedPreferences settings = PreferenceManager
 						.getDefaultSharedPreferences(thisActivity);
-				float sc = settings.getFloat("maxima main scale", 1.5f);
+				float sc = settings.getFloat("maxima main scale", 1.75f);
 				view.setInitialScale((int) (100 * sc));
 				// With wide viewport enabled (see onCreate) the layout width no longer follows the
 				// initial scale, so set the body width explicitly to the visible width in CSS px
@@ -206,7 +206,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				applyWebViewTheme();
 			}
 		});
-		float sc = settings.getFloat("maxima main scale", 1.5f);
+		float sc = settings.getFloat("maxima main scale", 1.75f);
 		webview.setInitialScale((int) (100 * sc));
 		webview.getSettings().setBuiltInZoomControls(true);
 		webview.getSettings().setDisplayZoomControls(false);
