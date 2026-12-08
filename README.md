@@ -42,7 +42,7 @@ The project was originally created by **Yasuaki Honda** and is now continued by 
 
 ## 👥 Contributors
 
-### 🛠️ [Karen Kharatian](https://github.com/karen-kharatian/Maxima-on-Android-AS) — maintainer and developer of the fork
+### 🛠️ [Karen Kharatian](https://github.com/karen-kharatian/Maxima-on-Android) — maintainer and developer of the fork
 
 Modernization of the project's build system and code base:
 
