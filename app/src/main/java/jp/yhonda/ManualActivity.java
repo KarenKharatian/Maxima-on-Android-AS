@@ -97,8 +97,11 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 				webview.postDelayed(new Runnable() {
 					@Override
 					public void run() {
-						webview.loadUrl("javascript:var bd=document.getElementsByTagName('body')[0];"
-								+ "bd.style.marginLeft='5px';bd.style.width=(window.innerWidth*0.92)+'px';");
+						// Use evaluateJavascript so the assignment result never replaces the WebView document.
+						webview.evaluateJavascript(
+								"(function(){var bd=document.getElementsByTagName('body')[0];"
+										+ "if(bd){bd.style.marginLeft='5px';bd.style.width=(window.innerWidth*0.92)+'px';}})();",
+								null);
 					}
 				}, 100);
 
@@ -111,7 +114,10 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 				webview.postDelayed(new Runnable() {
 					@Override
 					public void run() {
-						webView.loadUrl("javascript:document.getElementsByTagName('body')[0].style.width=(window.innerWidth*0.95)+'px';");
+						webView.evaluateJavascript(
+								"(function(){var bd=document.getElementsByTagName('body')[0];"
+										+ "if(bd){bd.style.width=(window.innerWidth*0.95)+'px';}})();",
+								null);
 					}
 				}, 100);
 			}
@@ -184,11 +190,12 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 	}
 
 	private void addJSforCopyExample() {
-		String mcmd = "var scm=document.createElement('script');"
+		String mcmd = "(function(){var scm=document.createElement('script');"
 				+ "scm.type='text/javascript';"
 				+ "scm.src='file:///android_asset/copyExample.js';"
-				+ "document.getElementsByTagName('head')[0].appendChild(scm);";
-		webview.loadUrl("javascript:" + mcmd);
+				+ "var head=document.getElementsByTagName('head')[0];"
+				+ "if(head){head.appendChild(scm);}})();";
+		webview.evaluateJavascript(mcmd, null);
 	}
 
 	@Override
