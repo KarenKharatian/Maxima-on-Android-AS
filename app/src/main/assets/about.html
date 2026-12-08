@@ -661,8 +661,8 @@
       </div>
 
       <div class="legal-block">
-        <p>Copyright (C) 2012-2019 Yasuaki Honda</p>
-        <p>Copyright (C) 2026 Karen Kharatian</p>
+        <p>Copyright © 2012-2019 Yasuaki Honda</p>
+        <p>Copyright © 2026 Karen Kharatian</p>
         <p class="legal-license">This fork is licensed under GPLv3 or later.</p>
       </div>
     </header>
@@ -783,17 +783,17 @@
                     <li><strong>Non-blocking UI:</strong> Maxima and QEPCAD B computations now run on a dedicated background worker (<code>ExecutorService</code>), keeping the UI responsive even during long-running operations. Users can continue scrolling and zooming, as well as navigate to <code>Manual</code>, <code>Graph</code>, <code>Preferences</code>, and <code>About</code> screens without interrupting ongoing computations or causing UI freezes and ANR dialogs.</li>
                     <li><strong>Background computation:</strong> Calculations continue running even when the app is minimized, allowing you to switch to other apps and return to the finished result.</li>
 					<li><strong>Progress &amp; input state:</strong> Added an indeterminate horizontal progress bar above the input field during active computations. While computing, the <code>Send</code> button, keyboard <code>Enter</code>/<code>Send</code> actions, output formula reuse (<code>%oN</code>), and Maxima-dependent <code>Session</code> menu items (<code>Save</code>, <code>Restore</code>, <code>Playback</code>) are disabled, while the input field remains editable so you can prepare the next command or insert manual examples in advance.</li>
-                    <li><strong>Full Application Quitt:</strong> The <code>Quit</code>code> button is now accessible even during ongoing computations and fully terminates the application, including active Maxima and QEPCAD B child processes. Process termination is handled off the UI thread, allowing the app to close cleanly at any time. Unlike the original version, which only sends the app to the background, the new implementation actually exits the application.</li>
+                    <li><strong>Full Application Quit:</strong> The <code>Quit</code> button is now accessible even during ongoing computations and fully terminates the application, including active Maxima and QEPCAD B child processes. Process termination is handled off the UI thread, allowing the app to close cleanly at any time. Unlike the original version, which only sends the app to the background, the new implementation actually exits the application.</li>
                     <li><strong>Dark Mode:</strong> Added full Dark Mode support — follow the system preference or choose a Light or Dark theme.</li>
 					<li><strong>Modernized interface:</strong> Applied numerous UI improvements across the app, added missing menu bars, and removed unnecessary buttons.</li>
                     <li><strong>Pinch-to-zoom (two-finger zoom):</strong> Fixed two issues from the original app where zooming in prevented zooming back out and changing zoom required restarting the app for text wrapping to adjust. Zoom can now be freely increased and decreased, with the page layout reflowing immediately without a restart.</li>
-                    <li><strong>Circular send button:</strong> Replaced the text <code>Enter`</code> button with a circular messenger-style send icon button featuring theme-aware enabled and disabled states.</li>
+                    <li><strong>Circular send button:</strong> Replaced the text <code>Enter</code> button with a circular messenger-style send icon button featuring theme-aware enabled and disabled states.</li>
 					<li><strong>Font size controls:</strong> Improved font size settings in <code>Preferences</code> with intuitive sliders, dedicated units (<code>sp</code> for input, <code>px</code> for MathJax output), and a live text preview.</li>
                     <li><strong>Rewritten About page:</strong> Completely rewrote the <code>About</code> page and removed the outdated <code>jQuery Mobile</code> framework, which had previously been used solely for styling it.</li>
 					<li><strong>Updated autocompletion:</strong> Added 281 new entries to <code>MaximaCompletionList.xml</code> so autocompletion matches the updated Maxima 5.50.0 core.</li>
-                    <li><strong>Versioning scheme:</strong> Adopted the <code><Maxima version>-<app revision></code> versioning scheme (e.g., <code>5.50.0-1</code>) to clearly reflect both the underlying Maxima core version and Android app updates.</li>
+                    <li><strong>Versioning scheme:</strong> Adopted the <code>&lt;Maxima version&gt;-&lt;app revision&gt;</code> versioning scheme (e.g., <code>5.50.0-1</code>) to clearly reflect both the underlying Maxima core version and Android app updates.</li>
 					<li><strong>Privacy &amp; security:</strong> Removed the <code>INTERNET</code> permission from <code>AndroidManifest.xml</code>, leaving the app with zero required permissions. External links now open directly in the device's default browser.</li>
-                    <li><strong>Build system &amp; codebase modernization:</strong> Added, updated, and fixed numerous <code>Java</code>, <code>HTML</code>, and <code>XML</code> files, unit tests, and supporting resources; migrated Gradle build scripts from <code>Groovy DSL</code> to <code>Kotlin DSL</code> and authored the updated build configuration; updated dependencies including moving to <strong>target SDK 37</strong>; enabled release minification and resource shrinking with ProGuard rules; and removed obsolete and unnecessary files.</li>
+                    <li><strong>Build system &amp; codebase modernization:</strong> Added, updated, and fixed numerous <code>Java</code>, <code>HTML</code>, and <code>XML</code> files, unit tests, and supporting resources; migrated Gradle build scripts from <code>Groovy DSL</code> to <code>Kotlin DSL</code> and authored the updated build configuration; updated dependencies including moving to <code>target SDK 37</code>; enabled release minification and resource shrinking with ProGuard rules; and removed obsolete and unnecessary files.</li>
                 </ul>
             </article>
 
