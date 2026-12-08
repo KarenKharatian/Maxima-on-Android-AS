@@ -709,12 +709,7 @@
               <li><strong>Quantifier elimination (QEPCAD B):</strong> Load the interface package with <code>load(qepmax);</code> and pass quantified polynomial formulas to <code>qe(...)</code>.</li>
               <li><strong>Scripts &amp; startup init:</strong> Use <strong>Load script file</strong> in the menu to run <code>.mac</code> files from storage, or place custom startup commands in <code>/data/local/tmp/maxima-init.mac</code>.</li>
             </ul>
-
-            <pre class="code-block">solve(a*x^2 + b*x + c = 0, x);
-integrate(x * exp(-x), x, 0, inf);
-[%pi, %pi^2], numer;
-plot2d(x^3 - 6*x, [x, -3, 3]);
-load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
+              <pre class="code-block">load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
           </div>
 
           <div class="guide-group">
@@ -765,7 +760,7 @@ load(qepmax); qe([[A, x]], x^2 - 3*x + a &gt;= 0);</pre>
                 <span class="credit-role">Maintainer &amp; Developer of the Fork</span>
               </div>
               <div class="credit-links">
-                <a href="https://github.com/karen-kharatian/Maxima-on-Android">github.com/karen-kharatian/Maxima-on-Android-AS</a>
+                <a href="https://github.com/karen-kharatian/Maxima-on-Android">github.com/karen-kharatian/Maxima-on-Android</a>
               </div>
               <p class="credit-desc">
                 Maintains and actively develops this fork, modernizing its architecture, interface, and build pipeline:
