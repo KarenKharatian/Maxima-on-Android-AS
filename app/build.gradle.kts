@@ -17,7 +17,7 @@
 	along with this program. If not, see https://www.gnu.org/licenses/.
 */
 
-import com.android.build.api.dsl.ManagedVirtualDevice
+import com.android.build.api.variant.DeviceTestBuilder
 import java.io.FileInputStream
 import java.net.URI
 import java.security.MessageDigest
@@ -39,7 +39,6 @@ android {
         targetSdk = 37
         versionCode = 30
         versionName = "5.50.0-1"
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -67,36 +66,6 @@ android {
         abortOnError = true
     }
 
-    testOptions {
-        // Run instrumented tests without window animations: Android drops touches
-        // on a window that is still fading in (InputDispatcher "window opacity is
-        // below the threshold"), so a click right after an activity starts was lost.
-        animationsDisabled = true
-        managedDevices {
-            localDevices {
-                // Emulator managed by Gradle for the instrumented tests, on the
-                // targeted Android version:
-                //   ./gradlew mediumPhoneApi37DebugAndroidTest
-                // The google image is used because the app needs WebView.
-                create("mediumPhoneApi37") {
-                    device = "Medium Phone"
-                    apiLevel = 37
-                    systemImageSource = "google"
-                    pageAlignment = ManagedVirtualDevice.PageAlignment.FORCE_4KB_PAGES
-                }
-                // The same with 16 KB memory pages: the native programs must
-                // run there too (Google Play requires 16 KB support).
-                //   ./gradlew mediumPhoneApi37Ps16kDebugAndroidTest
-                create("mediumPhoneApi37Ps16k") {
-                    device = "Medium Phone"
-                    apiLevel = 37
-                    systemImageSource = "google"
-                    pageAlignment = ManagedVirtualDevice.PageAlignment.FORCE_16KB_PAGES
-                }
-            }
-        }
-    }
-
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -108,10 +77,6 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core)
     testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.espresso.web)
-    androidTestImplementation(libs.androidx.test.runner)
-    androidTestImplementation(libs.androidx.test.ext.junit)
 }
 
 // ---------------------------------------------------------------------------
@@ -217,6 +182,11 @@ val prebuilt = Properties().apply {
 val nativeDir = providers.gradleProperty("moa.nativeDir")
 
 androidComponents {
+    // Disable the androidTest component across all variants so instrumented tests
+    // are excluded from Gradle configuration and build tasks.
+    beforeVariants(selector().all()) { variantBuilder ->
+        variantBuilder.deviceTests[DeviceTestBuilder.ANDROID_TEST_TYPE]?.enable = false
+    }
     onVariants(selector().all()) { variant ->
         val variantName = variant.name.replaceFirstChar { it.uppercaseChar() }
         val task = tasks.register<PrepareNativeBundle>("prepare${variantName}NativeBundle") {

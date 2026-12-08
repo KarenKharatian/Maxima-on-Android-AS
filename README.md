@@ -103,10 +103,6 @@ Updated the components of Maxima on Android:
 ./gradlew testDebugUnitTest          JVM unit tests (app/src/test)
 ./gradlew lintDebug                  Android Lint; any error fails the build
 ./gradlew check                      both of the above
-./gradlew mediumPhoneApi37DebugAndroidTest
-                                     instrumented tests (app/src/androidTest) on an
-                                     emulator that Gradle downloads and manages
-./gradlew connectedDebugAndroidTest  the same tests on a connected device/emulator
 ```
 
 ### 🏛️ [Yasuaki Honda](https://github.com/YasuakiHonda/Maxima-on-Android-AS) — original author
