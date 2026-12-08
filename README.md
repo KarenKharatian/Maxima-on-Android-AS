@@ -1,6 +1,7 @@
 <div align="center">
+<img src="https://github.com/karen-kharatian/Maxima-on-Android/blob/main/app/icon-src/moalogo.png" width="10%" />
 
-# 📐 Maxima on Android 5.50.0
+# Maxima on Android 5.50.0
 
 ### A fork of MoA by Yasuaki Honda, maintained and developed by Karen Kharatian.
 
