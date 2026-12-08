@@ -87,7 +87,7 @@ Modernization of the project's build system and code base:
 - Release builds are now minified and resource-shrunk, with ProGuard rules.
 - Removed unnecessary and obsolete files.
 
-### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS) — Native Build Instructions &amp; Toolchain Updates
+### 🔬 [Szabolcs Rozgonyi](https://github.com/rszabolcs/Maxima-on-Android-AS) — native build instructions &amp; toolchain updates
 
 Authored the comprehensive, reproducible native build instructions and Docker cross-compilation pipeline and scripts, documenting step by step how to compile all 64-bit native binaries with 16 KB page-size support from pinned upstream sources, and updated the components of MoA.
 
