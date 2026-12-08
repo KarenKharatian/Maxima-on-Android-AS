@@ -3,6 +3,18 @@
 
 # Maxima on Android 5.50.0
 
+<div align="center">
+
+<a href="https://github.com/karen-kharatian/Maxima-on-Android/releases/latest">
+  <img src="https://img.shields.io/badge/Download-Latest%20version-1E90FF?style=for-the-badge&logo=android&logoColor=white" height="40" alt="Download latest version">
+</a>
+&nbsp;
+<a href="https://k-soft.itch.io/maxima-on-android/purchase">
+  <img src="https://img.shields.io/badge/Donate-FF8C00?style=for-the-badge" height="40" alt="Donate">
+</a>
+
+</div>
+
 ### A fork of MoA by Yasuaki Honda, maintained and developed by Karen Kharatian.
 
 <small>
