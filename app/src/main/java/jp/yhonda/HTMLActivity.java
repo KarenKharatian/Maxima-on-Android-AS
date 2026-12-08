@@ -205,9 +205,6 @@ public class HTMLActivity extends AppCompatActivity {
 		webview.getSettings().setLoadWithOverviewMode(true);
 		webview.setWebChromeClient(new WebChromeClient() {
 			public boolean onConsoleMessage(ConsoleMessage cm) {
-				Log.d("MyApplication",
-						cm.message() + " -- From line " + cm.lineNumber()
-								+ " of " + cm.sourceId());
 				return true;
 			}
 		});

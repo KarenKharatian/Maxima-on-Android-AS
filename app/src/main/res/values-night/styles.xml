@@ -13,6 +13,7 @@
         <item name="android:windowBackground">#1E1E1E</item>
         <item name="actionBarPopupTheme">@style/MOAPopupThemeDark</item>
         <item name="popupMenuStyle">@style/MOADarkPopupMenu</item>
+        <item name="autoCompleteTextViewStyle">@style/MOAAutoCompleteTextViewDark</item>
         <item name="colorBackgroundFloating">#2B2B2B</item>
     </style>
 
@@ -24,6 +25,7 @@
         <item name="android:windowBackground">#1E1E1E</item>
         <item name="actionBarPopupTheme">@style/MOAPopupThemeDark</item>
         <item name="popupMenuStyle">@style/MOADarkPopupMenu</item>
+        <item name="autoCompleteTextViewStyle">@style/MOAAutoCompleteTextViewDark</item>
         <item name="colorBackgroundFloating">#2B2B2B</item>
     </style>
 

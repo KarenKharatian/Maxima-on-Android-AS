@@ -61,7 +61,6 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 		Intent backToMaxima = new Intent(this, MaximaOnAndroidActivity.class);
 		backToMaxima.putExtra("sender", "manualActivity");
 		setResult(RESULT_OK, backToMaxima);
-		Log.v("MoAMan", "onCreate");
 		thisActivity = this;
 		setContentView(R.layout.htmlactivity);
 		webview = (WebView) findViewById(R.id.webViewInHTMLActivity);
@@ -91,19 +90,15 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 			}
 
 			public void onPageFinished(WebView view, String url) {
-				Log.v("MoAMan", "onPageFinished");
 				SharedPreferences settings = PreferenceManager
 						.getDefaultSharedPreferences(thisActivity);
 				float sc = settings.getFloat("man scale", 1.0f);
-				Log.v("MoAMan", "sc=" + Float.toString(sc));
 				view.setInitialScale((int) (100 * sc));
 				webview.postDelayed(new Runnable() {
 					@Override
 					public void run() {
 						webview.loadUrl("javascript:var bd=document.getElementsByTagName('body')[0];"
-								+ "bd.style.marginLeft='5px';bd.style.width=(window.innerWidth*0.92)+'px';"
-								+ "console.log('innerWidth='+window.innerWidth);");
-						Log.v("MoAMan", "onScaleChanged called.");
+								+ "bd.style.marginLeft='5px';bd.style.width=(window.innerWidth*0.92)+'px';");
 					}
 				}, 100);
 
@@ -116,8 +111,7 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 				webview.postDelayed(new Runnable() {
 					@Override
 					public void run() {
-						webView.loadUrl("javascript:document.getElementsByTagName('body')[0].style.width=(window.innerWidth*0.95)+'px';console.log('innerWidth='+window.innerWidth);");
-						Log.v("MoAMan", "onScaleChanged called.");
+						webView.loadUrl("javascript:document.getElementsByTagName('body')[0].style.width=(window.innerWidth*0.95)+'px';");
 					}
 				}, 100);
 			}
@@ -126,25 +120,19 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 				.getDefaultSharedPreferences(this);
 		float sc = settings.getFloat("man scale", 1.0f);
 		webview.setInitialScale((int) (100 * sc));
-		Log.v("MoAMan", "onCreate sc=" + Float.toString(sc));
 
 		webview.setOnTouchListener(this);
 
 		webview.setWebChromeClient(new WebChromeClient() {
 			public boolean onConsoleMessage(ConsoleMessage cm) {
 				/*
-				 * When cm.message() starts with "CECB:", it is not a log
-				 * message, but a string containing manual examples. This is
-				 * first processed by the copyExampleCallback() function, then
-				 * displayed as log.
+				 * Messages starting with "CECB:" carry manual example commands
+				 * from copyExample.js to copyExampleCallback().
 				 */
 				String msg = cm.message();
 				if (msg.startsWith("CECB:")) {
 					copyExampleCallback(msg.substring("CECB:".length()));
 				}
-				Log.d("MoA",
-						cm.message() + " -- From line " + cm.lineNumber()
-								+ " of " + cm.sourceId());
 				return true;
 			}
 		});
@@ -204,26 +192,7 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 	}
 
 	@Override
-	protected void onStart() {
-		super.onStart();
-		Log.v("MoAMan", "onStart");
-	}
-
-	@Override
-	protected void onRestart() {
-		super.onRestart();
-		Log.v("MoAMan", "onRestart");
-	}
-
-	@Override
-	protected void onResume() {
-		super.onResume();
-		Log.v("MoAMan", "onResume");
-	}
-
-	@Override
 	protected void onPause() {
-		Log.v("MoAMan", "onPause");
 		Bundle outState = new Bundle();
 		webview.saveState(outState);
 		Parcel parcel = Parcel.obtain();
@@ -250,20 +219,7 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 		super.onPause();
 	}
 
-	@Override
-	protected void onStop() {
-		super.onStop();
-		Log.v("MoAMan", "onStop");
-	}
-
-	@Override
-	protected void onDestroy() {
-		super.onDestroy();
-		Log.v("MoAMan", "onDestroy");
-	}
-
 	public void copyExampleCallback(String maximacmd) {
-		Log.v("MoAMan", "copyExampleCallback()");
 		if (!maximacmd.startsWith("(%i")) {
 			String msg = "This is not an execution script example.";
 			Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
@@ -288,17 +244,14 @@ public class ManualActivity extends AppCompatActivity implements OnTouchListener
 		Handler handle = new Handler();
 		ActivityFinisher af = new ActivityFinisher();
 		handle.postDelayed(af, 500);
-		Log.v("MoAMan", "end of copyExampleCallback()");
 
 	}
 
 	@Override
 	public boolean onTouch(View arg0, MotionEvent arg1) {
 		if ((arg0 == webview) && (arg1.getAction() == MotionEvent.ACTION_UP)) {
-			Log.v("MoA Man", "onTouch on webview");
 			@SuppressWarnings("deprecation")
 			float sc = webview.getScale();
-			Log.v("MoAMan", "sc=" + Float.toString(sc));
 			SharedPreferences settings = PreferenceManager
 					.getDefaultSharedPreferences(this);
 			Editor editor = settings.edit();

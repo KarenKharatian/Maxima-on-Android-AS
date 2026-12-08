@@ -32,6 +32,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.content.res.Configuration;
@@ -68,6 +69,7 @@ import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.widget.ImageViewCompat;
 import androidx.core.content.pm.PackageInfoCompat;
@@ -102,6 +104,7 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 	boolean allExampleFinished = false;
 	Semaphore sem = new Semaphore(1);
 	MultiAutoCompleteTextView editText;
+	private ArrayAdapter<String> completionAdapter;
 	ImageButton enterB;
 	ProgressBar calcProgressBar;
 	WebView webview;
@@ -158,7 +161,9 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 
 		webview = (WebView) findViewById(R.id.webView1);
 		webview.getSettings().setJavaScriptEnabled(true);
-		WebView.setWebContentsDebuggingEnabled(true);
+		if ((getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+			WebView.setWebContentsDebuggingEnabled(true);
+		}
 		webview.setWebViewClient(new WebViewClient() {
 			@Override
 			public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
@@ -266,11 +271,28 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		}
 
 		editText.setOnEditorActionListener(this);
-		ArrayAdapter<String> adapter =
+		completionAdapter =
 				new ArrayAdapter<String>(this,
-						android.R.layout.simple_dropdown_item_1line, getResources().getStringArray(R.array.MaximaCompletionList));
+						R.layout.moa_dropdown_item, getResources().getStringArray(R.array.MaximaCompletionList)) {
+					@Override
+					public View getView(int position, View convertView, ViewGroup parent) {
+						View view = super.getView(position, convertView, parent);
+						if (view instanceof TextView) {
+							// Apply theme colors explicitly because this Activity opts out of uiMode recreation.
+							int colorRes = ThemeHelper.isDarkMode(MaximaOnAndroidActivity.this)
+									? R.color.moa_popup_text_dark
+									: R.color.moa_popup_text_light;
+							ColorStateList colors = ContextCompat.getColorStateList(
+									MaximaOnAndroidActivity.this, colorRes);
+							if (colors != null) {
+								((TextView) view).setTextColor(colors);
+							}
+						}
+						return view;
+					}
+				};
 		editText.setTokenizer(new MaximaTokenizer());
-		editText.setAdapter(adapter);
+		editText.setAdapter(completionAdapter);
 		webview.setOnTouchListener(this);
 
 		enterB = findViewById(R.id.enterButton);
@@ -445,12 +467,16 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		}
 		if (editText != null) {
 			editText.setTextColor(textColor);
-			editText.setHintTextColor(hintColor);
 			ColorStateList tint = new ColorStateList(
 					new int[][] { new int[] { android.R.attr.state_focused }, new int[] {} },
 					new int[] { 0xFF4EBFFA, hintColor }
 			);
 			ViewCompat.setBackgroundTintList(editText, tint);
+			editText.setDropDownBackgroundResource(
+					dark ? R.drawable.moa_popup_bg_dark : R.drawable.moa_popup_bg_light);
+			if (completionAdapter != null) {
+				completionAdapter.notifyDataSetChanged();
+			}
 		}
 		if (enterB != null) {
 			ColorStateList bgTint = new ColorStateList(
@@ -515,7 +541,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		try {
 			sem.acquire();
 		} catch (InterruptedException e1) {
-			e1.printStackTrace();
 			Thread.currentThread().interrupt();
 			return;
 		}
@@ -620,13 +645,11 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 			resString = maximaProccess.getProcessResult();
 			maximaProccess.clearStringBuilder();
 		} catch (IOException e) {
-			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
 			}
 			return;
 		} catch (Exception e) {
-			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {@Override public void run() { exitMOA(); }});
 			}
@@ -911,7 +934,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 		} catch (InterruptedException e) {
 			Thread.currentThread().interrupt();
 		} catch (IOException e) {
-			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {
 					@Override
@@ -921,7 +943,6 @@ public class MaximaOnAndroidActivity extends AppCompatActivity implements
 				});
 			}
 		} catch (Exception e) {
-			e.printStackTrace();
 			if (!isExiting) {
 				runOnUiThread(new Runnable() {
 					@Override

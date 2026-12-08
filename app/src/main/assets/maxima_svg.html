@@ -56,7 +56,6 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 
 		RBT = function(text) {
 			var dectext = unescape(text);
-			console.log(dectext);
 			window.MOA.reuseByTouch(dectext);
 		}
 
@@ -64,15 +63,12 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 		    Java-JS Interface function
 		 */
 		window.UpdateInput = function(text) {
-			console.log("UpdateInput " + text);
 			var textArray = window.splitText(text);
-			console.log("UpdateInput " + textArray.length);
 			var first = true;
 			var tnode = null;
 			var makeOnclickRBT = function(etext) {
 				// etext should be an escaped text
 				return function(ev) {
-					console.log(etext);
 					RBT(etext);
 				}
 			}
@@ -111,10 +107,8 @@ under test directory. The name of the file is sample-dynamic-2.html -->
             for (var i = 0; i < blocks.length; i++) {
                 blocks[i].style.fontSize = window.expSize + "px";
             }
-            console.log("ChangeExpSize" + window.expSize);
         }
         window.appendNodeWithSize = function(node) {
-            console.log("appendNodeWithSize" + window.expSize);
             var divnode = document.createElement("div");
             divnode.className = "moa-formula-block";
             divnode.style.fontSize = window.expSize + "px";
@@ -123,20 +117,14 @@ under test directory. The name of the file is sample-dynamic-2.html -->
         }
         
 		window.splitText = function(text) {
-			console.log("splitText " + text);
 			var newtext = text.replace(/<br>/g, "\n");
-			var a = newtext.split("\n");
-			for ( var i = 0; i < a.length; i++) {
-				console.log(a[i]);
-			}
-			return a;
+			return newtext.split("\n");
 		}
 
 		/*
 		    Java-JS Interface function
 		 */
 		window.UpdateText = function(text) {
-			console.log("UpdateText " + text);
 			var textArray = window.splitText(text);
 			for ( var i = 0; i < textArray.length; i++) {
 				var re = /^\(%i[0-9]*\) /;
@@ -144,7 +132,6 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 				var tnode;
 				if (res = textArray[i].match(re)) {
 					/* A string starting with input prompt. */
-					console.log('batch input ' + res[0]);
 					tnode = document.createTextNode(res[0]);
 					MathJax.Hub.queue.Push([ "appendNode", window, tnode ]);
 					/* Input prompt was added as ordinary text. */
@@ -195,7 +182,6 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 		 */
 		
 		window.UpdateMath = function(pack) {
-			console.log("UpdateMath " + pack);
 			var RR=pack.match(/ *RO([1-2])/);
 			var text=" $$$$$$ ";
 			var oNumStr="";
@@ -208,8 +194,6 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 			  text = text + escDoller(RR[1]) + " $$$$$$ ";
 			  oNumStr="nolabel";
 			} else {
-			  console.log("Fatal error in UpdateMath.");
-			  console.log(pack);
 			  return;
 			}
 			var mathlist = document.getElementById("MathList");
@@ -217,7 +201,6 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 			divElem.id="moa1";
 			divElem.appendChild(document.createTextNode(text));
 			divElem.onclick=function() {
-			  console.log("reuseOutput"+oNumStr);
 			  window.MOA.reuseOutput(oNumStr);
 			}
 			MathJax.Hub.queue.Push([ "appendNodeWithSize", window, divElem ]);

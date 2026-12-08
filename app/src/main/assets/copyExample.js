@@ -16,8 +16,6 @@
     along with MaximaOnAndroid.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-console.log('test.js');
-
 var exampleNodes = document.getElementsByClassName('example');
 
 for (var i=0; i<exampleNodes.length; i++) {
@@ -26,5 +24,4 @@ for (var i=0; i<exampleNodes.length; i++) {
 		console.log("CECB:"+text);
 	};
 };
-console.log('honda');
 

@@ -1,0 +1,30 @@
+# Preserve original class, method, and field names (GPLv3 transparency and readable stack traces).
+-dontobfuscate
+
+# Remove verbose, debug, and info log calls from release builds.
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+    public static int i(...);
+}
+
+# Preserve JavaScript bridge methods invoked by WebView.
+-keepattributes JavascriptInterface
+-keepclassmembers class * {
+    @android.webkit.JavascriptInterface <methods>;
+}
+
+# Preserve Fragment and custom views instantiated by class name.
+-keep public class jp.yhonda.MoAPreferenceActivity$PrefsFragment {
+    public <init>();
+}
+-keep public class jp.yhonda.FontSizePreference {
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
+-keep public class jp.yhonda.ClampedWebView {
+    public <init>(android.content.Context);
+    public <init>(android.content.Context, android.util.AttributeSet);
+    public <init>(android.content.Context, android.util.AttributeSet, int);
+}
