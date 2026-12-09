@@ -24,7 +24,6 @@ This fork is licensed under GPLv3 or later.
 </small>
 
 
-### A full-featured computer algebra system in your pocket.
 
 ![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)
 ![Target SDK](https://img.shields.io/badge/target%20SDK-37-blue)
