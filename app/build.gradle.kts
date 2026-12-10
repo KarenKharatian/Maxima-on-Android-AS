@@ -37,7 +37,7 @@ android {
         applicationId = "jp.yhonda"
         minSdk = 23
         targetSdk = 37
-        versionCode = 31
+        versionCode = 32
         versionName = "5.50.0-2"
     }
 
