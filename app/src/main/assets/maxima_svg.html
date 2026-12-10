@@ -178,6 +178,17 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 
 
 		/*
+		    Maxima 5.50's default tex-matrix wraps matrices in \ifx\endpmatrix\undefined...\fi
+		    conditionals that MathJax cannot parse; normalize them to \begin{pmatrix}...\end{pmatrix}
+		    in case an unpatched tex-matrix or cached init.lisp is used.
+		 */
+		function normalizeMatrixTex(text) {
+			return text
+				.replace(/\\ifx\\endpmatrix\\undefined\\pmatrix\{\\else\\begin\{pmatrix\}\\fi/g, "\\begin{pmatrix}")
+				.replace(/\\ifx\\endpmatrix\\undefined\}\\else\\end\{pmatrix\}\\fi/g, "\\end{pmatrix}");
+		}
+
+		/*
 		    Java-JS Interface function
 		 */
 		
@@ -187,11 +198,11 @@ under test directory. The name of the file is sample-dynamic-2.html -->
 			var oNumStr="";
 			if (RR[1]=="1") {
               RR=pack.match(/ *RO1 \$%([a-zA-Z][0-9]+)(.*)/);
-              text = text + escDoller(RR[2]) + " $$$$$$ ";
+              text = text + normalizeMatrixTex(escDoller(RR[2])) + " $$$$$$ ";
               oNumStr=RR[1].toLowerCase();
 			} else if (RR[1]=="2") {
 			  RR=pack.match(/ *RO2 (.*)/);
-			  text = text + escDoller(RR[1]) + " $$$$$$ ";
+			  text = text + normalizeMatrixTex(escDoller(RR[1])) + " $$$$$$ ";
 			  oNumStr="nolabel";
 			} else {
 			  return;

@@ -238,6 +238,16 @@
 	((eql (elt x 0) #\\) x)
 	(t (concatenate 'string "\\text{" x "}"))))
 
+;;; Maxima 5.50's mactex.lisp wraps matrices in \ifx\endpmatrix\undefined...\fi
+;;; conditionals for Plain TeX / LaTeX compatibility, which MathJax cannot parse.
+;;; Emit standard amsmath \begin{pmatrix}...\end{pmatrix} directly instead.
+(defun tex-matrix (x l r)
+  (append l '("\\begin{pmatrix}")
+          (mapcan #'(lambda (y)
+                      (tex-list (cdr y) nil (list " \\\\ ") " & "))
+                  (cdr x))
+          '("\\end{pmatrix}") r))
+
 ;;; Don't know why, but fib(n) returns 0 regardless n value.
 ;;; The followings fix this.
 (defmfun $fib (n)
