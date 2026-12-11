@@ -20,7 +20,7 @@
         are defined in FontSizeHelper.java (DEFAULT_/MIN_/MAX_/STEP_ INPUT_SIZE and
         OUTPUT_SIZE). app:previewMode selects which set of constants is used.
     -->
-    <jp.yhonda.FontSizePreference
+    <com.k_soft.maxima.FontSizePreference
         android:dialogTitle="@string/pref_input_font_size_title"
         android:key="fontSize1"
         android:negativeButtonText="@string/cancel"
@@ -28,7 +28,7 @@
         android:title="@string/pref_input_font_size_title"
         app:previewMode="input"
         app:sizeUnit="sp" />
-    <jp.yhonda.FontSizePreference
+    <com.k_soft.maxima.FontSizePreference
         android:dialogTitle="@string/pref_output_font_size_title"
         android:key="fontSize2"
         android:negativeButtonText="@string/cancel"

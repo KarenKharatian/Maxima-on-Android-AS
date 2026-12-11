@@ -4,7 +4,7 @@
     android:installLocation="auto" >
 
     <application
-        android:name=".MoAApplication"
+        android:name="com.k_soft.maxima.MoAApplication"
         android:enableOnBackInvokedCallback="true"
         android:intentMatchingFlags="enforceIntentFilter"
         tools:targetApi="36"
@@ -12,33 +12,33 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name" >
         <activity
-            android:name=".MOAInstallerActivity"
+            android:name="com.k_soft.maxima.MOAInstallerActivity"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density"
             android:theme="@style/MOATheme" >
         </activity>
         <activity
-            android:name=".HTMLActivity"
+            android:name="com.k_soft.maxima.HTMLActivity"
             android:hardwareAccelerated="false"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density"
-            android:parentActivityName=".MaximaOnAndroidActivity"
+            android:parentActivityName="com.k_soft.maxima.MaximaOnAndroidActivity"
             android:theme="@style/MOATheme" >
         </activity>
         <activity
-            android:name=".ManualActivity"
+            android:name="com.k_soft.maxima.ManualActivity"
             android:label="@string/menu_manual"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density"
-            android:parentActivityName=".MaximaOnAndroidActivity"
+            android:parentActivityName="com.k_soft.maxima.MaximaOnAndroidActivity"
             android:theme="@style/MOATheme" >
         </activity>
         <activity
-            android:name=".MoAPreferenceActivity"
+            android:name="com.k_soft.maxima.MoAPreferenceActivity"
             android:label="@string/menu_preference"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density"
-            android:parentActivityName=".MaximaOnAndroidActivity"
+            android:parentActivityName="com.k_soft.maxima.MaximaOnAndroidActivity"
             android:theme="@style/MOATheme" >
         </activity>
         <activity
-            android:name=".MaximaOnAndroidActivity"
+            android:name="com.k_soft.maxima.MaximaOnAndroidActivity"
             android:exported="true"
             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode"
             android:launchMode="singleTask"

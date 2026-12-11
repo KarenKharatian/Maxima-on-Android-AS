@@ -17,7 +17,7 @@
 	along with this program. If not, see https://www.gnu.org/licenses/.
 */
 
-package jp.yhonda;
+package com.k_soft.maxima;
 
 import java.util.ArrayList;
 import java.util.List;

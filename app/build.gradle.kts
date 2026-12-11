@@ -30,15 +30,15 @@ plugins {
 }
 
 android {
-    namespace = "jp.yhonda"
+    namespace = "com.k_soft.maxima"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "jp.yhonda"
+        applicationId = "com.k_soft.maxima"
         minSdk = 23
         targetSdk = 37
-        versionCode = 32
-        versionName = "5.50.0-2"
+        versionCode = 1
+        versionName = "5.50.0-3"
     }
 
     buildTypes {

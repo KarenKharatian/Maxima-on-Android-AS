@@ -16,14 +16,14 @@
 }
 
 # Preserve Fragment and custom views instantiated by class name.
--keep public class jp.yhonda.MoAPreferenceActivity$PrefsFragment {
+-keep public class com.k_soft.maxima.MoAPreferenceActivity$PrefsFragment {
     public <init>();
 }
--keep public class jp.yhonda.FontSizePreference {
+-keep public class com.k_soft.maxima.FontSizePreference {
     public <init>(android.content.Context, android.util.AttributeSet);
     public <init>(android.content.Context, android.util.AttributeSet, int);
 }
--keep public class jp.yhonda.ClampedWebView {
+-keep public class com.k_soft.maxima.ClampedWebView {
     public <init>(android.content.Context);
     public <init>(android.content.Context, android.util.AttributeSet);
     public <init>(android.content.Context, android.util.AttributeSet, int);

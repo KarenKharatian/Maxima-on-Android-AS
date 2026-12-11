@@ -1,4 +1,4 @@
-package jp.yhonda;
+package com.k_soft.maxima;
 
 import org.junit.Rule;
 import org.junit.Test;

@@ -17,7 +17,7 @@
 	along with this program. If not, see https://www.gnu.org/licenses/.
 */
 
-package jp.yhonda;
+package com.k_soft.maxima;
 
 /**
  * Pure-Java sizing, clamping, and tier-mapping helpers for input and formula

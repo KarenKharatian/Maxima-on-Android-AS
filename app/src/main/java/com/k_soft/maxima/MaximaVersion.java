@@ -17,7 +17,7 @@
 	along with this program. If not, see https://www.gnu.org/licenses/.
 */
 
-package jp.yhonda;
+package com.k_soft.maxima;
 
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.Editor;
